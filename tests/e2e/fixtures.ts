@@ -58,3 +58,39 @@ export async function addDocument(page: Page, d: DocSpec) {
   await expect(page).toHaveURL(/#\/documents\/[0-9a-f-]{36}$/);
   await expect(page.getByRole('heading', { level: 1, name: d.title })).toBeVisible();
 }
+
+export interface MeasurementSpec {
+  search?: string;
+  pick?: string;
+  name?: string;
+  value: string;
+  unit?: string;
+  low?: string;
+  high?: string;
+  text?: string;
+}
+
+/** Заповнює форму «Додати показники» на відкритому документі й зберігає. */
+export async function addMeasurements(page: Page, rows: MeasurementSpec[]) {
+  await page.getByRole('link', { name: /Додати показники|Змінити показники/ }).click();
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i]!;
+    if (i > 0) await page.getByRole('button', { name: 'Ще показник' }).click();
+    const row = page.getByTestId('measurement-row').nth(i);
+    const name = row.getByLabel('Показник', { exact: true });
+    if (r.pick) {
+      await name.fill(r.search ?? r.pick);
+      await row.getByRole('group', { name: 'Варіанти з довідника' }).getByRole('button', { name: r.pick, exact: true }).click();
+      await expect(row.getByText(`З довідника: ${r.pick}`)).toBeVisible();
+    } else {
+      await name.fill(r.name!);
+    }
+    await row.getByLabel('Значення').fill(r.value);
+    if (r.unit !== undefined) await row.getByLabel('Одиниця').fill(r.unit);
+    if (r.low) await row.getByLabel('Норма від').fill(r.low);
+    if (r.high) await row.getByLabel('Норма до').fill(r.high);
+    if (r.text) await row.getByLabel('Або норма текстом').fill(r.text);
+  }
+  await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
+  await expect(page.getByText('Показники збережено')).toBeVisible();
+}

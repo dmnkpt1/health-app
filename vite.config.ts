@@ -24,7 +24,8 @@ function cspPlugin(): Plugin {
 export default defineConfig({
   base: '/health-app/',
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  build: { target: 'es2020', chunkSizeWarningLimit: 1500 },
+  // Цільові браузери зі SPEC §8: iOS Safari 16.4+, Chrome Android 110+.
+  build: { target: ['safari16.4', 'chrome110'], chunkSizeWarningLimit: 1500 },
   plugins: [
     react(),
     cspPlugin(),

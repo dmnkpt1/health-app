@@ -11,7 +11,7 @@ let pdfjsPromise: Promise<PdfJs> | null = null;
 export function loadPdfJs(): Promise<PdfJs> {
   pdfjsPromise ??= (async () => {
     const [pdfjs, worker] = await Promise.all([
-      import('pdfjs-dist/legacy/build/pdf.mjs') as Promise<PdfJs>,
+      import('pdfjs-dist/legacy/build/pdf.min.mjs') as Promise<PdfJs>,
       import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'),
     ]);
     pdfjs.GlobalWorkerOptions.workerSrc = worker.default;

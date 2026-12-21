@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Pencil, Share2, Trash2 } from 'lucide-react';
+import { ListPlus, Pencil, Share2, Trash2 } from 'lucide-react';
 import { db } from '@/db/schema';
 import { deleteDocument } from '@/db/repositories/documents';
-import type { MedDocument, StoredFile } from '@/db/types';
+import type { MedDocument, Measurement, StoredFile } from '@/db/types';
+import { FlagBadge } from '@/components/FlagBadge';
+import { formatValue } from '@/domain/numbers';
+import { normText } from '@/domain/normText';
+import { measurementKey } from '@/domain/series';
 import { formatDate } from '@/domain/dates';
 import { isBodyArea } from '@/data/bodyAreas';
 import { PageViewer } from '@/components/PageViewer';
@@ -28,13 +32,16 @@ export default function DocumentView() {
   const [busy, setBusy] = useState(false);
   const data = useLiveQuery(async () => {
     const doc = await db.documents.get(id);
-    if (!doc) return { doc: undefined, files: [] as StoredFile[] };
+    if (!doc) return { doc: undefined, files: [] as StoredFile[], measurements: [] as Measurement[] };
     const files = (await db.files.bulkGet(doc.fileIds)).filter((f): f is StoredFile => !!f);
-    return { doc, files };
+    const measurements = await db.measurements.where('documentId').equals(id).toArray();
+    measurements.sort((a, b) => a.rawName.localeCompare(b.rawName, 'uk'));
+    return { doc, files, measurements };
   }, [id]);
 
   if (!data) return <p>{uk.common.loading}</p>;
-  const { doc, files } = data;
+  const { doc, files, measurements } = data;
+  const canMeasure = doc?.kind === 'lab' || doc?.kind === 'imaging';
   if (!doc) {
     return (
       <div className="space-y-4">
@@ -88,6 +95,38 @@ export default function DocumentView() {
             </div>
           ))}
       </dl>
+      {canMeasure && (
+        <section aria-labelledby="doc-measurements" className="space-y-3">
+          <h2 id="doc-measurements" className="text-xl font-bold">
+            {uk.measurements.listTitle}
+          </h2>
+          {measurements.length === 0 && <p className="text-ink-muted">{uk.measurements.none}</p>}
+          <ul className="space-y-2">
+            {measurements.map((m) => (
+              <li key={m.id} data-testid="doc-measurement">
+                <Link
+                  to={`/biomarkers/${encodeURIComponent(measurementKey(m))}`}
+                  className="block min-h-touch rounded-xl border-2 border-gray-300 p-2 hover:border-brand"
+                >
+                  <span className="block font-bold">{m.rawName}</span>
+                  <span className="text-lg font-semibold">
+                    {formatValue(m.value)}
+                    {m.unit ? ` ${m.unit}` : ''}
+                  </span>
+                  <span className="text-ink-muted">
+                    {' '}
+                    · {uk.measurements.norm}: {normText(m)}
+                  </span>{' '}
+                  <FlagBadge flag={m.flag} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link to={`/documents/${doc.id}/measurements`} className={buttonVariants({ block: true })}>
+            <ListPlus aria-hidden="true" /> {measurements.length ? uk.measurements.edit : uk.measurements.add}
+          </Link>
+        </section>
+      )}
       <div className="flex flex-col gap-3">
         <Link to={`/documents/${doc.id}/edit`} className={buttonVariants({ variant: 'secondary', block: true })}>
           <Pencil aria-hidden="true" /> {uk.common.edit}

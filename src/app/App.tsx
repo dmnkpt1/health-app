@@ -16,6 +16,7 @@ const Settings = lazy(() => import('@/pages/Settings'));
 const Backup = lazy(() => import('@/pages/Backup'));
 const Restore = lazy(() => import('@/pages/Restore'));
 const MeasurementsForm = lazy(() => import('@/pages/MeasurementsForm'));
+const ReviewExtraction = lazy(() => import('@/pages/ReviewExtraction'));
 const Biomarkers = lazy(() => import('@/pages/Biomarkers'));
 const BiomarkerView = lazy(() => import('@/pages/BiomarkerView'));
 const DoctorMode = lazy(() => import('@/pages/DoctorMode'));
@@ -53,6 +54,7 @@ function Gate() {
         <Route path="documents/:id/edit" element={<Page><AddDocument /></Page>} />
         <Route path="add" element={<Page><AddDocument /></Page>} />
         <Route path="documents/:id/measurements" element={<Page><MeasurementsForm /></Page>} />
+        <Route path="documents/:id/review" element={<Page><ReviewExtraction /></Page>} />
         <Route path="biomarkers" element={<Page><Biomarkers /></Page>} />
         <Route path="biomarkers/:key" element={<Page><BiomarkerView /></Page>} />
         <Route path="doctor" element={<Page><DoctorMode /></Page>} />

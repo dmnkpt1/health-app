@@ -34,7 +34,7 @@ test('список із 300 документів віртуалізований'
     db.close();
   });
   await page.reload();
-  await page.getByRole('link', { name: 'Документи' }).click();
+  await page.getByRole('link', { name: 'Документи', exact: true }).click();
   await expect(page.getByText('300 документів')).toBeVisible();
   const list = page.getByTestId('documents-list');
   await expect(list).toHaveAttribute('data-virtualized', 'true');

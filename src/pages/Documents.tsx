@@ -1,6 +1,5 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { Search } from 'lucide-react';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { listDocuments } from '@/db/repositories/documents';
@@ -14,6 +13,7 @@ import { Chip } from '@/components/ui/chip';
 import { Input } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { uk } from '@/i18n/uk';
+import { useWindowVirtual } from '@/lib/useWindowVirtual';
 
 /** Від скількох документів вмикається віртуалізація (SPEC §8). */
 export const VIRTUALIZE_FROM = 100;
@@ -131,23 +131,17 @@ function PlainList({ rows }: { rows: ListRow[] }) {
 
 /** Віртуалізований список: у DOM лише видимі рядки, щоб 300+ документів гортались плавно. */
 function VirtualList({ rows }: { rows: ListRow[] }) {
-  const listRef = useRef<HTMLDivElement>(null);
-  const v = useWindowVirtualizer({
-    count: rows.length,
-    estimateSize: (i) => (rows[i]?.type === 'year' ? 56 : 110),
-    overscan: 6,
-    scrollMargin: listRef.current?.offsetTop ?? 0,
-  });
+  const { listRef, items, totalSize, measure } = useWindowVirtual(rows.length, (i) => (rows[i]?.type === 'year' ? 56 : 110), rows);
   return (
-    <div ref={listRef} data-testid="documents-list" data-virtualized="true" style={{ height: v.getTotalSize(), position: 'relative' }}>
-      {v.getVirtualItems().map((item) => {
+    <div ref={listRef} data-testid="documents-list" data-virtualized="true" style={{ height: totalSize, position: 'relative' }}>
+      {items.map((item) => {
         const row = rows[item.index]!;
         return (
           <div
-            key={item.key}
+            key={row.type === 'year' ? `y${row.year}` : row.doc.id}
             data-index={item.index}
-            ref={v.measureElement}
-            style={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${item.start - v.options.scrollMargin}px)` }}
+            ref={measure}
+            style={{ position: 'absolute', top: 0, left: 0, width: '100%', transform: `translateY(${item.start}px)` }}
           >
             <RowView row={row} />
           </div>

@@ -14,18 +14,18 @@ test('перемикання профілю змінює вміст усіх в�
   await page.getByRole('button', { name: /Чия картка/ }).click();
   await page.getByRole('button', { name: 'Додати профіль' }).click();
   await page.getByLabel('Імʼя або хто це').fill('Тато');
-  await page.getByRole('button', { name: 'Зберегти' }).click();
+  await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Чия картка: Тато' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Головна' }).click();
   await expect(page.getByText('Документів ще немає')).toBeVisible();
-  await page.getByRole('link', { name: 'Документи' }).click();
+  await page.getByRole('link', { name: 'Документи', exact: true }).click();
   await expect(page.getByTestId('document-card')).toHaveCount(0);
   await addDocument(page, { files: ['page-2.jpg'], title: 'Татів аналіз' });
 
   await page.getByRole('button', { name: /Чия картка/ }).click();
   await page.getByRole('button', { name: 'Перемкнути на профіль Мама' }).click();
-  await page.getByRole('link', { name: 'Документи' }).click();
+  await page.getByRole('link', { name: 'Документи', exact: true }).click();
   await expect(page.getByTestId('document-card')).toHaveCount(1);
   await expect(page.getByTestId('document-card')).toContainText('Мамин аналіз');
   await page.getByRole('link', { name: 'Головна' }).click();
@@ -38,7 +38,7 @@ test('перейменування і видалення профілю з пі�
   await page.goto('./#/settings');
   await page.getByRole('button', { name: 'Додати профіль' }).click();
   await page.getByLabel('Імʼя або хто це').fill('Тато');
-  await page.getByRole('button', { name: 'Зберегти' }).click();
+  await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
 
   await page.getByRole('button', { name: /Чия картка/ }).click();
   await page.getByRole('button', { name: 'Перемкнути на профіль Тато' }).click();
@@ -47,7 +47,7 @@ test('перейменування і видалення профілю з пі�
 
   await page.getByRole('button', { name: 'Перейменувати: Тато' }).click();
   await page.getByLabel('Імʼя або хто це').fill('Тато Іван');
-  await page.getByRole('button', { name: 'Зберегти' }).click();
+  await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
   await expect(page.getByText('Тато Іван').first()).toBeVisible();
 
   await page.getByRole('button', { name: 'Видалити профіль: Тато Іван' }).click();

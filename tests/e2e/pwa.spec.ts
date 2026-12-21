@@ -39,7 +39,7 @@ test('застосунок відкривається офлайн після п
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('link', { name: 'Додати документ' })).toBeVisible();
-  await page.getByRole('link', { name: 'Документи' }).click();
+  await page.getByRole('link', { name: 'Документи', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Документи' })).toBeVisible();
   await context.setOffline(false);
 });

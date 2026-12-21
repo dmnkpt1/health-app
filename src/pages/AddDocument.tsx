@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowUp, Camera, FileUp, X } from 'lucide-react';
+import { ArrowUp, Camera, FileUp, ScanText, X } from 'lucide-react';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { useToast } from '@/app/ToastProvider';
 import { createDocument, getDocument, listInstitutions, updateDocument, type PreparedFile } from '@/db/repositories/documents';
@@ -19,6 +19,8 @@ import { useObjectUrl } from '@/lib/useObjectUrl';
 import { cn } from '@/lib/cn';
 import { uk } from '@/i18n/uk';
 import { KindIcon } from '@/components/KindIcon';
+import { ConfirmDialog } from '@/components/ui/dialog';
+import { db } from '@/db/schema';
 
 interface PageItem {
   key: string;
@@ -56,6 +58,10 @@ export default function AddDocument() {
   const cameraRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const institutions = useLiveQuery(listInstitutions, []);
+  // Перемикач «Розпізнати» видно лише зі збереженим ключем API (SPEC §5, фаза 3).
+  const hasKey = useLiveQuery(async () => !!(await db.settings.get('apiKey'))?.value, [], false);
+  const [recognize, setRecognize] = useState(false);
+  const [consentOpen, setConsentOpen] = useState(false);
 
   useEffect(() => {
     if (!editId) return;
@@ -131,6 +137,15 @@ export default function AddDocument() {
       document.querySelector<HTMLElement>('[aria-invalid="true"], [data-error="true"]')?.focus();
       return;
     }
+    if (!isEdit && hasKey && recognize) {
+      setConsentOpen(true);
+      return;
+    }
+    await save(false);
+  }
+
+  async function save(withRecognition: boolean) {
+    setConsentOpen(false);
     setSaving(true);
     try {
       const fields = { kind: kind!, title, date, institution, bodyAreas, notes };
@@ -142,7 +157,7 @@ export default function AddDocument() {
         const doc = await createDocument({ profileId: profile.id, ...fields }, pages.map((p) => p.prepared));
         void requestPersistOnce();
         toast(uk.add.saved);
-        navigate(`/documents/${doc.id}`, { replace: true });
+        navigate(withRecognition ? `/documents/${doc.id}/review` : `/documents/${doc.id}`, { replace: true });
       }
     } catch {
       toast(uk.errors.saveFailed, 'error');
@@ -328,6 +343,33 @@ export default function AddDocument() {
           {(p) => <Textarea {...p} value={notes} onChange={(e) => setNotes(e.target.value)} />}
         </Field>
       </section>
+
+      {!isEdit && hasKey && (
+        <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-xl border-2 border-brand bg-brand-light p-3">
+          <input
+            type="checkbox"
+            className="mt-1 h-7 w-7 shrink-0 accent-brand"
+            checked={recognize}
+            onChange={(e) => setRecognize(e.target.checked)}
+          />
+          <span>
+            <span className="flex items-center gap-2 font-bold">
+              <ScanText aria-hidden="true" /> {uk.recognize.toggle}
+            </span>
+            <span className="block text-ink-muted">{uk.recognize.toggleHint}</span>
+          </span>
+        </label>
+      )}
+
+      <ConfirmDialog
+        open={consentOpen}
+        title={uk.recognize.consentTitle}
+        text={uk.recognize.consentText}
+        confirmLabel={uk.recognize.consentYes}
+        busy={saving}
+        onConfirm={() => void save(true)}
+        onCancel={() => setConsentOpen(false)}
+      />
 
       <div className="flex flex-col gap-3">
         <Button type="submit" size="lg" block disabled={saving || processing > 0}>

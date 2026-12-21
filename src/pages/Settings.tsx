@@ -11,6 +11,7 @@ import { useToast } from '@/app/ToastProvider';
 import { FONT_SCALES } from '@/app/useFontScale';
 import { APP_VERSION } from '@/app/version';
 import { Avatar } from '@/components/Avatar';
+import { ApiSettings } from '@/components/ApiSettings';
 import { ProfileForm } from '@/components/ProfileForm';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { ConfirmDialog, Dialog } from '@/components/ui/dialog';
@@ -103,6 +104,8 @@ export default function Settings() {
           <RotateCcw aria-hidden="true" /> {uk.settings.restore}
         </Link>
       </section>
+
+      <ApiSettings />
 
       <section aria-labelledby="about" className="space-y-2">
         <h2 id="about" className="text-xl font-bold">

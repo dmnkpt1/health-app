@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { addDocument, expect, onboard, test } from './fixtures';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { addDocument, expect, onboard, saveFile, test } from './fixtures';
 import type { Page } from '@playwright/test';
 
 const PASSWORD = 'тестовий-пароль-123';
@@ -19,12 +19,11 @@ async function makeBackup(page: Page, outDir: string): Promise<string> {
   await page.getByRole('button', { name: 'Створити копію' }).click();
   const save = page.getByRole('button', { name: 'Зберегти файл копії' });
   await expect(save).toBeVisible({ timeout: 30_000 });
-  const downloadPromise = page.waitForEvent('download');
-  await save.click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^medkartka-\d{4}-\d{2}-\d{2}\.fhv$/);
-  const path = `${outDir}/${download.suggestedFilename()}`;
-  await download.saveAs(path);
+  const file = await saveFile(page, () => save.click());
+  expect(file.name).toMatch(/^medkartka-\d{4}-\d{2}-\d{2}\.fhv$/);
+  const path = `${outDir}/${file.name}`;
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(path, file.bytes);
   // Застосунок записує lastBackupAt і повертається в налаштування
   await expect(page).toHaveURL(/#\/settings$/);
   await expect(page.getByText('Резервну копію збережено')).toBeVisible();

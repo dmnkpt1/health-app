@@ -201,7 +201,7 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold">{uk.measurements.rowN(n)}</h2>
         {onRemove && (
-          <Button variant="ghost" size="icon" className="text-danger" onClick={onRemove} aria-label={uk.measurements.removeRow(n)}>
+          <Button variant="dangerGhost" size="icon" onClick={onRemove} aria-label={uk.measurements.removeRow(n)}>
             <X aria-hidden="true" />
           </Button>
         )}

@@ -11,6 +11,7 @@ export const buttonVariants = cva(
         primary: 'bg-brand text-white hover:bg-brand-dark active:bg-brand-dark',
         secondary: 'bg-white text-brand border-2 border-brand hover:bg-brand-light',
         ghost: 'bg-transparent text-brand hover:bg-brand-light',
+        dangerGhost: 'bg-transparent text-danger hover:bg-danger-bg',
         danger: 'bg-danger text-white hover:opacity-90',
         dangerOutline: 'bg-white text-danger border-2 border-danger hover:bg-danger-bg',
       },

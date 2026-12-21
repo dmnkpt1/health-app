@@ -25,8 +25,9 @@ export default defineConfig({
   base: '/health-app/',
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // Цільові браузери зі SPEC §8: iOS Safari 16.4+, Chrome Android 110+.
-  build: { target: ['safari16.4', 'chrome110'], chunkSizeWarningLimit: 1500 },
+  build: { target: ['safari16.4', 'chrome110'], chunkSizeWarningLimit: 1500, minify: 'terser', terserOptions: { compress: { passes: 2 } } },
   plugins: [
+    stripDictionarySources(),
     react(),
     cspPlugin(),
     VitePWA({
@@ -70,3 +71,20 @@ export default defineConfig({
     }),
   ],
 });
+
+/**
+ * У словнику `units[].source` — посилання на джерела коефіцієнтів для людей, які перевіряють дані.
+ * Застосунку вони не потрібні, тож у бандл (SPEC §8, ліміт 400 КБ) їх не беремо; у репозиторії лишаються.
+ */
+function stripDictionarySources(): Plugin {
+  return {
+    name: 'strip-dictionary-sources',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.endsWith('/src/data/biomarkers.json')) return null;
+      const data = JSON.parse(code) as { units?: { source?: string }[] }[];
+      for (const b of data) for (const u of b.units ?? []) delete u.source;
+      return { code: JSON.stringify(data), map: null };
+    },
+  };
+}

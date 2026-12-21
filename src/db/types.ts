@@ -96,4 +96,5 @@ export type SettingKey =
   | 'apiKey'
   | 'aliasOverrides'
   | 'iosHintDismissed'
-  | 'persistRequested';
+  | 'persistRequested'
+  | 'pinnedBiomarkers';

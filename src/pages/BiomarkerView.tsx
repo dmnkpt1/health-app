@@ -1,0 +1,78 @@
+import { Link, useParams } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useActiveProfile } from '@/app/ProfileProvider';
+import { db } from '@/db/schema';
+import { listMeasurements } from '@/db/repositories/measurements';
+import { measurementKey, referenceSegments, summarize } from '@/domain/series';
+import { formatDate } from '@/domain/dates';
+import { formatValue } from '@/domain/numbers';
+import { BiomarkerChart } from '@/components/BiomarkerChart';
+import { FlagBadge } from '@/components/FlagBadge';
+import { uk } from '@/i18n/uk';
+import { normText } from '@/domain/normText';
+
+export default function BiomarkerView() {
+  const { key: rawKey = '' } = useParams();
+  const key = decodeURIComponent(rawKey);
+  const profile = useActiveProfile();
+  const data = useLiveQuery(async () => {
+    const ms = (await listMeasurements(profile.id)).filter((m) => measurementKey(m) === key);
+    const docIds = [...new Set(ms.map((m) => m.documentId).filter((x): x is string => !!x))];
+    const docs = (await db.documents.bulkGet(docIds)).filter((d) => !!d);
+    return { summary: summarize(ms)[0], docs: new Map(docs.map((d) => [d!.id, d!])) };
+  }, [profile.id, key]);
+
+  if (!data) return <p>{uk.common.loading}</p>;
+  const s = data.summary;
+  if (!s) return <p role="alert">{uk.biomarkers.notFound}</p>;
+  const unit = s.biomarker?.canonicalUnit ?? s.latest.unit ?? '';
+  const hidden = s.points.filter((p) => p.y === undefined).length;
+
+  return (
+    <div className="space-y-5">
+      <h1 className="break-words text-2xl font-bold">{s.name}</h1>
+      <p className="text-lg">
+        {uk.biomarkers.lastValue}:{' '}
+        <strong>
+          {formatValue(s.latest.value)}
+          {s.latest.unit ? ` ${s.latest.unit}` : ''}
+        </strong>{' '}
+        ({formatDate(s.latest.date)}) <FlagBadge flag={s.latest.flag} />
+      </p>
+      <BiomarkerChart points={s.points} segments={referenceSegments(s.points)} unit={unit} label={uk.biomarkers.chartLabel(s.name, unit)} />
+      {referenceSegments(s.points).length > 0 && <p className="text-ink-muted">{uk.biomarkers.normBand}</p>}
+      {hidden > 0 && <p className="text-ink-muted">{uk.biomarkers.notOnChart}</p>}
+
+      <section aria-labelledby="history" className="space-y-2">
+        <h2 id="history" className="text-xl font-bold">
+          {uk.biomarkers.history}
+        </h2>
+        <ul className="space-y-2">
+          {[...s.points].reverse().map((p) => {
+            const doc = p.documentId ? data.docs.get(p.documentId) : undefined;
+            return (
+              <li key={p.id} className="space-y-1 rounded-xl border-2 border-gray-300 p-3" data-testid="history-row">
+                <p className="font-bold">{formatDate(p.date)}</p>
+                <p className="text-lg">
+                  <strong>
+                    {formatValue(p.value)}
+                    {p.unit ? ` ${p.unit}` : ''}
+                  </strong>{' '}
+                  <FlagBadge flag={p.flag} />
+                </p>
+                <p className="text-ink-muted">
+                  {uk.biomarkers.colNorm}: {normText(p)}
+                </p>
+                {doc && (
+                  <Link to={`/documents/${doc.id}`} className="inline-flex min-h-touch items-center font-semibold text-brand underline">
+                    {uk.biomarkers.colDocument}: {doc.title}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+  );
+}

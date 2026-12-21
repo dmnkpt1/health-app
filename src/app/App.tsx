@@ -15,7 +15,11 @@ const AddDocument = lazy(() => import('@/pages/AddDocument'));
 const Settings = lazy(() => import('@/pages/Settings'));
 const Backup = lazy(() => import('@/pages/Backup'));
 const Restore = lazy(() => import('@/pages/Restore'));
-const Placeholder = lazy(() => import('@/pages/Placeholder'));
+const MeasurementsForm = lazy(() => import('@/pages/MeasurementsForm'));
+const Biomarkers = lazy(() => import('@/pages/Biomarkers'));
+const BiomarkerView = lazy(() => import('@/pages/BiomarkerView'));
+const DoctorMode = lazy(() => import('@/pages/DoctorMode'));
+const DoctorTopic = lazy(() => import('@/pages/DoctorTopic'));
 
 /** Кожна сторінка — у власному error boundary (SPEC §8). */
 function Page({ children }: { children: ReactNode }) {
@@ -48,8 +52,11 @@ function Gate() {
         <Route path="documents/:id" element={<Page><DocumentView /></Page>} />
         <Route path="documents/:id/edit" element={<Page><AddDocument /></Page>} />
         <Route path="add" element={<Page><AddDocument /></Page>} />
-        <Route path="biomarkers" element={<Page><Placeholder title={uk.nav.biomarkers} /></Page>} />
-        <Route path="doctor" element={<Page><Placeholder title={uk.nav.doctor} /></Page>} />
+        <Route path="documents/:id/measurements" element={<Page><MeasurementsForm /></Page>} />
+        <Route path="biomarkers" element={<Page><Biomarkers /></Page>} />
+        <Route path="biomarkers/:key" element={<Page><BiomarkerView /></Page>} />
+        <Route path="doctor" element={<Page><DoctorMode /></Page>} />
+        <Route path="doctor/:topic" element={<Page><DoctorTopic /></Page>} />
         <Route path="settings" element={<Page><Settings /></Page>} />
         <Route path="settings/backup" element={<Page><Backup /></Page>} />
         <Route path="settings/restore" element={<Page><Restore /></Page>} />

@@ -4,6 +4,7 @@ import { Camera } from 'lucide-react';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { recentDocuments } from '@/db/repositories/documents';
 import { BackupBanner } from '@/components/BackupBanner';
+import { AttentionBlock } from '@/components/AttentionBlock';
 import { DocumentCard } from '@/components/DocumentCard';
 import { IosInstallHint } from '@/components/IosInstallHint';
 import { buttonVariants } from '@/components/ui/button';
@@ -19,6 +20,7 @@ export default function Home() {
         <Camera aria-hidden="true" className="h-8 w-8" />
         {uk.home.addDocument}
       </Link>
+      <AttentionBlock profileId={profile.id} />
       <BackupBanner />
       <IosInstallHint />
       <section aria-labelledby="recent" className="space-y-3">

@@ -49,7 +49,11 @@ export async function updateDocument(id: string, patch: Partial<DocumentInput>):
     if (key in patch) clean[key] = patch[key]?.trim() || undefined;
   }
   if (patch.title !== undefined) clean.title = patch.title.trim();
-  await db.documents.update(id, clean);
+  // Дата показників = дата документа, тож змінюємо їх разом в одній транзакції.
+  await db.transaction('rw', db.documents, db.measurements, async () => {
+    await db.documents.update(id, clean);
+    if (patch.date) await db.measurements.where('documentId').equals(id).modify({ date: patch.date });
+  });
 }
 
 export async function deleteDocument(id: string): Promise<void> {

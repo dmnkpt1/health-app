@@ -86,17 +86,30 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
               ifOverflow="extendDomain"
             />
           )}
-          {bands.map((b, i) => (
-            <ReferenceArea
-              key={`b${i}`}
-              x1={b.x1 ?? domain[0]}
-              x2={b.kind === 'line' ? (b.x1 ?? domain[0]) + DAY * 2 : (b.x2 ?? domain[1])}
-              fill="#8a5a00"
-              fillOpacity={b.kind === 'line' ? 0.6 : 0.1}
-              stroke="none"
-              label={{ value: b.label, position: 'insideTopLeft', fontSize: 13, fill: '#5c3d00' }}
-            />
-          ))}
+          {bands.map((b, i) => {
+            // Обрізаємо подію до видимого проміжку; повністю поза ним — не малюємо.
+            const from = Math.max(b.x1 ?? domain[0], domain[0]);
+            const to = Math.min(b.kind === 'line' ? from + DAY * 2 : (b.x2 ?? domain[1]), domain[1]);
+            if (to <= from || (b.x1 ?? domain[0]) > domain[1]) return null;
+            if (b.kind === 'line' && b.x1 !== undefined && b.x1 < domain[0]) return null;
+            return (
+              <ReferenceArea
+                key={`b${i}`}
+                x1={from}
+                x2={to}
+                fill="#8a5a00"
+                fillOpacity={b.kind === 'line' ? 0.6 : 0.1}
+                stroke="none"
+                // Подія в правій половині — підпис вирівнюємо праворуч, щоб він не виходив за графік.
+                label={{
+                  value: b.label,
+                  position: from > (domain[0] + domain[1]) / 2 ? 'insideTopRight' : 'insideTopLeft',
+                  fontSize: 14,
+                  fill: '#5c3d00',
+                }}
+              />
+            );
+          })}
           <Tooltip
             labelFormatter={(t: number) => formatDate(new Date(t).toISOString())}
             formatter={(v: number) => [`${formatNumber(v, 2)} ${unit}`, '']}

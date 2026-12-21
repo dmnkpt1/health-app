@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Camera } from 'lucide-react';
+import { BellRing, Camera, Pill } from 'lucide-react';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { recentDocuments } from '@/db/repositories/documents';
 import { BackupBanner } from '@/components/BackupBanner';
 import { AttentionBlock } from '@/components/AttentionBlock';
+import { RemindersBlock } from '@/components/RemindersBlock';
 import { DocumentCard } from '@/components/DocumentCard';
 import { IosInstallHint } from '@/components/IosInstallHint';
 import { buttonVariants } from '@/components/ui/button';
@@ -20,6 +21,7 @@ export default function Home() {
         <Camera aria-hidden="true" className="h-8 w-8" />
         {uk.home.addDocument}
       </Link>
+      <RemindersBlock profileId={profile.id} />
       <AttentionBlock profileId={profile.id} />
       <BackupBanner />
       <IosInstallHint />
@@ -41,6 +43,14 @@ export default function Home() {
           </Link>
         )}
       </section>
+      <nav aria-label={uk.home.more} className="grid grid-cols-1 gap-2">
+        <Link to="/events" className={buttonVariants({ variant: 'secondary', block: true })}>
+          <Pill aria-hidden="true" /> {uk.home.events}
+        </Link>
+        <Link to="/reminders" className={buttonVariants({ variant: 'secondary', block: true })}>
+          <BellRing aria-hidden="true" /> {uk.home.reminders}
+        </Link>
+      </nav>
     </div>
   );
 }

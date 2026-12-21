@@ -19,3 +19,12 @@ export function formatNumber(n: number, maxFractionDigits = 3): string {
 export function formatValue(v: number | string): string {
   return typeof v === 'number' ? formatNumber(v) : v;
 }
+
+/**
+ * «12 нг/мл» без переносу посередині: нерозривний пробіл між числом і одиницею
+ * та word joiner після «/», щоб «нг/мл» не розривалось на два рядки.
+ */
+export function formatValueUnit(value: number | string, unit?: string): string {
+  const v = formatValue(value);
+  return unit ? `${v}\u00a0${unit.replace(/\//g, '/\u2060')}` : v;
+}

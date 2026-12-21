@@ -73,3 +73,14 @@ test('share target: файли з «Поділитися» відкривают�
   await expect(page).toHaveURL(/#\/add/);
   await expect(page.getByTestId('page-preview')).toHaveCount(1, { timeout: 20_000 });
 });
+
+test('Chrome вважає застосунок встановлюваним (замість PWA-категорії Lighthouse, якої немає в v12)', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  const cdp = await page.context().newCDPSession(page);
+  const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+  expect(installabilityErrors).toEqual([]);
+  const { errors } = await cdp.send('Page.getAppManifest');
+  expect(errors).toEqual([]);
+});

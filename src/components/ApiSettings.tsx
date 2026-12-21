@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { KeyRound } from 'lucide-react';
+import { ChevronDown, KeyRound } from 'lucide-react';
 import { db } from '@/db/schema';
 import { deleteSetting, setSetting } from '@/db/repositories/settings';
 import { DEFAULT_MODEL } from '@/extract/claude';
@@ -48,17 +48,26 @@ export function ApiSettings() {
           )}
         </Field>
       )}
-      <Field label={uk.api.model}>
-        {(p) => (
-          <Input
-            {...p}
-            value={model ?? saved.model ?? DEFAULT_MODEL}
-            autoComplete="off"
-            onChange={(e) => setModel(e.target.value)}
-            onBlur={() => model !== undefined && setSetting('claudeModel', model.trim() || DEFAULT_MODEL)}
-          />
-        )}
-      </Field>
+      {/* Модель потрібна рідко — ховаємо, щоб не лякати технічним полем. */}
+      <details className="rounded-xl border-2 border-gray-300 px-3">
+        <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
+          {uk.api.advanced}
+          <ChevronDown aria-hidden="true" />
+        </summary>
+        <div className="pb-3">
+          <Field label={uk.api.model}>
+            {(p) => (
+              <Input
+                {...p}
+                value={model ?? saved.model ?? DEFAULT_MODEL}
+                autoComplete="off"
+                onChange={(e) => setModel(e.target.value)}
+                onBlur={() => model !== undefined && setSetting('claudeModel', model.trim() || DEFAULT_MODEL)}
+              />
+            )}
+          </Field>
+        </div>
+      </details>
       {hasKey ? (
         <Button
           variant="dangerOutline"

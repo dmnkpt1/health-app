@@ -21,10 +21,11 @@ export function Header() {
           type="button"
           onClick={() => setOpen(true)}
           className="flex min-h-touch items-center gap-2 rounded-xl px-2 text-left hover:bg-brand-light"
-          aria-label={`${uk.profile.switcherLabel}: ${active.name}`}
           aria-haspopup="dialog"
         >
           <Avatar profile={active} />
+          {/* Назва кнопки містить видимий текст (WCAG 2.5.3): «Чия картка: Мама». */}
+          <span className="sr-only">{uk.profile.switcherLabel}: </span>
           <span className="text-lg font-bold">{active.name}</span>
           <ChevronDown aria-hidden="true" className="h-5 w-5" />
         </button>
@@ -58,7 +59,6 @@ export function Header() {
               <button
                 key={p.id}
                 type="button"
-                aria-label={uk.profile.switchTo(p.name)}
                 aria-current={p.id === active.id ? 'true' : undefined}
                 onClick={async () => {
                   await setActive(p.id);
@@ -67,7 +67,10 @@ export function Header() {
                 className="flex min-h-touch items-center gap-3 rounded-xl border-2 border-gray-300 px-3 py-2 text-left text-lg hover:border-brand aria-[current=true]:border-brand aria-[current=true]:bg-brand-light"
               >
                 <Avatar profile={p} />
-                <span className="flex-1 font-semibold">{p.name}</span>
+                <span className="flex-1 font-semibold">
+                  <span className="sr-only">{uk.profile.switchToPrefix} </span>
+                  {p.name}
+                </span>
                 {p.id === active.id && <Check aria-hidden="true" className="h-6 w-6 text-brand" />}
               </button>
             ))}

@@ -51,14 +51,14 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
             domain={domain}
             ticks={ts.length <= 4 ? ts : undefined}
             tickFormatter={fmtShort}
-            tick={{ fontSize: 14, fill: '#4a4a4a' }}
+            tick={{ fontSize: 16, fill: '#3d3d3d' }}
           />
           <YAxis
             domain={['auto', 'auto']}
             tickFormatter={(v: number) => formatNumber(v, 2)}
-            tick={{ fontSize: 14, fill: '#4a4a4a' }}
-            width={52}
-            label={unit ? { value: unit, angle: -90, position: 'insideLeft', fontSize: 14, fill: '#4a4a4a' } : undefined}
+            tick={{ fontSize: 16, fill: '#3d3d3d' }}
+            width={58}
+            label={unit ? { value: unit, angle: -90, position: 'insideLeft', fontSize: 16, fill: '#3d3d3d' } : undefined}
           />
           {segments.map((s, i) => (
             <ReferenceArea
@@ -104,7 +104,7 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
                 label={{
                   value: b.label,
                   position: from > (domain[0] + domain[1]) / 2 ? 'insideTopRight' : 'insideTopLeft',
-                  fontSize: 14,
+                  fontSize: 16,
                   fill: '#5c3d00',
                 }}
               />

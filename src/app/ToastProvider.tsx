@@ -22,7 +22,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const dismiss = (id: number) => setToasts((t) => t.filter((x) => x.id !== id));
   const show = useCallback((text: string, kind: ToastKind = 'success') => {
     const id = ++seq;
-    setToasts((t) => [...t.slice(-2), { id, text, kind }]);
+    // Лише одне повідомлення за раз: стос із кількох закриває пів екрана і плутає.
+    setToasts([{ id, text, kind }]);
     setTimeout(() => dismiss(id), kind === 'error' ? 8000 : 4000);
   }, []);
   return (

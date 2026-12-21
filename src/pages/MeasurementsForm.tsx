@@ -14,6 +14,7 @@ import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
 import { uk } from '@/i18n/uk';
+import { useFocusFirstError } from '@/lib/focusFirstError';
 
 export interface Row {
   key: string;
@@ -67,6 +68,7 @@ export default function MeasurementsForm() {
   const [doc, setDoc] = useState<MedDocument | null>();
   const [rows, setRows] = useState<Row[]>([]);
   const [errors, setErrors] = useState<Record<string, { name?: string; value?: string }>>({});
+  const [formRef, focusError] = useFocusFirstError();
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -115,7 +117,10 @@ export default function MeasurementsForm() {
       if (er.name || er.value) errs[r.key] = er;
     }
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    if (Object.keys(errs).length) {
+      focusError();
+      return;
+    }
     setSaving(true);
     try {
       await replaceDocumentMeasurements(doc, filled.map(rowToDraft));
@@ -128,7 +133,7 @@ export default function MeasurementsForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">{uk.measurements.title}</h1>
         <p className="text-lg font-semibold">

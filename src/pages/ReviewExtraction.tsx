@@ -17,6 +17,7 @@ import { PageViewer } from '@/components/PageViewer';
 import { Button } from '@/components/ui/button';
 import { uk } from '@/i18n/uk';
 import { MeasurementRow, emptyRow, rowToDraft, type Row } from './MeasurementsForm';
+import { useFocusFirstError } from '@/lib/focusFirstError';
 
 const num = (n: number | undefined) => (n === undefined ? '' : formatNumber(n));
 
@@ -55,6 +56,7 @@ export default function ReviewExtraction() {
   const [result, setResult] = useState<ExtractionResult>();
   const [rows, setRows] = useState<Row[]>([]);
   const [errors, setErrors] = useState<Record<string, { name?: string; value?: string }>>({});
+  const [formRef, focusError] = useFocusFirstError();
   const [saving, setSaving] = useState(false);
   const controller = useRef<AbortController>();
   // Що підібрав matching.ts — щоб зберегти в aliasOverrides лише ручні зіставлення.
@@ -139,7 +141,7 @@ export default function ReviewExtraction() {
     }
     setErrors(errs);
     if (Object.keys(errs).length) {
-      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      focusError();
       return;
     }
     setSaving(true);
@@ -173,7 +175,7 @@ export default function ReviewExtraction() {
   }
 
   return (
-    <form onSubmit={confirm} noValidate className="space-y-5">
+    <form ref={formRef} onSubmit={confirm} noValidate className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">{uk.recognize.reviewTitle}</h1>
         <p className="text-lg font-semibold">

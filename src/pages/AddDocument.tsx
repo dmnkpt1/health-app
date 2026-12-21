@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowUp, Camera, FileUp, ScanText, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Camera, FileUp, ScanText, X } from 'lucide-react';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { useToast } from '@/app/ToastProvider';
 import { createDocument, getDocument, listInstitutions, updateDocument, type PreparedFile } from '@/db/repositories/documents';
@@ -25,6 +25,7 @@ import { uk } from '@/i18n/uk';
 import { KindIcon } from '@/components/KindIcon';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { db } from '@/db/schema';
+import { useFocusFirstError } from '@/lib/focusFirstError';
 
 interface PageItem {
   key: string;
@@ -65,6 +66,7 @@ export default function AddDocument() {
     if (saveError) saveErrorRef.current?.focus();
   }, [saveError]);
   const [saving, setSaving] = useState(false);
+  const [formRef, focusError] = useFocusFirstError();
   const [loaded, setLoaded] = useState(!isEdit);
   const cameraRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -145,7 +147,8 @@ export default function AddDocument() {
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
-      document.querySelector<HTMLElement>('[aria-invalid="true"], [data-error="true"]')?.focus();
+      // Помилки вгорі форми, а кнопка «Зберегти» внизу: прокручуємо до першої і ставимо фокус.
+      focusError();
       return;
     }
     if (!isEdit && hasKey && recognize) {
@@ -197,7 +200,7 @@ export default function AddDocument() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-6">
       <h1 className="text-2xl font-bold">{isEdit ? uk.add.editTitle : uk.add.title}</h1>
 
       {!isEdit && (
@@ -223,6 +226,7 @@ export default function AddDocument() {
             className="sr-only"
             tabIndex={-1}
             aria-hidden="true"
+            aria-label={uk.add.takePhoto}
             onChange={onPick}
           />
           <input
@@ -234,6 +238,7 @@ export default function AddDocument() {
             className="sr-only"
             tabIndex={-1}
             aria-hidden="true"
+            aria-label={uk.add.chooseFile}
             onChange={onPick}
           />
           {errors.files && (
@@ -254,16 +259,8 @@ export default function AddDocument() {
                   item={p}
                   index={i}
                   onRemove={() => setPages((cur) => cur.filter((x) => x.key !== p.key))}
-                  onMoveUp={
-                    i > 0
-                      ? () =>
-                          setPages((cur) => {
-                            const next = [...cur];
-                            [next[i - 1], next[i]] = [next[i]!, next[i - 1]!];
-                            return next;
-                          })
-                      : undefined
-                  }
+                  onMoveUp={i > 0 ? () => setPages((cur) => swap(cur, i - 1, i)) : undefined}
+                  onMoveDown={i < pages.length - 1 ? () => setPages((cur) => swap(cur, i, i + 1)) : undefined}
                 />
               ))}
             </ol>
@@ -419,7 +416,22 @@ export default function AddDocument() {
   );
 }
 
-function PagePreview({ item, index, onRemove, onMoveUp }: { item: PageItem; index: number; onRemove: () => void; onMoveUp?: () => void }) {
+function swap<T>(list: T[], a: number, b: number): T[] {
+  const next = [...list];
+  [next[a], next[b]] = [next[b]!, next[a]!];
+  return next;
+}
+
+interface PagePreviewProps {
+  item: PageItem;
+  index: number;
+  onRemove: () => void;
+  onMoveUp?: () => void;
+  onMoveDown?: () => void;
+}
+
+/** Мініатюра сторінки з підписаними кнопками «Вище» / «Нижче» / «Прибрати» (app-review №12). */
+function PagePreview({ item, index, onRemove, onMoveUp, onMoveDown }: PagePreviewProps) {
   const url = useObjectUrl(item.prepared.thumbnail ?? (item.prepared.mime.startsWith('image/') ? item.prepared.blob : undefined));
   const n = index + 1;
   return (
@@ -431,14 +443,19 @@ function PagePreview({ item, index, onRemove, onMoveUp }: { item: PageItem; inde
         {uk.add.pageN(n)}
         {item.prepared.pageCount && item.prepared.pageCount > 1 ? ` (PDF, ${item.prepared.pageCount})` : ''}
       </p>
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2">
         {onMoveUp && (
-          <Button variant="secondary" size="icon" onClick={onMoveUp} aria-label={uk.add.movePageUp(n)}>
-            <ArrowUp aria-hidden="true" />
+          <Button variant="secondary" block className="px-2" onClick={onMoveUp} aria-label={uk.add.movePageUp(n)}>
+            <ArrowUp aria-hidden="true" /> {uk.add.pageUp}
           </Button>
         )}
-        <Button variant="dangerOutline" size="icon" onClick={onRemove} aria-label={uk.add.removePage(n)}>
-          <X aria-hidden="true" />
+        {onMoveDown && (
+          <Button variant="secondary" block className="px-2" onClick={onMoveDown} aria-label={uk.add.movePageDown(n)}>
+            <ArrowDown aria-hidden="true" /> {uk.add.pageDown}
+          </Button>
+        )}
+        <Button variant="dangerOutline" block className="px-2" onClick={onRemove} aria-label={uk.add.removePage(n)}>
+          <X aria-hidden="true" /> {uk.add.pageRemove}
         </Button>
       </div>
     </li>

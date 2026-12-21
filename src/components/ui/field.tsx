@@ -28,7 +28,9 @@ export function Field({ label, hint, error, optional, children }: FieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errId = `${id}-err`;
-  const describedBy = [hint && hintId, error && errId].filter(Boolean).join(' ') || undefined;
+  // Під час помилки підказку ховаємо: помилка її повторює (app-review №5).
+  const showHint = !!hint && !error;
+  const describedBy = [showHint && hintId, error && errId].filter(Boolean).join(' ') || undefined;
   return (
     <div className="space-y-1">
       <label htmlFor={id} className="block font-semibold">
@@ -36,7 +38,7 @@ export function Field({ label, hint, error, optional, children }: FieldProps) {
         {optional && <span className="font-normal text-ink-muted"> (необовʼязково)</span>}
       </label>
       {children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
-      {hint && (
+      {showHint && (
         <p id={hintId} className="text-ink-muted">
           {hint}
         </p>

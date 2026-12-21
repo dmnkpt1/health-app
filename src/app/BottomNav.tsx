@@ -13,23 +13,25 @@ const items = [
 export function BottomNav() {
   return (
     <nav aria-label={uk.nav.mainNavigation} className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-gray-300 bg-white">
-      <ul className="mx-auto grid max-w-2xl grid-cols-4">
+      {/* Колонки за шириною підпису: «Документи» і «Показники» довші за «Лікарю». */}
+      <ul className="mx-auto flex max-w-2xl">
         {items.map(({ to, label, Icon, end }) => (
-          <li key={to}>
+          <li key={to} className="flex-auto">
             <NavLink
               to={to}
               end={end}
               className={({ isActive }) =>
                 cn(
-                  // Підписи меню — фіксовані 16px: при 18px+ і масштабі 130% чотири слова не вміщуються в 390px.
-                  'flex min-h-[4rem] flex-col items-center justify-center gap-0.5 px-0.5 text-[16px] font-semibold leading-tight tracking-tight',
+                  // Підписи масштабуються разом з текстом (0.8rem = 16px × масштаб), але не ширші за
+                  // 5.4vw: на екрані 360px при 130% чотири підписи інакше не вміщуються (app-review №9).
+                  'nav-label flex min-h-[4rem] flex-col items-center justify-center gap-0.5 font-semibold leading-tight tracking-tight',
                   isActive ? 'text-brand' : 'text-ink-muted',
                 )
               }
             >
               {({ isActive }) => (
                 <>
-                  <span className={cn('rounded-full px-4 py-0.5', isActive && 'bg-brand-light')}>
+                  <span className={cn('rounded-full px-[0.6rem] py-0.5', isActive && 'bg-brand-light')}>
                     <Icon aria-hidden="true" className="h-7 w-7" />
                   </span>
                   {label}

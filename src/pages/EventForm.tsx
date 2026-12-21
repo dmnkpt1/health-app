@@ -11,6 +11,7 @@ import { Chip } from '@/components/ui/chip';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { Field, Input, Textarea } from '@/components/ui/field';
 import { uk } from '@/i18n/uk';
+import { useFocusFirstError } from '@/lib/focusFirstError';
 
 const TYPES: EventType[] = ['medication', 'diagnosis', 'procedure', 'lifestyle', 'note'];
 
@@ -35,6 +36,7 @@ export default function EventForm() {
   const [confirmed, setConfirmed] = useState(false);
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Errors>({});
+  const [formRef, focusError] = useFocusFirstError();
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(!isEdit);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -63,7 +65,7 @@ export default function EventForm() {
     if (endDate && isIsoDate(startDate) && endDate < startDate) e.endDate = uk.events.endBeforeStart;
     setErrors(e);
     if (Object.keys(e).length) {
-      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      focusError();
       return;
     }
     setSaving(true);
@@ -84,7 +86,7 @@ export default function EventForm() {
   if (!loaded) return <p>{uk.common.loading}</p>;
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-5">
       <h1 className="text-2xl font-bold">{isEdit ? uk.events.editTitle : uk.events.newTitle}</h1>
 
       <fieldset className="space-y-2">

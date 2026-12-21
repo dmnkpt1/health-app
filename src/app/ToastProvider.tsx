@@ -29,10 +29,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastCtx.Provider value={show}>
       {children}
+      {/* Зверху, під шапкою: унизу повідомлення накривало кнопки гортання сторінок (app-review №15). */}
       <div
         aria-live="polite"
         role="status"
-        className="pointer-events-none fixed inset-x-0 bottom-28 z-50 flex flex-col items-center gap-2 px-4"
+        className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)_+_4.5rem)] z-50 flex flex-col items-center gap-2 px-4"
       >
         {toasts.map((t) => (
           <button

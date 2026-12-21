@@ -11,12 +11,16 @@ import { normText } from '@/domain/normText';
 import { measurementKey } from '@/domain/series';
 import { formatDate } from '@/domain/dates';
 import { isBodyArea } from '@/data/bodyAreas';
+import { getBiomarker } from '@/data/biomarkers';
 import { PageViewer } from '@/components/PageViewer';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { useToast } from '@/app/ToastProvider';
 import { uk } from '@/i18n/uk';
 import { shareOrDownload } from '@/lib/share';
+
+/** Назва зі словника, якщо показник зіставлено; інакше — як на бланку. */
+const displayName = (m: Measurement) => getBiomarker(m.biomarkerCode)?.names.uk ?? m.rawName;
 
 function fileName(doc: MedDocument, f: StoredFile, i: number, total: number): string {
   const ext = f.mime === 'application/pdf' ? 'pdf' : f.mime === 'image/png' ? 'png' : 'jpg';
@@ -35,7 +39,7 @@ export default function DocumentView() {
     if (!doc) return { doc: undefined, files: [] as StoredFile[], measurements: [] as Measurement[] };
     const files = (await db.files.bulkGet(doc.fileIds)).filter((f): f is StoredFile => !!f);
     const measurements = await db.measurements.where('documentId').equals(id).toArray();
-    measurements.sort((a, b) => a.rawName.localeCompare(b.rawName, 'uk'));
+    measurements.sort((a, b) => displayName(a).localeCompare(displayName(b), 'uk'));
     return { doc, files, measurements };
   }, [id]);
 
@@ -108,7 +112,7 @@ export default function DocumentView() {
                   to={`/biomarkers/${encodeURIComponent(measurementKey(m))}`}
                   className="block min-h-touch rounded-xl border-2 border-gray-300 p-2 hover:border-brand"
                 >
-                  <span className="block font-bold">{m.rawName}</span>
+                  <span className="block font-bold">{displayName(m)}</span>
                   <span className="text-lg font-semibold">
                     {formatValue(m.value)}
                     {m.unit ? ` ${m.unit}` : ''}

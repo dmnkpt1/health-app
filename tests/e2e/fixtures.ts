@@ -8,15 +8,18 @@ export const file = (name: string) => path.join(FILES, name);
  * Автоматична перевірка в кожному тесті: жодних запитів за межі origin застосунку
  * (CLAUDE.md, правило 1; SPEC §9 — `page.on('request')`).
  */
-export const test = base.extend<{ externalRequests: string[] }>({
+export const test = base.extend<{ externalRequests: string[]; allowedHosts: string[] }>({
+  // Хости, запити до яких тест перехоплює сам через page.route (лише api.anthropic.com у фазі 3).
+  allowedHosts: [[], { option: true }],
   externalRequests: [
-    async ({ page, baseURL }, use) => {
+    async ({ page, baseURL, allowedHosts }, use) => {
       const origin = new URL(baseURL!).origin;
       const external: string[] = [];
       page.on('request', (r) => {
         const url = r.url();
         if (url.startsWith('blob:') || url.startsWith('data:')) return;
-        if (new URL(url).origin !== origin) external.push(`${r.method()} ${url}`);
+        const u = new URL(url);
+        if (u.origin !== origin && !allowedHosts.includes(u.hostname)) external.push(`${r.method()} ${url}`);
       });
       await use(external);
       expect(external, 'зовнішні мережеві запити').toEqual([]);

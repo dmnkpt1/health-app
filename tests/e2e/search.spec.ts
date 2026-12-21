@@ -6,7 +6,7 @@ test('S2 — пошук «щит» знаходить «УЗД щитовидн�
   await addDocument(page, { files: ['page-1.jpg'], title: 'Загальний аналіз крові', institution: 'Тест-Лаб', date: '2026-03-01', areas: ['Кров'] });
   await addDocument(page, { files: ['page-3.jpg'], title: 'Феритин', notes: 'після курсу заліза', date: '2026-04-01', areas: ['Кров'] });
 
-  await page.getByRole('link', { name: 'Документи' }).click();
+  await page.getByRole('link', { name: 'Документи', exact: true }).click();
   const cards = page.getByTestId('document-card');
   await expect(cards).toHaveCount(3);
   // групування за роками

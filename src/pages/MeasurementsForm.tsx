@@ -26,6 +26,9 @@ export interface Row {
   refText: string;
   flag?: 'L' | 'N' | 'H';
   source?: 'manual' | 'extracted';
+  /** Назва як на бланку (для розпізнаних рядків) — зберігається в rawName. */
+  origName?: string;
+  confidence?: 'high' | 'medium' | 'low';
 }
 
 export const emptyRow = (): Row => ({ key: crypto.randomUUID(), name: '', value: '', unit: '', refLow: '', refHigh: '', refText: '' });
@@ -42,7 +45,8 @@ export function rowToDraft(r: Row): MeasurementDraft {
   return {
     id: r.id,
     biomarkerCode: r.code,
-    rawName: r.name.trim(),
+    // Для розпізнаних рядків rawName = «як на бланку», навіть якщо показник вибрано зі словника.
+    rawName: (r.code && r.origName ? r.origName : r.name).trim(),
     value: b?.valueType === 'text' || num === undefined ? r.value.trim() : num,
     unit: r.unit.trim() || undefined,
     refLow,
@@ -169,9 +173,11 @@ interface RowProps {
   imagingAreas?: string[];
   /** Підсвітити рядок (низька впевненість розпізнавання, фаза 3). */
   highlight?: boolean;
+  /** Пояснення до підсвітки. */
+  note?: string;
 }
 
-export function MeasurementRow({ row, index, errors, onChange, onRemove, imagingAreas, highlight }: RowProps) {
+export function MeasurementRow({ row, index, errors, onChange, onRemove, imagingAreas, highlight, note }: RowProps) {
   const uid = useId();
   const n = index + 1;
   const [focused, setFocused] = useState(false);
@@ -199,6 +205,11 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
           </Button>
         )}
       </div>
+
+      {note && <p className="font-semibold text-warn">{note}</p>}
+      {row.origName && row.code && row.origName !== row.name && (
+        <p className="text-ink-muted">{uk.recognize.onBlank(row.origName)}</p>
+      )}
 
       {imaging}
 

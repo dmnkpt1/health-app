@@ -21,7 +21,8 @@ export function BottomNav() {
               end={end}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-[4rem] flex-col items-center justify-center gap-0.5 px-0.5 text-base font-semibold leading-tight',
+                  // Підписи меню — фіксовані 16px: при 18px+ і масштабі 130% чотири слова не вміщуються в 390px.
+                  'flex min-h-[4rem] flex-col items-center justify-center gap-0.5 px-0.5 text-[16px] font-semibold leading-tight tracking-tight',
                   isActive ? 'text-brand' : 'text-ink-muted',
                 )
               }

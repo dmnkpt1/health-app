@@ -3,40 +3,20 @@
   "type": "message",
   "role": "assistant",
   "model": "claude-haiku-5-5",
-  "stop_reason": "tool_use",
+  "stop_reason": "end_turn",
   "content": [
     {
-      "type": "tool_use",
-      "id": "toolu_fake_dila_0001",
-      "name": "record_lab_result",
-      "input": {
-        "documentKind": "lab",
-        "title": "Загальний розгорнутий аналіз крові, загальний аналіз сечі, біохімія",
-        "date": "02.02.2026 10:30",
-        "printDate": "2026-02-05",
-        "institution": "Лабораторія «Тест-Діагностика» (вигадана)",
-        "summary": "Результати аналізів крові та сечі на двох сторінках.",
-        "measurements": [
-          { "rawName": "Дата народж.", "value": "01.01.1970", "confidence": "high" },
-          { "rawName": "Гемоглобін", "value": "118*", "unit": "г/л", "refLow": 120, "refHigh": 140, "confidence": "high" },
-          { "rawName": "Еритроцити", "value": 4.5, "unit": "10^12/л", "refLow": 3.8, "refHigh": 5.1, "flag": "*", "confidence": "high" },
-          { "rawName": "Лейкоцити", "value": 10.5, "unit": "10^9/л", "refText": "4.0 - 9.0", "flag": "*", "confidence": "high" },
-          { "rawName": "Нейтрофіли", "value": "71.06*", "unit": "%", "refLow": 40, "refHigh": 70, "confidence": "high" },
-          { "rawName": "Нейтрофіли, абс.", "value": "7,46*", "unit": "10^9/л", "refLow": "1,8", "refHigh": "6,4", "confidence": "high" },
-          { "rawName": "Лімфоцити", "value": "20.1", "unit": "%", "refLow": 19, "refHigh": 37, "confidence": "high" },
-          { "rawName": "Тромбоцити", "value": 245, "unit": "10^9/л", "refLow": 150, "refHigh": 400, "confidence": "high" },
-          { "rawName": "ШОЕ", "value": "8", "unit": "мм/год", "refText": "2 - 20", "confidence": "high" },
-          { "rawName": "Лаб. № замовлення", "value": "000000", "confidence": "high" },
-          { "rawName": "Гемоглобін", "value": 118, "unit": "г/л", "flag": "*", "confidence": "high" },
-          { "rawName": "Білок", "value": "+*", "refText": "негативно", "confidence": "high" },
-          { "rawName": "Глюкоза", "value": "негативно", "refText": "негативно", "confidence": "high" },
-          { "rawName": "pH", "value": "6.0", "refLow": 5, "refHigh": 7, "confidence": "high" },
-          { "rawName": "Феритин", "value": "12,4*", "unit": "нг/мл", "refLow": 13, "refHigh": 150, "confidence": "high" },
-          { "rawName": "Антитіла IgG до вірусу краснухи (індекс)", "value": 0.4, "refText": "Інтерпретація результатів: індекс < 0.9 — негативний; 0.9–1.1 — сумнівний; > 1.1 — позитивний", "confidence": "high" }
-        ],
-        "warnings": []
-      }
+      "type": "thinking",
+      "thinking": "",
+      "signature": "fake-signature"
+    },
+    {
+      "type": "text",
+      "text": "{\"documentKind\":\"lab\",\"title\":\"Загальний розгорнутий аналіз крові, загальний аналіз сечі, біохімія\",\"date\":\"02.02.2026 10:30\",\"printDate\":\"2026-02-05\",\"institution\":\"Лабораторія «Тест-Діагностика» (вигадана)\",\"summary\":\"Результати аналізів крові та сечі на двох сторінках.\",\"measurements\":[{\"rawName\":\"Дата народж.\",\"value\":\"01.01.1970\",\"confidence\":\"high\"},{\"rawName\":\"Гемоглобін\",\"value\":\"118*\",\"unit\":\"г/л\",\"refLow\":120,\"refHigh\":140,\"confidence\":\"high\"},{\"rawName\":\"Еритроцити\",\"value\":4.5,\"unit\":\"10^12/л\",\"refLow\":3.8,\"refHigh\":5.1,\"flag\":\"*\",\"confidence\":\"high\"},{\"rawName\":\"Лейкоцити\",\"value\":10.5,\"unit\":\"10^9/л\",\"refText\":\"4.0 - 9.0\",\"flag\":\"*\",\"confidence\":\"high\"},{\"rawName\":\"Нейтрофіли\",\"value\":\"71.06*\",\"unit\":\"%\",\"refLow\":40,\"refHigh\":70,\"confidence\":\"high\"},{\"rawName\":\"Нейтрофіли, абс.\",\"value\":\"7,46*\",\"unit\":\"10^9/л\",\"refLow\":1.8,\"refHigh\":6.4,\"confidence\":\"high\"},{\"rawName\":\"Лімфоцити\",\"value\":\"20.1\",\"unit\":\"%\",\"refLow\":19,\"refHigh\":37,\"confidence\":\"high\"},{\"rawName\":\"Тромбоцити\",\"value\":245,\"unit\":\"10^9/л\",\"refLow\":150,\"refHigh\":400,\"confidence\":\"high\"},{\"rawName\":\"ШОЕ\",\"value\":\"8\",\"unit\":\"мм/год\",\"refText\":\"2 - 20\",\"confidence\":\"high\"},{\"rawName\":\"Лаб. № замовлення\",\"value\":\"000000\",\"confidence\":\"high\"},{\"rawName\":\"Гемоглобін\",\"value\":118,\"unit\":\"г/л\",\"flag\":\"*\",\"confidence\":\"high\"},{\"rawName\":\"Білок\",\"value\":\"+*\",\"refText\":\"негативно\",\"confidence\":\"high\"},{\"rawName\":\"Глюкоза\",\"value\":\"негативно\",\"refText\":\"негативно\",\"confidence\":\"high\"},{\"rawName\":\"pH\",\"value\":\"6.0\",\"refLow\":5,\"refHigh\":7,\"confidence\":\"high\"},{\"rawName\":\"Феритин\",\"value\":\"12,4*\",\"unit\":\"нг/мл\",\"refLow\":13,\"refHigh\":150,\"confidence\":\"high\"},{\"rawName\":\"Антитіла IgG до вірусу краснухи (індекс)\",\"value\":0.4,\"refText\":\"Інтерпретація результатів: індекс < 0.9 — негативний; 0.9–1.1 — сумнівний; > 1.1 — позитивний\",\"confidence\":\"high\"}],\"warnings\":[]}"
     }
   ],
-  "usage": { "input_tokens": 3200, "output_tokens": 900 }
+  "usage": {
+    "input_tokens": 3200,
+    "output_tokens": 900
+  }
 }

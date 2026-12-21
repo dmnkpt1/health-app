@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env*
+*.fhv
+.DS_Store
+# реальні медичні документи — ніколи не в git
+samples/

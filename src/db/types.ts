@@ -1,0 +1,99 @@
+// Модель даних — SPEC §3.
+
+export type ID = string;
+
+export interface Profile {
+  id: ID;
+  name: string;
+  birthYear?: number;
+  sex?: 'f' | 'm';
+  color: string;
+  createdAt: string;
+}
+
+export type DocumentKind = 'lab' | 'imaging' | 'conclusion' | 'discharge' | 'prescription' | 'other';
+
+export interface MedDocument {
+  id: ID;
+  profileId: ID;
+  kind: DocumentKind;
+  title: string;
+  date: string;
+  institution?: string;
+  doctor?: string;
+  bodyAreas: string[];
+  summary?: string;
+  notes?: string;
+  fileIds: ID[];
+  extraction?: { by: 'manual' | 'claude'; at: string; model?: string };
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type FileMime = 'image/jpeg' | 'image/png' | 'application/pdf';
+
+export interface StoredFile {
+  id: ID;
+  documentId: ID;
+  mime: FileMime;
+  blob: Blob;
+  pageCount?: number;
+  thumbnail?: Blob;
+  bytes: number;
+}
+
+export interface Measurement {
+  id: ID;
+  profileId: ID;
+  documentId?: ID;
+  biomarkerCode?: string;
+  rawName: string;
+  value: number | string;
+  unit?: string;
+  refLow?: number;
+  refHigh?: number;
+  refText?: string;
+  date: string;
+  flag?: 'L' | 'N' | 'H';
+  source: 'manual' | 'extracted';
+  verified: boolean;
+}
+
+export type EventType = 'medication' | 'diagnosis' | 'procedure' | 'lifestyle' | 'note';
+
+export interface HealthEvent {
+  id: ID;
+  profileId: ID;
+  type: EventType;
+  title: string;
+  startDate: string;
+  endDate?: string;
+  dose?: string;
+  relatedBiomarkers: string[];
+  confirmedByDoctor?: boolean;
+  notes?: string;
+}
+
+export interface Reminder {
+  id: ID;
+  profileId: ID;
+  target: { biomarkerCode: string } | { documentKind: DocumentKind; bodyArea?: string };
+  intervalMonths: number;
+  nextDue: string;
+  source: 'auto' | 'manual';
+  dismissedUntil?: string;
+}
+
+export interface Setting {
+  key: string;
+  value: unknown;
+}
+
+export type SettingKey =
+  | 'lastBackupAt'
+  | 'fontScale'
+  | 'activeProfileId'
+  | 'apiKey'
+  | 'aliasOverrides'
+  | 'iosHintDismissed'
+  | 'persistRequested';

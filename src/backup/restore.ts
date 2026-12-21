@@ -1,0 +1,67 @@
+import { db } from '@/db/schema';
+import type { StoredFile } from '@/db/types';
+import { parseArchive, type ArchiveContents } from './archive';
+import { base64ToBytes } from './base64';
+import { decrypt, deriveKey } from './crypto';
+import { BackupError } from './errors';
+import { decodeBackupFile, type BackupHeader } from './format';
+
+export interface OpenedBackup extends ArchiveContents {
+  header: BackupHeader;
+  preview: { profiles: number; documents: number; measurements: number; createdAt: string };
+}
+
+/** Розшифровує й розпаковує копію. БД не змінюється — це лише прев'ю. */
+export async function openBackup(bytes: Uint8Array, password: string): Promise<OpenedBackup> {
+  const { header, headerBytes, ciphertext } = decodeBackupFile(bytes);
+  const salt = base64ToBytes(header.kdf.salt);
+  const iv = base64ToBytes(header.cipher.iv);
+  if (salt.length !== 16 || iv.length !== 12) throw new BackupError('tampered');
+  const key = await deriveKey(password, salt, header.kdf.iterations);
+  const zip = await decrypt(key, iv, headerBytes, ciphertext);
+  const contents = parseArchive(zip);
+  return {
+    ...contents,
+    header,
+    preview: {
+      profiles: contents.data.profiles.length,
+      documents: contents.data.documents.length,
+      measurements: contents.data.measurements?.length ?? 0,
+      createdAt: header.createdAt,
+    },
+  };
+}
+
+/**
+ * Замінює всі дані вмістом копії в одній транзакції Dexie: якщо щось піде не так,
+ * транзакція відкотиться, і поточні дані лишаться без змін.
+ * Локальний apiKey (його немає в копії) зберігається.
+ */
+export async function applyRestore(b: OpenedBackup): Promise<void> {
+  const files: StoredFile[] = b.data.files.map(({ hasThumbnail, ...meta }) => {
+    const bytes = b.files.get(meta.id)!;
+    const thumb = hasThumbnail ? b.thumbnails.get(meta.id) : undefined;
+    return {
+      ...meta,
+      blob: new Blob([bytes], { type: meta.mime }),
+      thumbnail: thumb ? new Blob([thumb], { type: 'image/jpeg' }) : undefined,
+    };
+  });
+
+  await db.transaction('rw', db.allTables, async () => {
+    const apiKey = await db.settings.get('apiKey');
+    await Promise.all(db.allTables.map((t) => t.clear()));
+    await db.profiles.bulkAdd(b.data.profiles);
+    await db.documents.bulkAdd(b.data.documents);
+    await db.files.bulkAdd(files);
+    await db.measurements.bulkAdd(b.data.measurements ?? []);
+    await db.events.bulkAdd(b.data.events ?? []);
+    await db.reminders.bulkAdd(b.data.reminders ?? []);
+    await db.settings.bulkAdd((b.data.settings ?? []).filter((s) => s.key !== 'apiKey'));
+    if (apiKey) await db.settings.put(apiKey);
+    const active = await db.settings.get('activeProfileId');
+    if (!active || !b.data.profiles.some((p) => p.id === active.value)) {
+      if (b.data.profiles[0]) await db.settings.put({ key: 'activeProfileId', value: b.data.profiles[0].id });
+    }
+  });
+}

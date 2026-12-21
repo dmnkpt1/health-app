@@ -1,0 +1,35 @@
+import { lazy, Suspense, useState } from 'react';
+import { ProfileForm } from '@/components/ProfileForm';
+import { Button } from '@/components/ui/button';
+import { createProfile } from '@/db/repositories/profiles';
+import { uk } from '@/i18n/uk';
+
+const Restore = lazy(() => import('@/pages/Restore'));
+
+/** Перший запуск: створення профілю (імʼя обовʼязкове) або відновлення з копії на новому телефоні. */
+export function Onboarding() {
+  const [restoring, setRestoring] = useState(false);
+  if (restoring) {
+    return (
+      <main className="mx-auto max-w-md space-y-4 p-6">
+        <Suspense fallback={<p>{uk.common.loading}</p>}>
+          <Restore />
+        </Suspense>
+        <Button variant="ghost" block onClick={() => setRestoring(false)}>
+          {uk.common.back}
+        </Button>
+      </main>
+    );
+  }
+  return (
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 p-6">
+      <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="h-24 w-24" />
+      <h1 className="text-3xl font-bold">{uk.profile.onboardingTitle}</h1>
+      <p className="text-lg">{uk.profile.onboardingText}</p>
+      <ProfileForm big submitLabel={uk.profile.create} onSubmit={async (name) => void (await createProfile(name))} />
+      <Button variant="ghost" block onClick={() => setRestoring(true)}>
+        {uk.profile.haveBackup}
+      </Button>
+    </main>
+  );
+}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { DatabaseBackup, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { DatabaseBackup, FlaskConical, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { db } from '@/db/schema';
 import type { Profile } from '@/db/types';
 import { countProfileDocuments, createProfile, deleteProfile, renameProfile } from '@/db/repositories/profiles';
@@ -25,6 +25,29 @@ export default function Settings() {
   const [adding, setAdding] = useState(false);
   const [renaming, setRenaming] = useState<Profile>();
   const [deleting, setDeleting] = useState<{ profile: Profile; count: number }>();
+  const navigate = useNavigate();
+  // Демо-профіль: id з налаштувань, якщо профіль ще існує (null — демо немає).
+  const demoId = useLiveQuery(async () => {
+    const id = (await db.settings.get('demoProfileId'))?.value as string | undefined;
+    return id && (await db.profiles.get(id)) ? id : null;
+  });
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoDeleting, setDemoDeleting] = useState(false);
+
+  async function addDemo() {
+    setDemoBusy(true);
+    try {
+      // Код демо завантажується лише за потреби — у основний бандл він не потрапляє.
+      const [{ createDemoProfile }, { renderDemoPage }] = await Promise.all([import('@/demo/seed'), import('@/demo/render')]);
+      await createDemoProfile(renderDemoPage);
+      toast(uk.demo.added);
+      navigate('/');
+    } catch {
+      toast(uk.demo.failed, 'error');
+    } finally {
+      setDemoBusy(false);
+    }
+  }
 
   return (
     <div className="space-y-8">
@@ -107,6 +130,22 @@ export default function Settings() {
 
       <ApiSettings />
 
+      <section aria-labelledby="demo" className="space-y-3" data-testid="demo-section">
+        <h2 id="demo" className="text-xl font-bold">
+          {uk.demo.title}
+        </h2>
+        <p>{demoId ? uk.demo.present : uk.demo.text}</p>
+        {demoId ? (
+          <Button variant="dangerGhost" block onClick={() => setDemoDeleting(true)}>
+            <Trash2 aria-hidden="true" /> {uk.demo.remove}
+          </Button>
+        ) : (
+          <Button variant="secondary" block onClick={addDemo} disabled={demoBusy || demoId === undefined}>
+            <FlaskConical aria-hidden="true" /> {demoBusy ? uk.demo.adding : uk.demo.add}
+          </Button>
+        )}
+      </section>
+
       <section aria-labelledby="about" className="space-y-2">
         <h2 id="about" className="text-xl font-bold">
           {uk.settings.about}
@@ -138,6 +177,23 @@ export default function Settings() {
           />
         )}
       </Dialog>
+      <ConfirmDialog
+        open={demoDeleting}
+        title={uk.demo.confirmTitle}
+        text={uk.demo.confirmText}
+        confirmLabel={uk.demo.remove}
+        danger
+        busy={demoBusy}
+        onCancel={() => setDemoDeleting(false)}
+        onConfirm={async () => {
+          setDemoBusy(true);
+          const { deleteDemoProfile } = await import('@/demo/seed');
+          await deleteDemoProfile();
+          setDemoBusy(false);
+          setDemoDeleting(false);
+          toast(uk.demo.removed);
+        }}
+      />
       <ConfirmDialog
         open={!!deleting}
         title={deleting ? uk.profile.deleteConfirmTitle(deleting.profile.name) : ''}

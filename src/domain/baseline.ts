@@ -32,7 +32,10 @@ export function corridor(values: number[]): Baseline | undefined {
   const med = median(xs);
   const mad = median(xs.map((x) => Math.abs(x - med)));
   const half = Math.max(2 * MAD_TO_SIGMA * mad, MIN_RELATIVE_WIDTH * Math.abs(med));
-  return { median: med, low: med - half, high: med + half, n: xs.length };
+  // Концентрації не бувають відʼємними: для невідʼємних значень коридор не опускається нижче 0
+  // (інакше графік малює вісь до −50 при великому розкиді, як у феритину 9 → 52).
+  const low = xs.every((x) => x >= 0) ? Math.max(0, med - half) : med - half;
+  return { median: med, low, high: med + half, n: xs.length };
 }
 
 const YEAR_MS = 365.25 * 86_400_000;

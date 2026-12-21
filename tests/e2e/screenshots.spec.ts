@@ -1,22 +1,15 @@
 /**
  * Скриншоти для README. Запуск: `SCREENSHOTS=1 npx playwright test screenshots`.
- * Лише вигадані дані (профіль «Мама», «Тест-Лаб (вигадана)»).
+ * Лише вигадані дані: демо-профіль «Демо» (Налаштування → «Демо-дані»).
  */
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { test, expect, onboard, addDocument, addMeasurements } from './fixtures';
+import { test, expect, onboard } from './fixtures';
 
 test.skip(!process.env.SCREENSHOTS, 'лише за SCREENSHOTS=1');
 test.use({ allowedHosts: ['api.anthropic.com'] });
 
 const OUT = 'docs/screenshots';
-const pad = (n: number) => String(n).padStart(2, '0');
-function daysFromNow(days: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
 async function shot(page: Page, name: string, fullPage = false) {
   // Чекаємо, поки зникнуть toast-повідомлення, щоб вони не закривали екран.
   await expect(page.locator('[role="status"] > button')).toHaveCount(0, { timeout: 10_000 });
@@ -34,30 +27,15 @@ test('screenshots', async ({ page }) => {
   await shot(page, '01-onboarding');
   await onboard(page);
 
-  const ferritin = [
-    ['35', -700],
-    ['28', -420],
-    ['31', -250],
-    ['12', -20],
-  ] as const;
-  for (const [v, d] of ferritin) {
-    await addDocument(page, { files: ['page-1.jpg'], title: 'Загальний аналіз крові', areas: ['Кров'], date: daysFromNow(d), institution: 'Тест-Лаб (вигадана)' });
-    await addMeasurements(page, [{ search: 'ферит', pick: 'Феритин', value: v, unit: 'нг/мл', low: '13', high: '150' }]);
-  }
-  await addDocument(page, { files: ['thyroid.pdf'], kind: 'УЗД / МРТ / рентген', title: 'УЗД щитовидної залози', areas: ['Щитовидка'], date: daysFromNow(-60) });
-
-  await page.goto('./#/events/new');
-  await page.getByLabel('Назва').fill('Залізо');
-  await page.getByLabel('З якої дати').fill(daysFromNow(-15));
-  await page.getByLabel(/Доза/).fill('1 таблетка зранку');
-  await page.getByLabel('Знайти показник').fill('ферит');
-  await page.getByRole('group', { name: 'Варіанти з довідника' }).getByRole('button', { name: 'Феритин', exact: true }).click();
-  await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
-  await expect(page).toHaveURL(/#\/events$/);
+  // Дані для скриншотів — демо-профіль із Налаштувань (вигадана історія за 2 роки).
+  await page.goto('./#/settings');
+  await page.getByRole('button', { name: 'Додати демо-профіль' }).click();
+  await expect(page.getByText('Демо-профіль додано')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Чия картка: Демо' })).toBeVisible();
 
   await page.goto('./');
   await page.reload();
-  await expect(page.getByTestId('reminder-suggestion')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await shot(page, '02-home');
 
   await page.goto('./#/documents');

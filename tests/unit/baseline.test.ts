@@ -79,3 +79,15 @@ describe('«Незвично для вас»', () => {
     expect(r.baseline!.n).toBe(3);
   });
 });
+
+describe('corridor lower bound', () => {
+  it('never goes below 0 for non-negative values', () => {
+    const b = corridor([15, 9, 24, 41])!;
+    expect(b.low).toBe(0);
+    expect(b.high).toBeGreaterThan(41);
+  });
+  it('may be negative when the values themselves can be negative', () => {
+    expect(corridor([-2, 1, 3, -4])!.low).toBeLessThan(0);
+  });
+});
+

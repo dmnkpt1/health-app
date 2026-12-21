@@ -8,7 +8,16 @@ export const file = (name: string) => path.join(FILES, name);
  * Автоматична перевірка в кожному тесті: жодних запитів за межі origin застосунку
  * (CLAUDE.md, правило 1; SPEC §9 — `page.on('request')`).
  */
-export const test = base.extend<{ externalRequests: string[]; allowedHosts: string[] }>({
+export const test = base.extend<{ externalRequests: string[]; allowedHosts: string[]; showIntro: boolean; skipIntro: void }>({
+  // Вступ (3 екрани) показується лише в onboarding.spec.ts; решта тестів починає одразу зі створення профілю.
+  showIntro: [false, { option: true }],
+  skipIntro: [
+    async ({ page, showIntro }, provide) => {
+      if (!showIntro) await page.addInitScript(() => localStorage.setItem('medkartka.introSeen', '1'));
+      await provide();
+    },
+    { auto: true },
+  ],
   // Хости, запити до яких тест перехоплює сам через page.route (лише api.anthropic.com у фазі 3).
   allowedHosts: [[], { option: true }],
   // У WebKit запити сторінки з активним service worker не проходять через page.route, і мок

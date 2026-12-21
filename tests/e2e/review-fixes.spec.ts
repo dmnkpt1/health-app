@@ -112,11 +112,14 @@ test('№9 — підписи нижньої навігації збільшую
   await onboard(page);
   const nav = page.getByRole('navigation', { name: 'Головне меню' });
   const labelSize = () => nav.getByRole('link', { name: 'Документи' }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  // Ріст із розміром тексту — на широкому екрані, де місця вдосталь за будь-якого шрифту
+  // (16 px → 20.8 px); на вузькому підписи підганяються під ширину.
+  await page.setViewportSize({ width: 700, height: 780 });
   const base = await labelSize();
-
   await page.getByRole('link', { name: 'Налаштування' }).click();
   await page.getByRole('radio', { name: '130%' }).click();
-  await expect.poll(labelSize).toBeGreaterThan(base + 2);
+  await expect.poll(labelSize).toBeGreaterThan(base * 1.25);
+  await page.setViewportSize({ width: 360, height: 780 });
   // Найгірший випадок — широкий шрифт (у CI на Linux це DejaVu Sans): підписи мають підлаштуватись.
   // (CSP забороняє вбудовані <style>, тож через CSSOM.)
   await page.evaluate(() => document.body.style.setProperty('font-family', 'Verdana, "DejaVu Sans", sans-serif'));

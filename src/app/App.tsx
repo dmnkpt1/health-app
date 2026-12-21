@@ -21,6 +21,10 @@ const Biomarkers = lazy(() => import('@/pages/Biomarkers'));
 const BiomarkerView = lazy(() => import('@/pages/BiomarkerView'));
 const DoctorMode = lazy(() => import('@/pages/DoctorMode'));
 const DoctorTopic = lazy(() => import('@/pages/DoctorTopic'));
+const Events = lazy(() => import('@/pages/Events'));
+const EventForm = lazy(() => import('@/pages/EventForm'));
+const Reminders = lazy(() => import('@/pages/Reminders'));
+const CurrentMeds = lazy(() => import('@/components/CurrentMeds').then((m) => ({ default: m.CurrentMeds })));
 
 /** Кожна сторінка — у власному error boundary (SPEC §8). */
 function Page({ children }: { children: ReactNode }) {
@@ -58,7 +62,11 @@ function Gate() {
         <Route path="biomarkers" element={<Page><Biomarkers /></Page>} />
         <Route path="biomarkers/:key" element={<Page><BiomarkerView /></Page>} />
         <Route path="doctor" element={<Page><DoctorMode /></Page>} />
-        <Route path="doctor/:topic" element={<Page><DoctorTopic /></Page>} />
+        <Route path="doctor/:topic" element={<Page><DoctorTopic extra={(pid) => <CurrentMeds profileId={pid} />} /></Page>} />
+        <Route path="events" element={<Page><Events /></Page>} />
+        <Route path="events/new" element={<Page><EventForm /></Page>} />
+        <Route path="events/:id" element={<Page><EventForm /></Page>} />
+        <Route path="reminders" element={<Page><Reminders /></Page>} />
         <Route path="settings" element={<Page><Settings /></Page>} />
         <Route path="settings/backup" element={<Page><Backup /></Page>} />
         <Route path="settings/restore" element={<Page><Restore /></Page>} />

@@ -1,10 +1,11 @@
-import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Check, Plus, X } from 'lucide-react';
 import { db } from '@/db/schema';
 import type { MedDocument } from '@/db/types';
 import { replaceDocumentMeasurements, type MeasurementDraft } from '@/db/repositories/measurements';
-import { getBiomarker, type Biomarker } from '@/data/biomarkers';
+import { BIOMARKERS, getBiomarker, type Biomarker } from '@/data/biomarkers';
+import { biomarkerAreas } from '@/data/biomarkerAreas';
 import { searchBiomarkers } from '@/domain/biomarkerSearch';
 import { formatNumber, parseNumber } from '@/domain/numbers';
 import { parseRefText } from '@/domain/flags';
@@ -186,10 +187,10 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
     () => (focused && row.name.trim() && (!biomarker || biomarker.names.uk !== row.name) ? searchBiomarkers(row.name, 6) : []),
     [focused, row.name, biomarker],
   );
-  const imaging = useImagingSuggestions(imagingAreas, row);
 
   const choose = (b: Biomarker) =>
     onChange({ code: b.code, name: b.names.uk, unit: row.unit || b.canonicalUnit || '' });
+  const imaging = imagingOptions(imagingAreas, row);
 
   return (
     <li
@@ -211,7 +212,23 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         <p className="text-ink-muted">{uk.recognize.onBlank(row.origName)}</p>
       )}
 
-      {imaging}
+      {imaging.length > 0 && (
+        <div role="group" aria-label={uk.imaging.suggestions} className="space-y-1">
+          <p className="font-semibold">{uk.imaging.suggestions}</p>
+          <div className="flex flex-wrap gap-2">
+            {imaging.map((b) => (
+              <button
+                key={b.code}
+                type="button"
+                onClick={() => choose(b)}
+                className="min-h-touch rounded-xl border-2 border-brand bg-brand-light px-3 py-1 text-left font-semibold"
+              >
+                {b.names.uk}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="space-y-1">
         <label htmlFor={`${uid}-name`} className="block font-semibold">
@@ -321,7 +338,11 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
   );
 }
 
-/** Заглушка-хук для параметрів УЗД; наповнюється у фазі 4. */
-function useImagingSuggestions(_areas: string[] | undefined, _row: Row): ReactNode {
-  return null;
+/**
+ * Параметри УЗД (SPEC §5, фаза 4): для порожнього рядка документа-обстеження пропонуємо
+ * imaging-показники з тією ж зоною тіла, що й у документа (напр. обʼєм часток щитовидки).
+ */
+function imagingOptions(areas: string[] | undefined, row: Row): Biomarker[] {
+  if (!areas?.length || row.name.trim() || row.code) return [];
+  return BIOMARKERS.filter((b) => b.category === 'imaging' && biomarkerAreas(b.code).some((a) => areas.includes(a)));
 }

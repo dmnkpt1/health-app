@@ -98,4 +98,5 @@ export type SettingKey =
   | 'iosHintDismissed'
   | 'persistRequested'
   | 'pinnedBiomarkers'
-  | 'claudeModel';
+  | 'claudeModel'
+  | 'declinedSuggestions';

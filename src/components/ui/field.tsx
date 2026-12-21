@@ -1,8 +1,9 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
 
-const control =
-  'w-full min-h-touch rounded-xl border-2 border-gray-500 bg-white px-4 py-2 text-base text-ink placeholder:text-gray-600 focus:border-brand';
+const controlBase =
+  'w-full rounded-xl border-2 border-gray-500 bg-white px-4 py-2 text-base text-ink placeholder:text-gray-600 focus:border-brand';
+const control = `${controlBase} min-h-touch`;
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (
   <input ref={ref} className={cn(control, className)} {...p} />
@@ -10,7 +11,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 Input.displayName = 'Input';
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
-  ({ className, ...p }, ref) => <textarea ref={ref} className={cn(control, 'min-h-[6rem]', className)} {...p} />,
+  ({ className, ...p }, ref) => <textarea ref={ref} className={cn(controlBase, 'min-h-[6rem]', className)} {...p} />,
 );
 Textarea.displayName = 'Textarea';
 

@@ -8,27 +8,29 @@
       "en": "Hemoglobin"
     },
     "aliases": [
-      "Гемоглобін",
-      "Гемоглобин",
       "HGB",
       "Hb",
-      "HB",
+      "Hgb",
+      "Гемоглобін",
+      "Гемоглобин",
+      "Гемоглобін (HGB)",
       "Hemoglobin"
     ],
     "canonicalUnit": "г/л",
     "units": [
       {
-        "unit": "г/л",
-        "toCanonical": 1
+        "unit": "г/дл",
+        "toCanonical": 10,
+        "source": "г/дл → г/л (×10), як для білка в LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "ммоль/л",
+        "toCanonical": 16.11,
+        "source": "Розрахунок: 1 ммоль/л (тетрамер Hb, 64 458 г/моль ÷ 4) = 16,11 г/л"
       },
       {
         "unit": "g/L",
         "toCanonical": 1
-      },
-      {
-        "unit": "г/дл",
-        "toCanonical": 10,
-        "source": "1 g/dL = 10 g/L"
       },
       {
         "unit": "g/dL",
@@ -48,14 +50,30 @@
       "en": "Red blood cells"
     },
     "aliases": [
+      "RBC",
       "Еритроцити",
       "Эритроциты",
-      "RBC",
+      "Ер.",
       "Кількість еритроцитів",
       "Red blood cells"
     ],
-    "canonicalUnit": "10¹²/л",
+    "canonicalUnit": "×10¹²/л",
     "units": [
+      {
+        "unit": "×10⁶/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "млн/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "T/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
       {
         "unit": "10^12/л",
         "toCanonical": 1
@@ -67,86 +85,6 @@
       {
         "unit": "10^12/L",
         "toCanonical": 1
-      },
-      {
-        "unit": "млн/мкл",
-        "toCanonical": 1,
-        "source": "1 млн/мкл = 10¹²/л"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "WBC",
-    "category": "cbc",
-    "names": {
-      "uk": "Лейкоцити",
-      "ru": "Лейкоциты",
-      "en": "White blood cells"
-    },
-    "aliases": [
-      "Лейкоцити",
-      "Лейкоциты",
-      "WBC",
-      "Кількість лейкоцитів",
-      "White blood cells"
-    ],
-    "canonicalUnit": "10⁹/л",
-    "units": [
-      {
-        "unit": "10^9/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "10*9/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "10^9/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "тис/мкл",
-        "toCanonical": 1,
-        "source": "1 тис/мкл = 10⁹/л"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "PLT",
-    "category": "cbc",
-    "names": {
-      "uk": "Тромбоцити",
-      "ru": "Тромбоциты",
-      "en": "Platelets"
-    },
-    "aliases": [
-      "Тромбоцити",
-      "Тромбоциты",
-      "PLT",
-      "Platelets"
-    ],
-    "canonicalUnit": "10⁹/л",
-    "units": [
-      {
-        "unit": "10^9/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "10*9/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "10^9/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "тис/мкл",
-        "toCanonical": 1,
-        "source": "1 тис/мкл = 10⁹/л"
       }
     ],
     "valueType": "number",
@@ -161,21 +99,18 @@
       "en": "Hematocrit"
     },
     "aliases": [
-      "Гематокрит",
       "HCT",
       "Ht",
+      "Hct",
+      "Гематокрит",
       "Hematocrit"
     ],
     "canonicalUnit": "%",
     "units": [
       {
-        "unit": "%",
-        "toCanonical": 1
-      },
-      {
         "unit": "л/л",
         "toCanonical": 100,
-        "source": "0.40 L/L = 40 %"
+        "source": "Частка → відсотки (×100)"
       },
       {
         "unit": "L/L",
@@ -196,24 +131,21 @@
     },
     "aliases": [
       "MCV",
-      "Середній обʼєм еритроцита",
       "Середній об'єм еритроцитів",
-      "Средний объем эритроцита"
+      "Средний объем эритроцита",
+      "СОЕр",
+      "Середній обʼєм еритроцита"
     ],
     "canonicalUnit": "фл",
     "units": [
       {
-        "unit": "фл",
-        "toCanonical": 1
+        "unit": "мкм³",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
       },
       {
         "unit": "fL",
         "toCanonical": 1
-      },
-      {
-        "unit": "мкм³",
-        "toCanonical": 1,
-        "source": "1 мкм³ = 1 фл"
       }
     ],
     "valueType": "number",
@@ -229,18 +161,479 @@
     },
     "aliases": [
       "MCH",
+      "Середній вміст Hb в еритроциті",
+      "СВГЕ",
+      "Среднее содержание гемоглобина",
       "Середній вміст гемоглобіну в еритроциті",
       "Среднее содержание гемоглобина в эритроците"
     ],
     "canonicalUnit": "пг",
+    "valueType": "number",
+    "defaultRetestMonths": 12,
     "units": [
-      {
-        "unit": "пг",
-        "toCanonical": 1
-      },
       {
         "unit": "pg",
         "toCanonical": 1
+      }
+    ]
+  },
+  {
+    "code": "MCHC",
+    "category": "cbc",
+    "names": {
+      "uk": "Середня концентрація гемоглобіну в еритроциті",
+      "ru": "Средняя концентрация гемоглобина в эритроците",
+      "en": "Mean corpuscular hemoglobin concentration"
+    },
+    "aliases": [
+      "MCHC",
+      "Середня концентрація Hb в еритроциті",
+      "СКГЕ",
+      "Средняя концентрация гемоглобина"
+    ],
+    "canonicalUnit": "г/л",
+    "units": [
+      {
+        "unit": "г/дл",
+        "toCanonical": 10,
+        "source": "Тотожно Hb: 1 г/дл = 10 г/л"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "RDW_CV",
+    "category": "cbc",
+    "names": {
+      "uk": "Ширина розподілу еритроцитів (CV)",
+      "ru": "Ширина распределения эритроцитов (CV)",
+      "en": "Red cell distribution width (CV)"
+    },
+    "aliases": [
+      "RDW",
+      "RDW-CV",
+      "RDW CV",
+      "Ширина розподілу еритроцитів",
+      "Анізоцитоз еритроцитів"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "RDW_SD",
+    "category": "cbc",
+    "names": {
+      "uk": "Ширина розподілу еритроцитів (SD)",
+      "ru": "Ширина распределения эритроцитов (SD)",
+      "en": "Red cell distribution width (SD)"
+    },
+    "aliases": [
+      "RDW-SD",
+      "RDW SD"
+    ],
+    "canonicalUnit": "фл",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "PLT",
+    "category": "cbc",
+    "names": {
+      "uk": "Тромбоцити",
+      "ru": "Тромбоциты",
+      "en": "Platelets"
+    },
+    "aliases": [
+      "PLT",
+      "Тромбоцити",
+      "Тромбоциты",
+      "Тр.",
+      "Кількість тромбоцитів",
+      "Platelets"
+    ],
+    "canonicalUnit": "×10⁹/л",
+    "units": [
+      {
+        "unit": "×10³/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "тис/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "G/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "10^9/л",
+        "toCanonical": 1
+      },
+      {
+        "unit": "10*9/л",
+        "toCanonical": 1
+      },
+      {
+        "unit": "10^9/L",
+        "toCanonical": 1
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "MPV",
+    "category": "cbc",
+    "names": {
+      "uk": "Середній об'єм тромбоцита",
+      "ru": "Средний объём тромбоцита",
+      "en": "Mean platelet volume"
+    },
+    "aliases": [
+      "MPV",
+      "Середній об'єм тромбоцитів",
+      "Средний объем тромбоцитов"
+    ],
+    "canonicalUnit": "фл",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Тромбокрит",
+      "ru": "Тромбокрит",
+      "en": "Plateletcrit"
+    },
+    "aliases": [
+      "PCT",
+      "Тромбокрит"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "PDW",
+    "category": "cbc",
+    "names": {
+      "uk": "Ширина розподілу тромбоцитів",
+      "ru": "Ширина распределения тромбоцитов",
+      "en": "Platelet distribution width"
+    },
+    "aliases": [
+      "PDW",
+      "Ширина розподілу тромбоцитів за об'ємом"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "WBC",
+    "category": "cbc",
+    "names": {
+      "uk": "Лейкоцити",
+      "ru": "Лейкоциты",
+      "en": "White blood cells"
+    },
+    "aliases": [
+      "WBC",
+      "Лейкоцити",
+      "Лейкоциты",
+      "Лейк.",
+      "Кількість лейкоцитів",
+      "White blood cells"
+    ],
+    "canonicalUnit": "×10⁹/л",
+    "units": [
+      {
+        "unit": "×10³/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "тис/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "G/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "10^9/л",
+        "toCanonical": 1
+      },
+      {
+        "unit": "10*9/л",
+        "toCanonical": 1
+      },
+      {
+        "unit": "10^9/L",
+        "toCanonical": 1
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "NEUT_PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Нейтрофіли, %",
+      "ru": "Нейтрофилы, %",
+      "en": "Neutrophils, %"
+    },
+    "aliases": [
+      "NEUT%",
+      "NE%",
+      "Нейтрофіли",
+      "Нейтрофилы",
+      "Нейтрофіли, %",
+      "Нейтрофіли відн."
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "NEUT_BAND_PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Паличкоядерні нейтрофіли",
+      "ru": "Палочкоядерные нейтрофилы",
+      "en": "Band neutrophils"
+    },
+    "aliases": [
+      "Паличкоядерні",
+      "Паличкоядерні нейтрофіли",
+      "Палочкоядерные",
+      "П/я",
+      "п/я нейтрофіли",
+      "Band"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "NEUT_SEG_PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Сегментоядерні нейтрофіли",
+      "ru": "Сегментоядерные нейтрофилы",
+      "en": "Segmented neutrophils"
+    },
+    "aliases": [
+      "Сегментоядерні",
+      "Сегментоядерні нейтрофіли",
+      "Сегментоядерные",
+      "С/я",
+      "с/я нейтрофіли",
+      "Seg"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "LYMPH_PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Лімфоцити, %",
+      "ru": "Лимфоциты, %",
+      "en": "Lymphocytes, %"
+    },
+    "aliases": [
+      "LYM%",
+      "LYMPH%",
+      "LY%",
+      "Лімфоцити",
+      "Лимфоциты",
+      "Лімфоцити, %"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "MONO_PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Моноцити, %",
+      "ru": "Моноциты, %",
+      "en": "Monocytes, %"
+    },
+    "aliases": [
+      "MON%",
+      "MONO%",
+      "MO%",
+      "Моноцити",
+      "Моноциты",
+      "Моноцити, %"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "EOS_PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Еозинофіли, %",
+      "ru": "Эозинофилы, %",
+      "en": "Eosinophils, %"
+    },
+    "aliases": [
+      "EOS%",
+      "EO%",
+      "Еозинофіли",
+      "Эозинофилы",
+      "Еозинофіли, %"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "BASO_PCT",
+    "category": "cbc",
+    "names": {
+      "uk": "Базофіли, %",
+      "ru": "Базофилы, %",
+      "en": "Basophils, %"
+    },
+    "aliases": [
+      "BAS%",
+      "BASO%",
+      "BA%",
+      "Базофіли",
+      "Базофилы",
+      "Базофіли, %"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "NEUT_ABS",
+    "category": "cbc",
+    "names": {
+      "uk": "Нейтрофіли, абс.",
+      "ru": "Нейтрофилы, абс.",
+      "en": "Neutrophils, absolute"
+    },
+    "aliases": [
+      "Нейтрофіли абс.",
+      "Нейтрофіли, абс. кількість",
+      "Абсолютна кількість нейтрофілів"
+    ],
+    "canonicalUnit": "×10⁹/л",
+    "units": [
+      {
+        "unit": "×10³/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "LYMPH_ABS",
+    "category": "cbc",
+    "names": {
+      "uk": "Лімфоцити, абс.",
+      "ru": "Лимфоциты, абс.",
+      "en": "Lymphocytes, absolute"
+    },
+    "aliases": [
+      "Лімфоцити абс.",
+      "Абсолютна кількість лімфоцитів"
+    ],
+    "canonicalUnit": "×10⁹/л",
+    "units": [
+      {
+        "unit": "×10³/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "MONO_ABS",
+    "category": "cbc",
+    "names": {
+      "uk": "Моноцити, абс.",
+      "ru": "Моноциты, абс.",
+      "en": "Monocytes, absolute"
+    },
+    "aliases": [
+      "Моноцити абс.",
+      "Абсолютна кількість моноцитів"
+    ],
+    "canonicalUnit": "×10⁹/л",
+    "units": [
+      {
+        "unit": "×10³/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "EOS_ABS",
+    "category": "cbc",
+    "names": {
+      "uk": "Еозинофіли, абс.",
+      "ru": "Эозинофилы, абс.",
+      "en": "Eosinophils, absolute"
+    },
+    "aliases": [
+      "Еозинофіли абс.",
+      "Абсолютна кількість еозинофілів"
+    ],
+    "canonicalUnit": "×10⁹/л",
+    "units": [
+      {
+        "unit": "×10³/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "BASO_ABS",
+    "category": "cbc",
+    "names": {
+      "uk": "Базофіли, абс.",
+      "ru": "Базофилы, абс.",
+      "en": "Basophils, absolute"
+    },
+    "aliases": [
+      "Базофіли абс.",
+      "Абсолютна кількість базофілів"
+    ],
+    "canonicalUnit": "×10⁹/л",
+    "units": [
+      {
+        "unit": "×10³/мкл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
       }
     ],
     "valueType": "number",
@@ -251,26 +644,30 @@
     "category": "cbc",
     "names": {
       "uk": "ШОЕ",
-      "ru": "СОЭ",
+      "ru": "Скорость оседания эритроцитов",
       "en": "Erythrocyte sedimentation rate"
     },
     "aliases": [
       "ШОЕ",
-      "ШОЕ (за Панченковим)",
-      "ШОЕ (за Вестергреном)",
+      "ШЗЕ",
       "СОЭ",
       "ESR",
-      "Швидкість осідання еритроцитів"
+      "Швидкість осідання еритроцитів",
+      "ШОЕ (за Westergren)",
+      "ШОЕ за Панченковим",
+      "ШОЕ (за Вестергреном)"
     ],
     "canonicalUnit": "мм/год",
     "units": [
       {
-        "unit": "мм/год",
-        "toCanonical": 1
+        "unit": "мм/ч",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
       },
       {
-        "unit": "мм/ч",
-        "toCanonical": 1
+        "unit": "мм/h",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
       },
       {
         "unit": "mm/h",
@@ -281,614 +678,309 @@
     "defaultRetestMonths": 12
   },
   {
-    "code": "FERRITIN",
-    "category": "iron",
+    "code": "RETIC",
+    "category": "cbc",
     "names": {
-      "uk": "Феритин",
-      "ru": "Ферритин",
-      "en": "Ferritin"
+      "uk": "Ретикулоцити",
+      "ru": "Ретикулоциты",
+      "en": "Reticulocytes"
     },
     "aliases": [
-      "Феритин",
-      "Ферритин",
-      "Ferritin",
-      "Феритин сироватки"
-    ],
-    "canonicalUnit": "нг/мл",
-    "units": [
-      {
-        "unit": "нг/мл",
-        "toCanonical": 1
-      },
-      {
-        "unit": "ng/mL",
-        "toCanonical": 1
-      },
-      {
-        "unit": "мкг/л",
-        "toCanonical": 1,
-        "source": "1 µg/L = 1 ng/mL"
-      },
-      {
-        "unit": "µg/L",
-        "toCanonical": 1,
-        "source": "1 µg/L = 1 ng/mL"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 6
-  },
-  {
-    "code": "IRON",
-    "category": "iron",
-    "names": {
-      "uk": "Залізо сироватки",
-      "ru": "Железо сыворотки",
-      "en": "Serum iron"
-    },
-    "aliases": [
-      "Залізо",
-      "Залізо сироватки",
-      "Залізо в сироватці крові",
-      "Железо",
-      "Железо сыворотки",
-      "Fe",
-      "Iron",
-      "Serum iron"
-    ],
-    "canonicalUnit": "мкмоль/л",
-    "units": [
-      {
-        "unit": "мкмоль/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "µmol/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "мкг/дл",
-        "toCanonical": 0.1791,
-        "source": "Fe 55.845 g/mol: 1 µg/dL = 0.1791 µmol/L"
-      },
-      {
-        "unit": "µg/dL",
-        "toCanonical": 0.1791,
-        "source": "Fe 55.845 g/mol: 1 µg/dL = 0.1791 µmol/L"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 6
-  },
-  {
-    "code": "TSH",
-    "category": "thyroid",
-    "names": {
-      "uk": "ТТГ (тиреотропний гормон)",
-      "ru": "ТТГ (тиреотропный гормон)",
-      "en": "Thyroid-stimulating hormone"
-    },
-    "aliases": [
-      "ТТГ",
-      "TSH",
-      "Тиреотропний гормон",
-      "Тиреотропный гормон",
-      "Тіреотропний гормон",
-      "ТТГ (3-го покоління)",
-      "TSH 3rd generation"
-    ],
-    "canonicalUnit": "мМО/л",
-    "units": [
-      {
-        "unit": "мМО/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "мМОд/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "mIU/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "мкМО/мл",
-        "toCanonical": 1,
-        "source": "1 µIU/mL = 1 mIU/L"
-      },
-      {
-        "unit": "µIU/mL",
-        "toCanonical": 1,
-        "source": "1 µIU/mL = 1 mIU/L"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "FT4",
-    "category": "thyroid",
-    "names": {
-      "uk": "Т4 вільний",
-      "ru": "Т4 свободный",
-      "en": "Free thyroxine"
-    },
-    "aliases": [
-      "Т4 вільний",
-      "Вільний Т4",
-      "Т4 св.",
-      "Т4 свободный",
-      "Свободный Т4",
-      "FT4",
-      "Free T4",
-      "Тироксин вільний",
-      "Тироксин вільний (FT4)"
-    ],
-    "canonicalUnit": "пмоль/л",
-    "units": [
-      {
-        "unit": "пмоль/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "pmol/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "нг/дл",
-        "toCanonical": 12.87,
-        "source": "T4 776.87 g/mol: 1 ng/dL = 12.87 pmol/L"
-      },
-      {
-        "unit": "ng/dL",
-        "toCanonical": 12.87,
-        "source": "T4 776.87 g/mol: 1 ng/dL = 12.87 pmol/L"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "FT3",
-    "category": "thyroid",
-    "names": {
-      "uk": "Т3 вільний",
-      "ru": "Т3 свободный",
-      "en": "Free triiodothyronine"
-    },
-    "aliases": [
-      "Т3 вільний",
-      "Вільний Т3",
-      "Т3 св.",
-      "Т3 свободный",
-      "Свободный Т3",
-      "FT3",
-      "Free T3",
-      "Трийодтиронін вільний"
-    ],
-    "canonicalUnit": "пмоль/л",
-    "units": [
-      {
-        "unit": "пмоль/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "pmol/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "пг/мл",
-        "toCanonical": 1.536,
-        "source": "T3 650.97 g/mol: 1 pg/mL = 1.536 pmol/L"
-      },
-      {
-        "unit": "pg/mL",
-        "toCanonical": 1.536,
-        "source": "T3 650.97 g/mol: 1 pg/mL = 1.536 pmol/L"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "ANTI_TPO",
-    "category": "thyroid",
-    "names": {
-      "uk": "Антитіла до ТПО",
-      "ru": "Антитела к ТПО",
-      "en": "Anti-thyroid peroxidase antibodies"
-    },
-    "aliases": [
-      "Антитіла до ТПО",
-      "АТ-ТПО",
-      "АТ до ТПО",
-      "Анти-ТПО",
-      "Антитела к ТПО",
-      "Anti-TPO",
-      "TPO Ab",
-      "Антитіла до тиреопероксидази"
-    ],
-    "canonicalUnit": "МО/мл",
-    "units": [
-      {
-        "unit": "МО/мл",
-        "toCanonical": 1
-      },
-      {
-        "unit": "IU/mL",
-        "toCanonical": 1
-      },
-      {
-        "unit": "Од/мл",
-        "toCanonical": 1,
-        "source": "U/mL ≈ IU/mL для цього тесту"
-      },
-      {
-        "unit": "U/mL",
-        "toCanonical": 1
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "GLUCOSE",
-    "category": "glucose",
-    "names": {
-      "uk": "Глюкоза",
-      "ru": "Глюкоза",
-      "en": "Glucose"
-    },
-    "aliases": [
-      "Глюкоза",
-      "Глюкоза крові",
-      "Глюкоза натще",
-      "Глюкоза в плазмі",
-      "Глюкоза в сыворотке",
-      "GLU",
-      "Glucose"
-    ],
-    "canonicalUnit": "ммоль/л",
-    "units": [
-      {
-        "unit": "ммоль/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "mmol/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "мг/дл",
-        "toCanonical": 0.0555,
-        "source": "Glucose 180.16 g/mol: 1 mg/dL = 0.0555 mmol/L"
-      },
-      {
-        "unit": "mg/dL",
-        "toCanonical": 0.0555,
-        "source": "Glucose 180.16 g/mol: 1 mg/dL = 0.0555 mmol/L"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "HBA1C",
-    "category": "glucose",
-    "names": {
-      "uk": "Глікований гемоглобін (HbA1c)",
-      "ru": "Гликированный гемоглобин (HbA1c)",
-      "en": "Glycated hemoglobin"
-    },
-    "aliases": [
-      "HbA1c",
-      "Глікований гемоглобін",
-      "Глікозильований гемоглобін",
-      "Гликированный гемоглобин",
-      "Гликозилированный гемоглобин",
-      "A1c",
-      "HbA1C"
+      "RET",
+      "RET%",
+      "Ретикулоцити",
+      "Ретикулоциты"
     ],
     "canonicalUnit": "%",
     "units": [
       {
-        "unit": "%",
+        "unit": "‰",
+        "toCanonical": 0.1,
+        "source": "Проміле → відсотки (÷10)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "ALT",
+    "category": "biochemistry",
+    "names": {
+      "uk": "АЛТ",
+      "ru": "Аланинаминотрансфераза",
+      "en": "Alanine aminotransferase"
+    },
+    "aliases": [
+      "АЛТ",
+      "АлАТ",
+      "ALT",
+      "ALAT",
+      "GPT",
+      "SGPT",
+      "Аланінамінотрансфераза",
+      "Аланинаминотрансфераза"
+    ],
+    "canonicalUnit": "Од/л",
+    "units": [
+      {
+        "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "МО/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "мккат/л",
+        "toCanonical": 60,
+        "source": "SI: 1 мккат/л = 60 Од/л (1 Од = 1 мкмоль/хв)"
+      },
+      {
+        "unit": "IU/L",
         "toCanonical": 1
       }
     ],
     "valueType": "number",
-    "defaultRetestMonths": 6
+    "defaultRetestMonths": 12
   },
   {
-    "code": "CHOL_TOTAL",
-    "category": "lipids",
+    "code": "AST",
+    "category": "biochemistry",
     "names": {
-      "uk": "Холестерин загальний",
-      "ru": "Холестерин общий",
-      "en": "Total cholesterol"
+      "uk": "АСТ",
+      "ru": "Аспартатаминотрансфераза",
+      "en": "Aspartate aminotransferase"
     },
     "aliases": [
-      "Холестерин",
-      "Холестерин загальний",
-      "Загальний холестерин",
-      "Холестерин общий",
-      "Общий холестерин",
-      "CHOL",
-      "Cholesterol",
-      "Total cholesterol"
+      "АСТ",
+      "АсАТ",
+      "AST",
+      "ASAT",
+      "GOT",
+      "SGOT",
+      "Аспартатамінотрансфераза",
+      "Аспартатаминотрансфераза"
     ],
-    "canonicalUnit": "ммоль/л",
+    "canonicalUnit": "Од/л",
     "units": [
       {
-        "unit": "ммоль/л",
-        "toCanonical": 1
+        "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
       },
       {
-        "unit": "mmol/L",
-        "toCanonical": 1
+        "unit": "МО/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
       },
+      {
+        "unit": "мккат/л",
+        "toCanonical": 60,
+        "source": "SI: 1 мккат/л = 60 Од/л (1 Од = 1 мкмоль/хв)"
+      },
+      {
+        "unit": "IU/L",
+        "toCanonical": 1
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "ALP",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Лужна фосфатаза",
+      "ru": "Щелочная фосфатаза",
+      "en": "Alkaline phosphatase"
+    },
+    "aliases": [
+      "ЛФ",
+      "ALP",
+      "ALKP",
+      "Лужна фосфатаза",
+      "Щелочная фосфатаза",
+      "Фосфатаза лужна"
+    ],
+    "canonicalUnit": "Од/л",
+    "units": [
+      {
+        "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "мккат/л",
+        "toCanonical": 60,
+        "source": "SI: 1 мккат/л = 60 Од/л (1 Од = 1 мкмоль/хв)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "GGT",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Гамма-глутамілтрансфераза",
+      "ru": "Гамма-глутамилтрансфераза",
+      "en": "Gamma-glutamyl transferase"
+    },
+    "aliases": [
+      "ГГТ",
+      "ГГТП",
+      "GGT",
+      "γ-ГТ",
+      "Гамма-ГТ",
+      "Гамма-глутамілтранспептидаза",
+      "Гамма-глутамілтрансфераза"
+    ],
+    "canonicalUnit": "Од/л",
+    "units": [
+      {
+        "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "мккат/л",
+        "toCanonical": 60,
+        "source": "SI: 1 мккат/л = 60 Од/л (1 Од = 1 мкмоль/хв)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "BILI_TOTAL",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Білірубін загальний",
+      "ru": "Билирубин общий",
+      "en": "Bilirubin, total"
+    },
+    "aliases": [
+      "Білірубін загальний",
+      "Загальний білірубін",
+      "Билирубин общий",
+      "T-BIL",
+      "TBIL",
+      "BIL-T"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
       {
         "unit": "мг/дл",
-        "toCanonical": 0.02586,
-        "source": "Cholesterol 386.65 g/mol: 1 mg/dL = 0.02586 mmol/L"
-      },
-      {
-        "unit": "mg/dL",
-        "toCanonical": 0.02586,
-        "source": "Cholesterol 386.65 g/mol: 1 mg/dL = 0.02586 mmol/L"
+        "toCanonical": 17.1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
       }
     ],
     "valueType": "number",
     "defaultRetestMonths": 12
   },
   {
-    "code": "LDL",
-    "category": "lipids",
+    "code": "BILI_DIRECT",
+    "category": "biochemistry",
     "names": {
-      "uk": "Холестерин ЛПНЩ",
-      "ru": "Холестерин ЛПНП",
-      "en": "LDL cholesterol"
+      "uk": "Білірубін прямий",
+      "ru": "Билирубин прямой",
+      "en": "Bilirubin, direct"
     },
     "aliases": [
-      "ЛПНЩ",
-      "Холестерин ЛПНЩ",
-      "ЛПНЩ-холестерин",
-      "Ліпопротеїни низької щільності",
-      "ЛПНП",
-      "Холестерин ЛПНП",
-      "LDL",
-      "LDL-C",
-      "LDL cholesterol"
+      "Білірубін прямий",
+      "Прямий білірубін",
+      "Білірубін зв'язаний",
+      "Билирубин прямой",
+      "D-BIL",
+      "DBIL",
+      "BIL-D"
     ],
-    "canonicalUnit": "ммоль/л",
+    "canonicalUnit": "мкмоль/л",
     "units": [
-      {
-        "unit": "ммоль/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "mmol/L",
-        "toCanonical": 1
-      },
       {
         "unit": "мг/дл",
-        "toCanonical": 0.02586,
-        "source": "1 mg/dL = 0.02586 mmol/L"
-      },
-      {
-        "unit": "mg/dL",
-        "toCanonical": 0.02586,
-        "source": "1 mg/dL = 0.02586 mmol/L"
+        "toCanonical": 17.1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
       }
     ],
     "valueType": "number",
     "defaultRetestMonths": 12
   },
   {
-    "code": "HDL",
-    "category": "lipids",
+    "code": "BILI_INDIRECT",
+    "category": "biochemistry",
     "names": {
-      "uk": "Холестерин ЛПВЩ",
-      "ru": "Холестерин ЛПВП",
-      "en": "HDL cholesterol"
+      "uk": "Білірубін непрямий",
+      "ru": "Билирубин непрямой",
+      "en": "Bilirubin, indirect"
     },
     "aliases": [
-      "ЛПВЩ",
-      "Холестерин ЛПВЩ",
-      "ЛПВЩ-холестерин",
-      "Ліпопротеїни високої щільності",
-      "ЛПВП",
-      "Холестерин ЛПВП",
-      "HDL",
-      "HDL-C",
-      "HDL cholesterol"
+      "Білірубін непрямий",
+      "Непрямий білірубін",
+      "Білірубін вільний",
+      "Билирубин непрямой",
+      "I-BIL",
+      "IBIL"
     ],
-    "canonicalUnit": "ммоль/л",
+    "canonicalUnit": "мкмоль/л",
     "units": [
-      {
-        "unit": "ммоль/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "mmol/L",
-        "toCanonical": 1
-      },
       {
         "unit": "мг/дл",
-        "toCanonical": 0.02586,
-        "source": "1 mg/dL = 0.02586 mmol/L"
-      },
-      {
-        "unit": "mg/dL",
-        "toCanonical": 0.02586,
-        "source": "1 mg/dL = 0.02586 mmol/L"
+        "toCanonical": 17.1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
       }
     ],
     "valueType": "number",
     "defaultRetestMonths": 12
   },
   {
-    "code": "TG",
-    "category": "lipids",
+    "code": "PROTEIN_TOTAL",
+    "category": "biochemistry",
     "names": {
-      "uk": "Тригліцериди",
-      "ru": "Триглицериды",
-      "en": "Triglycerides"
+      "uk": "Загальний білок",
+      "ru": "Общий белок",
+      "en": "Total protein"
     },
     "aliases": [
-      "Тригліцериди",
-      "Триглицериды",
-      "TG",
-      "TRIG",
-      "Triglycerides"
+      "Загальний білок",
+      "Білок загальний",
+      "Общий белок",
+      "TP",
+      "PROT",
+      "Total protein"
     ],
-    "canonicalUnit": "ммоль/л",
+    "canonicalUnit": "г/л",
     "units": [
       {
-        "unit": "ммоль/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "mmol/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "мг/дл",
-        "toCanonical": 0.01129,
-        "source": "Triolein 885.7 g/mol: 1 mg/dL = 0.01129 mmol/L"
-      },
-      {
-        "unit": "mg/dL",
-        "toCanonical": 0.01129,
-        "source": "Triolein 885.7 g/mol: 1 mg/dL = 0.01129 mmol/L"
+        "unit": "г/дл",
+        "toCanonical": 10,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
       }
     ],
     "valueType": "number",
     "defaultRetestMonths": 12
   },
   {
-    "code": "VIT_D",
-    "category": "vitamins",
+    "code": "ALBUMIN",
+    "category": "biochemistry",
     "names": {
-      "uk": "Вітамін D (25-OH)",
-      "ru": "Витамин D (25-OH)",
-      "en": "25-hydroxyvitamin D"
+      "uk": "Альбумін",
+      "ru": "Альбумин",
+      "en": "Albumin"
     },
     "aliases": [
-      "Вітамін D",
-      "Вітамін D 25-OH",
-      "25-OH вітамін D",
-      "25(OH)D",
-      "Вітамін D (25-гідроксикальциферол)",
-      "Витамин D",
-      "25-ОН витамин D",
-      "Vitamin D",
-      "25-OH Vitamin D"
+      "Альбумін",
+      "Альбумин",
+      "ALB",
+      "Albumin"
     ],
-    "canonicalUnit": "нг/мл",
+    "canonicalUnit": "г/л",
     "units": [
       {
-        "unit": "нг/мл",
-        "toCanonical": 1
-      },
-      {
-        "unit": "ng/mL",
-        "toCanonical": 1
-      },
-      {
-        "unit": "нмоль/л",
-        "toCanonical": 0.4,
-        "source": "1 nmol/L = 0.4 ng/mL (1 ng/mL = 2.496 nmol/L)"
-      },
-      {
-        "unit": "nmol/L",
-        "toCanonical": 0.4,
-        "source": "1 nmol/L = 0.4 ng/mL"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "VIT_B12",
-    "category": "vitamins",
-    "names": {
-      "uk": "Вітамін B12",
-      "ru": "Витамин B12",
-      "en": "Vitamin B12"
-    },
-    "aliases": [
-      "Вітамін B12",
-      "Вітамін В12",
-      "Ціанокобаламін",
-      "B12",
-      "В12",
-      "Витамин B12",
-      "Витамин В12",
-      "Цианокобаламин",
-      "Vitamin B12",
-      "Cobalamin"
-    ],
-    "canonicalUnit": "пг/мл",
-    "units": [
-      {
-        "unit": "пг/мл",
-        "toCanonical": 1
-      },
-      {
-        "unit": "pg/mL",
-        "toCanonical": 1
-      },
-      {
-        "unit": "пмоль/л",
-        "toCanonical": 1.355,
-        "source": "Cobalamin 1355 g/mol: 1 pmol/L = 1.355 pg/mL"
-      },
-      {
-        "unit": "pmol/L",
-        "toCanonical": 1.355,
-        "source": "1 pmol/L = 1.355 pg/mL"
-      }
-    ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
-  },
-  {
-    "code": "FOLATE",
-    "category": "vitamins",
-    "names": {
-      "uk": "Фолієва кислота",
-      "ru": "Фолиевая кислота",
-      "en": "Folate"
-    },
-    "aliases": [
-      "Фолієва кислота",
-      "Фолати",
-      "Вітамін B9",
-      "Фолиевая кислота",
-      "Фолаты",
-      "Folate",
-      "Folic acid"
-    ],
-    "canonicalUnit": "нг/мл",
-    "units": [
-      {
-        "unit": "нг/мл",
-        "toCanonical": 1
-      },
-      {
-        "unit": "ng/mL",
-        "toCanonical": 1
-      },
-      {
-        "unit": "нмоль/л",
-        "toCanonical": 0.4413,
-        "source": "Folic acid 441.4 g/mol: 1 nmol/L = 0.4413 ng/mL"
-      },
-      {
-        "unit": "nmol/L",
-        "toCanonical": 0.4413,
-        "source": "1 nmol/L = 0.4413 ng/mL"
+        "unit": "г/дл",
+        "toCanonical": 10,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
       }
     ],
     "valueType": "number",
@@ -906,22 +998,26 @@
       "Креатинін",
       "Креатинин",
       "CREA",
+      "CREAT",
+      "Cr",
+      "Креатинін у сироватці",
       "Creatinine"
     ],
     "canonicalUnit": "мкмоль/л",
     "units": [
       {
-        "unit": "мкмоль/л",
-        "toCanonical": 1
+        "unit": "мг/дл",
+        "toCanonical": 88.4,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "ммоль/л",
+        "toCanonical": 1000,
+        "source": "ммоль → мкмоль (×1000)"
       },
       {
         "unit": "µmol/L",
         "toCanonical": 1
-      },
-      {
-        "unit": "мг/дл",
-        "toCanonical": 88.42,
-        "source": "Creatinine 113.12 g/mol: 1 mg/dL = 88.42 µmol/L"
       },
       {
         "unit": "mg/dL",
@@ -933,38 +1029,846 @@
     "defaultRetestMonths": 12
   },
   {
-    "code": "ALT",
+    "code": "EGFR",
     "category": "biochemistry",
     "names": {
-      "uk": "АЛТ",
-      "ru": "АЛТ",
-      "en": "Alanine aminotransferase"
+      "uk": "Швидкість клубочкової фільтрації (розрахункова)",
+      "ru": "Скорость клубочковой фильтрации (расчётная)",
+      "en": "Estimated glomerular filtration rate"
     },
     "aliases": [
-      "АЛТ",
-      "АлАТ",
-      "Аланінамінотрансфераза",
-      "Аланинаминотрансфераза",
-      "ALT",
-      "ALAT",
-      "GPT"
+      "ШКФ",
+      "рШКФ",
+      "eGFR",
+      "GFR",
+      "СКФ",
+      "ШКФ (CKD-EPI)",
+      "ШКФ за CKD-EPI"
+    ],
+    "canonicalUnit": "мл/хв/1,73 м²",
+    "units": [
+      {
+        "unit": "мл/мин/1,73 м²",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "UREA",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Сечовина",
+      "ru": "Мочевина",
+      "en": "Urea"
+    },
+    "aliases": [
+      "Сечовина",
+      "Мочевина",
+      "UREA",
+      "Urea",
+      "Сечовина в сироватці"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.1665,
+        "source": "Розрахунок: молярна маса сечовини 60,06 г/моль (1 мг/дл = 0,1665 ммоль/л)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "URIC_ACID",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Сечова кислота",
+      "ru": "Мочевая кислота",
+      "en": "Uric acid"
+    },
+    "aliases": [
+      "Сечова кислота",
+      "Мочевая кислота",
+      "UA",
+      "URIC",
+      "Уратів рівень"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 59.48,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table (0,059 ммоль/л → 59,48 мкмоль/л; молярна маса 168,1 г/моль)"
+      },
+      {
+        "unit": "ммоль/л",
+        "toCanonical": 1000,
+        "source": "ммоль → мкмоль (×1000)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "CRP",
+    "category": "biochemistry",
+    "names": {
+      "uk": "С-реактивний білок",
+      "ru": "С-реактивный белок",
+      "en": "C-reactive protein"
+    },
+    "aliases": [
+      "СРБ",
+      "CRP",
+      "С-реактивний білок",
+      "С-реактивный белок",
+      "hs-CRP",
+      "вчСРБ",
+      "С-реактивний білок високочутливий"
+    ],
+    "canonicalUnit": "мг/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 10,
+        "source": "мг/дл → мг/л (×10)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CALCIUM",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Кальцій загальний",
+      "ru": "Кальций общий",
+      "en": "Calcium, total"
+    },
+    "aliases": [
+      "Кальцій",
+      "Кальцій загальний",
+      "Кальций общий",
+      "Ca",
+      "CA",
+      "Calcium"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.25,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "CALCIUM_ION",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Кальцій іонізований",
+      "ru": "Кальций ионизированный",
+      "en": "Calcium, ionized"
+    },
+    "aliases": [
+      "Кальцій іонізований",
+      "Іонізований кальцій",
+      "Кальций ионизированный",
+      "Ca2+",
+      "iCa"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.25,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "MAGNESIUM",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Магній",
+      "ru": "Магний",
+      "en": "Magnesium"
+    },
+    "aliases": [
+      "Магній",
+      "Магний",
+      "Mg",
+      "MG"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.4114,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "PHOSPHORUS",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Фосфор неорганічний",
+      "ru": "Фосфор неорганический",
+      "en": "Phosphorus, inorganic"
+    },
+    "aliases": [
+      "Фосфор",
+      "Фосфор неорганічний",
+      "Фосфор неорганический",
+      "P",
+      "PHOS"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.323,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "POTASSIUM",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Калій",
+      "ru": "Калий",
+      "en": "Potassium"
+    },
+    "aliases": [
+      "Калій",
+      "Калий",
+      "K",
+      "K+"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мекв/л",
+        "toCanonical": 1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "SODIUM",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Натрій",
+      "ru": "Натрий",
+      "en": "Sodium"
+    },
+    "aliases": [
+      "Натрій",
+      "Натрий",
+      "Na",
+      "Na+"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мекв/л",
+        "toCanonical": 1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "CHLORIDE",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Хлориди",
+      "ru": "Хлориды",
+      "en": "Chloride"
+    },
+    "aliases": [
+      "Хлор",
+      "Хлориди",
+      "Хлориды",
+      "Cl",
+      "Cl-"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мекв/л",
+        "toCanonical": 1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "AMYLASE",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Альфа-амілаза",
+      "ru": "Альфа-амилаза",
+      "en": "Alpha-amylase"
+    },
+    "aliases": [
+      "Амілаза",
+      "Альфа-амілаза",
+      "Амилаза",
+      "α-амілаза",
+      "AMY",
+      "AMYL"
     ],
     "canonicalUnit": "Од/л",
     "units": [
       {
-        "unit": "Од/л",
-        "toCanonical": 1
+        "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
       },
+      {
+        "unit": "мккат/л",
+        "toCanonical": 60,
+        "source": "SI: 1 мккат/л = 60 Од/л (1 Од = 1 мкмоль/хв)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CK",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Креатинкіназа",
+      "ru": "Креатинкиназа",
+      "en": "Creatine kinase"
+    },
+    "aliases": [
+      "КК",
+      "КФК",
+      "Креатинкіназа",
+      "Креатинфосфокіназа",
+      "Креатинкиназа",
+      "CK",
+      "CPK"
+    ],
+    "canonicalUnit": "Од/л",
+    "units": [
       {
         "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "мккат/л",
+        "toCanonical": 60,
+        "source": "SI: 1 мккат/л = 60 Од/л (1 Од = 1 мкмоль/хв)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "LDH",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Лактатдегідрогеназа",
+      "ru": "Лактатдегидрогеназа",
+      "en": "Lactate dehydrogenase"
+    },
+    "aliases": [
+      "ЛДГ",
+      "LDH",
+      "LD",
+      "Лактатдегідрогеназа",
+      "Лактатдегидрогеназа"
+    ],
+    "canonicalUnit": "Од/л",
+    "units": [
+      {
+        "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "мккат/л",
+        "toCanonical": 60,
+        "source": "SI: 1 мккат/л = 60 Од/л (1 Од = 1 мкмоль/хв)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CHOL_TOTAL",
+    "category": "lipids",
+    "names": {
+      "uk": "Холестерин загальний",
+      "ru": "Холестерин общий",
+      "en": "Cholesterol, total"
+    },
+    "aliases": [
+      "Холестерин",
+      "Холестерин загальний",
+      "Загальний холестерин",
+      "Холестерол",
+      "Холестерин общий",
+      "CHOL",
+      "TC",
+      "Total cholesterol",
+      "Общий холестерин",
+      "Cholesterol"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.0259,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "mmol/L",
         "toCanonical": 1
       },
       {
-        "unit": "МО/л",
+        "unit": "mg/dL",
+        "toCanonical": 0.02586,
+        "source": "Cholesterol 386.65 g/mol: 1 mg/dL = 0.02586 mmol/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "HDL",
+    "category": "lipids",
+    "names": {
+      "uk": "Холестерин ЛПВЩ",
+      "ru": "Холестерин ЛПВП",
+      "en": "HDL cholesterol"
+    },
+    "aliases": [
+      "ЛПВЩ",
+      "ЛПВП",
+      "ХС ЛПВЩ",
+      "Холестерин ЛПВЩ",
+      "Холестерин ліпопротеїнів високої щільності",
+      "HDL",
+      "HDL-C",
+      "HDL-холестерин",
+      "ЛПВЩ-холестерин",
+      "Ліпопротеїни високої щільності",
+      "Холестерин ЛПВП",
+      "HDL cholesterol"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.0259,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "mmol/L",
         "toCanonical": 1
       },
       {
-        "unit": "IU/L",
+        "unit": "mg/dL",
+        "toCanonical": 0.02586,
+        "source": "1 mg/dL = 0.02586 mmol/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "LDL",
+    "category": "lipids",
+    "names": {
+      "uk": "Холестерин ЛПНЩ",
+      "ru": "Холестерин ЛПНП",
+      "en": "LDL cholesterol"
+    },
+    "aliases": [
+      "ЛПНЩ",
+      "ЛПНП",
+      "ХС ЛПНЩ",
+      "Холестерин ЛПНЩ",
+      "Холестерин ліпопротеїнів низької щільності",
+      "LDL",
+      "LDL-C",
+      "LDL-холестерин",
+      "ЛПНЩ-холестерин",
+      "Ліпопротеїни низької щільності",
+      "Холестерин ЛПНП",
+      "LDL cholesterol"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.0259,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "mmol/L",
+        "toCanonical": 1
+      },
+      {
+        "unit": "mg/dL",
+        "toCanonical": 0.02586,
+        "source": "1 mg/dL = 0.02586 mmol/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "VLDL",
+    "category": "lipids",
+    "names": {
+      "uk": "Холестерин ЛПДНЩ",
+      "ru": "Холестерин ЛПОНП",
+      "en": "VLDL cholesterol"
+    },
+    "aliases": [
+      "ЛПДНЩ",
+      "ЛПДНП",
+      "ЛПОНП",
+      "ХС ЛПДНЩ",
+      "Холестерин ЛПДНЩ",
+      "VLDL",
+      "VLDL-C"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.0259,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "NON_HDL",
+    "category": "lipids",
+    "names": {
+      "uk": "Холестерин не-ЛПВЩ",
+      "ru": "Холестерин не-ЛПВП",
+      "en": "Non-HDL cholesterol"
+    },
+    "aliases": [
+      "Не-ЛПВЩ",
+      "Холестерин не-ЛПВЩ",
+      "ХС не-ЛПВЩ",
+      "Non-HDL",
+      "Non-HDL-C"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.0259,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "TG",
+    "category": "lipids",
+    "names": {
+      "uk": "Тригліцериди",
+      "ru": "Триглицериды",
+      "en": "Triglycerides"
+    },
+    "aliases": [
+      "Тригліцериди",
+      "Триглицериды",
+      "ТГ",
+      "TG",
+      "TRIG",
+      "Triglycerides"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.0113,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "mmol/L",
+        "toCanonical": 1
+      },
+      {
+        "unit": "mg/dL",
+        "toCanonical": 0.01129,
+        "source": "Triolein 885.7 g/mol: 1 mg/dL = 0.01129 mmol/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "ATHEROGENIC_INDEX",
+    "category": "lipids",
+    "names": {
+      "uk": "Коефіцієнт атерогенності",
+      "ru": "Коэффициент атерогенности",
+      "en": "Atherogenic index"
+    },
+    "aliases": [
+      "Коефіцієнт атерогенності",
+      "Індекс атерогенності",
+      "КА",
+      "ІА",
+      "Коэффициент атерогенности"
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "TSH",
+    "category": "thyroid",
+    "names": {
+      "uk": "ТТГ (тиреотропний гормон)",
+      "ru": "Тиреотропный гормон",
+      "en": "Thyroid-stimulating hormone"
+    },
+    "aliases": [
+      "ТТГ",
+      "TSH",
+      "Тиреотропний гормон",
+      "Тиреотропный гормон",
+      "ТТГ (тиреотропний гормон)",
+      "Тиреотропін",
+      "ТТГ 3-го покоління",
+      "Тіреотропний гормон",
+      "TSH 3rd generation"
+    ],
+    "canonicalUnit": "мкМО/мл",
+    "units": [
+      {
+        "unit": "мМО/л",
+        "toCanonical": 1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "мкОд/мл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "μIU/mL",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "мМОд/л",
+        "toCanonical": 1
+      },
+      {
+        "unit": "mIU/L",
+        "toCanonical": 1
+      },
+      {
+        "unit": "µIU/mL",
+        "toCanonical": 1,
+        "source": "1 µIU/mL = 1 mIU/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "FT4",
+    "category": "thyroid",
+    "names": {
+      "uk": "Т4 вільний",
+      "ru": "Тироксин свободный",
+      "en": "Free thyroxine"
+    },
+    "aliases": [
+      "Т4 вільний",
+      "вТ4",
+      "Т4в",
+      "Т4 св.",
+      "FT4",
+      "fT4",
+      "Тироксин вільний",
+      "Вільний тироксин",
+      "Тироксин свободный",
+      "Вільний Т4",
+      "Т4 свободный",
+      "Свободный Т4",
+      "Free T4",
+      "Тироксин вільний (FT4)"
+    ],
+    "canonicalUnit": "пмоль/л",
+    "units": [
+      {
+        "unit": "нг/дл",
+        "toCanonical": 12.9,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "pmol/L",
+        "toCanonical": 1
+      },
+      {
+        "unit": "ng/dL",
+        "toCanonical": 12.87,
+        "source": "T4 776.87 g/mol: 1 ng/dL = 12.87 pmol/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "FT3",
+    "category": "thyroid",
+    "names": {
+      "uk": "Т3 вільний",
+      "ru": "Трийодтиронин свободный",
+      "en": "Free triiodothyronine"
+    },
+    "aliases": [
+      "Т3 вільний",
+      "вТ3",
+      "Т3в",
+      "Т3 св.",
+      "FT3",
+      "fT3",
+      "Трийодтиронін вільний",
+      "Вільний трийодтиронін",
+      "Трийодтиронин свободный",
+      "Вільний Т3",
+      "Т3 свободный",
+      "Свободный Т3",
+      "Free T3"
+    ],
+    "canonicalUnit": "пмоль/л",
+    "units": [
+      {
+        "unit": "пг/мл",
+        "toCanonical": 1.536,
+        "source": "Похідне від LabCorp (T3 ng/dL→nmol/L 0,0154): 1 пг/мл = 1,536 пмоль/л; молярна маса 651 г/моль"
+      },
+      {
+        "unit": "pmol/L",
+        "toCanonical": 1
+      },
+      {
+        "unit": "pg/mL",
+        "toCanonical": 1.536,
+        "source": "T3 650.97 g/mol: 1 pg/mL = 1.536 pmol/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "T4_TOTAL",
+    "category": "thyroid",
+    "names": {
+      "uk": "Тироксин загальний",
+      "ru": "Тироксин общий",
+      "en": "Total thyroxine"
+    },
+    "aliases": [
+      "Т4 загальний",
+      "Т4 заг.",
+      "TT4",
+      "T4",
+      "Тироксин загальний",
+      "Тироксин общий"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 12.9,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "T3_TOTAL",
+    "category": "thyroid",
+    "names": {
+      "uk": "Трийодтиронін загальний",
+      "ru": "Трийодтиронин общий",
+      "en": "Total triiodothyronine"
+    },
+    "aliases": [
+      "Т3 загальний",
+      "Т3 заг.",
+      "TT3",
+      "T3",
+      "Трийодтиронін загальний",
+      "Трийодтиронин общий"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "units": [
+      {
+        "unit": "нг/дл",
+        "toCanonical": 0.0154,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "ANTI_TPO",
+    "category": "thyroid",
+    "names": {
+      "uk": "Антитіла до ТПО",
+      "ru": "Антитела к тиреопероксидазе",
+      "en": "Anti-thyroid peroxidase antibodies"
+    },
+    "aliases": [
+      "АТ-ТПО",
+      "Анти-ТПО",
+      "АТПО",
+      "Ат до ТПО",
+      "Антитіла до ТПО",
+      "Антитіла до тиреопероксидази",
+      "Антитела к ТПО",
+      "Anti-TPO",
+      "TPOAb",
+      "TPO Ab"
+    ],
+    "canonicalUnit": "МО/мл",
+    "units": [
+      {
+        "unit": "Од/мл",
+        "toCanonical": 1,
+        "source": "Більшість лабораторій позначають однаково; перевірити на бланку"
+      },
+      {
+        "unit": "IU/mL",
+        "toCanonical": 1
+      },
+      {
+        "unit": "U/mL",
         "toCanonical": 1
       }
     ],
@@ -972,42 +1876,991 @@
     "defaultRetestMonths": 12
   },
   {
-    "code": "AST",
-    "category": "biochemistry",
+    "code": "ANTI_TG",
+    "category": "thyroid",
     "names": {
-      "uk": "АСТ",
-      "ru": "АСТ",
-      "en": "Aspartate aminotransferase"
+      "uk": "Антитіла до тиреоглобуліну",
+      "ru": "Антитела к тиреоглобулину",
+      "en": "Anti-thyroglobulin antibodies"
     },
     "aliases": [
-      "АСТ",
-      "АсАТ",
-      "Аспартатамінотрансфераза",
-      "Аспартатаминотрансфераза",
-      "AST",
-      "ASAT",
-      "GOT"
+      "АТ-ТГ",
+      "Анти-ТГ",
+      "АТТГ",
+      "Ат до ТГ",
+      "Антитіла до тиреоглобуліну",
+      "Антитела к тиреоглобулину",
+      "Anti-TG",
+      "TgAb"
     ],
-    "canonicalUnit": "Од/л",
+    "canonicalUnit": "МО/мл",
     "units": [
       {
-        "unit": "Од/л",
+        "unit": "Од/мл",
+        "toCanonical": 1,
+        "source": "Більшість лабораторій позначають однаково; перевірити на бланку"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "THYROGLOBULIN",
+    "category": "thyroid",
+    "names": {
+      "uk": "Тиреоглобулін",
+      "ru": "Тиреоглобулин",
+      "en": "Thyroglobulin"
+    },
+    "aliases": [
+      "Тиреоглобулін",
+      "Тиреоглобулин",
+      "ТГ (тиреоглобулін)",
+      "TG (thyroglobulin)"
+    ],
+    "canonicalUnit": "нг/мл",
+    "units": [
+      {
+        "unit": "мкг/л",
+        "toCanonical": 1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "IRON",
+    "category": "iron",
+    "names": {
+      "uk": "Залізо сироватки",
+      "ru": "Железо сывороточное",
+      "en": "Serum iron"
+    },
+    "aliases": [
+      "Залізо",
+      "Залізо сироваткове",
+      "Сироваткове залізо",
+      "Железо",
+      "Железо сывороточное",
+      "Fe",
+      "IRON",
+      "Залізо сироватки",
+      "Залізо в сироватці крові",
+      "Железо сыворотки",
+      "Serum iron"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 0.179,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "µmol/L",
         "toCanonical": 1
       },
       {
-        "unit": "U/L",
-        "toCanonical": 1
-      },
-      {
-        "unit": "МО/л",
-        "toCanonical": 1
-      },
-      {
-        "unit": "IU/L",
-        "toCanonical": 1
+        "unit": "µg/dL",
+        "toCanonical": 0.1791,
+        "source": "Fe 55.845 g/mol: 1 µg/dL = 0.1791 µmol/L"
       }
     ],
     "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "FERRITIN",
+    "category": "iron",
+    "names": {
+      "uk": "Феритин",
+      "ru": "Ферритин",
+      "en": "Ferritin"
+    },
+    "aliases": [
+      "Феритин",
+      "Ферритин",
+      "FERR",
+      "FER",
+      "Ferritin",
+      "Феритин сироватки"
+    ],
+    "canonicalUnit": "нг/мл",
+    "units": [
+      {
+        "unit": "мкг/л",
+        "toCanonical": 1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "ng/mL",
+        "toCanonical": 1
+      },
+      {
+        "unit": "µg/L",
+        "toCanonical": 1,
+        "source": "1 µg/L = 1 ng/mL"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "TRANSFERRIN",
+    "category": "iron",
+    "names": {
+      "uk": "Трансферин",
+      "ru": "Трансферрин",
+      "en": "Transferrin"
+    },
+    "aliases": [
+      "Трансферин",
+      "Трансферрин",
+      "TRF",
+      "Transferrin"
+    ],
+    "canonicalUnit": "г/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.01,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "TIBC",
+    "category": "iron",
+    "names": {
+      "uk": "Загальна залізозв'язувальна здатність сироватки",
+      "ru": "Общая железосвязывающая способность сыворотки",
+      "en": "Total iron-binding capacity"
+    },
+    "aliases": [
+      "ЗЗЗС",
+      "ОЖСС",
+      "TIBC",
+      "Загальна залізозв'язуюча здатність",
+      "Загальна залізозв'язувальна здатність сироватки"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 0.179,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "UIBC",
+    "category": "iron",
+    "names": {
+      "uk": "Ненасичена (латентна) залізозв'язувальна здатність",
+      "ru": "Латентная железосвязывающая способность",
+      "en": "Unsaturated iron-binding capacity"
+    },
+    "aliases": [
+      "НЗЗС",
+      "ЛЗЗС",
+      "ЛЖСС",
+      "UIBC",
+      "Латентна залізозв'язуюча здатність"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 0.179,
+        "source": "Тотожно залізу і TIBC: LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "TSAT",
+    "category": "iron",
+    "names": {
+      "uk": "Насичення трансферину залізом",
+      "ru": "Насыщение трансферрина железом",
+      "en": "Transferrin saturation"
+    },
+    "aliases": [
+      "НТЗ",
+      "Насичення трансферину",
+      "Коефіцієнт насичення трансферину",
+      "Насыщение трансферрина",
+      "TSAT",
+      "%Sat"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "VIT_D",
+    "category": "vitamins",
+    "names": {
+      "uk": "Вітамін D (25-OH)",
+      "ru": "Витамин D (25-OH)",
+      "en": "25-hydroxyvitamin D"
+    },
+    "aliases": [
+      "Вітамін D",
+      "Вітамін D 25-OH",
+      "25-OH вітамін D",
+      "25(OH)D",
+      "25-гідроксивітамін D",
+      "Вітамін D, загальний (D2+D3)",
+      "Кальцидіол",
+      "Витамин D",
+      "25-OH-D",
+      "Vitamin D",
+      "Вітамін D (25-гідроксикальциферол)",
+      "25-ОН витамин D",
+      "25-OH Vitamin D"
+    ],
+    "canonicalUnit": "нг/мл",
+    "units": [
+      {
+        "unit": "нмоль/л",
+        "toCanonical": 0.4,
+        "source": "NIH ODS Vitamin D fact sheet (1 nmol/L = 0,4 ng/mL): https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+      },
+      {
+        "unit": "ng/mL",
+        "toCanonical": 1
+      },
+      {
+        "unit": "nmol/L",
+        "toCanonical": 0.4,
+        "source": "1 nmol/L = 0.4 ng/mL"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "VIT_B12",
+    "category": "vitamins",
+    "names": {
+      "uk": "Вітамін B12",
+      "ru": "Витамин B12 (цианокобаламин)",
+      "en": "Vitamin B12 (cobalamin)"
+    },
+    "aliases": [
+      "Вітамін B12",
+      "Вітамін В12",
+      "B12",
+      "Ціанокобаламін",
+      "Кобаламін",
+      "Витамин B12",
+      "Цианокобаламин",
+      "Vitamin B12",
+      "В12",
+      "Витамин В12",
+      "Cobalamin"
+    ],
+    "canonicalUnit": "пг/мл",
+    "units": [
+      {
+        "unit": "пмоль/л",
+        "toCanonical": 1.355,
+        "source": "Похідне від LabCorp (ng/mL→pmol/L 738): 1 пмоль/л = 1,355 пг/мл"
+      },
+      {
+        "unit": "нг/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "pg/mL",
+        "toCanonical": 1
+      },
+      {
+        "unit": "pmol/L",
+        "toCanonical": 1.355,
+        "source": "1 pmol/L = 1.355 pg/mL"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "FOLATE",
+    "category": "vitamins",
+    "names": {
+      "uk": "Фолієва кислота",
+      "ru": "Фолиевая кислота",
+      "en": "Folate (folic acid)"
+    },
+    "aliases": [
+      "Фолієва кислота",
+      "Фолати",
+      "Вітамін B9",
+      "Вітамін В9",
+      "Фолиевая кислота",
+      "Folate",
+      "Folic acid",
+      "Фолаты"
+    ],
+    "canonicalUnit": "нг/мл",
+    "units": [
+      {
+        "unit": "нмоль/л",
+        "toCanonical": 0.4415,
+        "source": "Похідне від LabCorp (ng/mL→nmol/L 2,265): 1 нмоль/л = 0,4415 нг/мл"
+      },
+      {
+        "unit": "мкг/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      },
+      {
+        "unit": "ng/mL",
+        "toCanonical": 1
+      },
+      {
+        "unit": "nmol/L",
+        "toCanonical": 0.4413,
+        "source": "1 nmol/L = 0.4413 ng/mL"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "GLUCOSE",
+    "category": "glucose",
+    "names": {
+      "uk": "Глюкоза",
+      "ru": "Глюкоза",
+      "en": "Glucose"
+    },
+    "aliases": [
+      "Глюкоза",
+      "Глюкоза натще",
+      "Глюкоза в крові",
+      "Глюкоза (венозна плазма)",
+      "Глюкоза крови",
+      "GLU",
+      "Glucose",
+      "Глюкоза крові",
+      "Глюкоза в плазмі",
+      "Глюкоза в сыворотке"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.0555,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "mmol/L",
+        "toCanonical": 1
+      },
+      {
+        "unit": "mg/dL",
+        "toCanonical": 0.0555,
+        "source": "Glucose 180.16 g/mol: 1 mg/dL = 0.0555 mmol/L"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "HBA1C",
+    "category": "glucose",
+    "names": {
+      "uk": "Глікований гемоглобін (HbA1c)",
+      "ru": "Гликированный гемоглобин",
+      "en": "Hemoglobin A1c"
+    },
+    "aliases": [
+      "HbA1c",
+      "А1с",
+      "Глікований гемоглобін",
+      "Глікозильований гемоглобін",
+      "Гликированный гемоглобин",
+      "Гликозилированный гемоглобин",
+      "Hb A1c",
+      "A1c"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "INSULIN",
+    "category": "glucose",
+    "names": {
+      "uk": "Інсулін",
+      "ru": "Инсулин",
+      "en": "Insulin"
+    },
+    "aliases": [
+      "Інсулін",
+      "Инсулин",
+      "INS",
+      "Insulin"
+    ],
+    "canonicalUnit": "мкОд/мл",
+    "units": [
+      {
+        "unit": "мОд/л",
+        "toCanonical": 1,
+        "source": "LabCorp SI Unit Conversion Table: https://www.labcorp.com/resource/si-unit-conversion-table"
+      },
+      {
+        "unit": "мкМО/мл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "HOMA_IR",
+    "category": "glucose",
+    "names": {
+      "uk": "Індекс HOMA-IR",
+      "ru": "Индекс HOMA-IR",
+      "en": "HOMA-IR"
+    },
+    "aliases": [
+      "HOMA",
+      "HOMA-IR",
+      "Індекс HOMA",
+      "Індекс інсулінорезистентності",
+      "Индекс HOMA"
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "PT",
+    "category": "coagulation",
+    "names": {
+      "uk": "Протромбіновий час",
+      "ru": "Протромбиновое время",
+      "en": "Prothrombin time"
+    },
+    "aliases": [
+      "ПЧ",
+      "ПТЧ",
+      "Протромбіновий час",
+      "Протромбиновое время",
+      "PT"
+    ],
+    "canonicalUnit": "с",
+    "units": [
+      {
+        "unit": "сек",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "INR",
+    "category": "coagulation",
+    "names": {
+      "uk": "Міжнародне нормалізоване відношення",
+      "ru": "Международное нормализованное отношение",
+      "en": "International normalized ratio"
+    },
+    "aliases": [
+      "МНВ",
+      "МНО",
+      "INR",
+      "Міжнародне нормалізоване відношення"
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "PTI",
+    "category": "coagulation",
+    "names": {
+      "uk": "Протромбіновий індекс",
+      "ru": "Протромбиновый индекс",
+      "en": "Prothrombin index"
+    },
+    "aliases": [
+      "ПТІ",
+      "ПТИ",
+      "Протромбіновий індекс",
+      "Протромбиновый индекс"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number"
+  },
+  {
+    "code": "QUICK",
+    "category": "coagulation",
+    "names": {
+      "uk": "Протромбін за Квіком",
+      "ru": "Протромбин по Квику",
+      "en": "Prothrombin (Quick)"
+    },
+    "aliases": [
+      "Протромбін за Квіком",
+      "Протромбін по Квіку",
+      "Квік",
+      "Протромбин по Квику",
+      "Quick"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number"
+  },
+  {
+    "code": "APTT",
+    "category": "coagulation",
+    "names": {
+      "uk": "Активований частковий тромбопластиновий час",
+      "ru": "Активированное частичное тромбопластиновое время",
+      "en": "Activated partial thromboplastin time"
+    },
+    "aliases": [
+      "АЧТЧ",
+      "АПТЧ",
+      "АЧТВ",
+      "APTT",
+      "aPTT",
+      "Активований частковий тромбопластиновий час"
+    ],
+    "canonicalUnit": "с",
+    "units": [
+      {
+        "unit": "сек",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "FIBRINOGEN",
+    "category": "coagulation",
+    "names": {
+      "uk": "Фібриноген",
+      "ru": "Фибриноген",
+      "en": "Fibrinogen"
+    },
+    "aliases": [
+      "Фібриноген",
+      "Фибриноген",
+      "FIB",
+      "Fbg",
+      "Фібриноген за Клаусом"
+    ],
+    "canonicalUnit": "г/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.01,
+        "source": "мг/дл → г/л (÷100)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "TT",
+    "category": "coagulation",
+    "names": {
+      "uk": "Тромбіновий час",
+      "ru": "Тромбиновое время",
+      "en": "Thrombin time"
+    },
+    "aliases": [
+      "ТЧ",
+      "Тромбіновий час",
+      "Тромбиновое время",
+      "TT"
+    ],
+    "canonicalUnit": "с",
+    "units": [
+      {
+        "unit": "сек",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "D_DIMER",
+    "category": "coagulation",
+    "names": {
+      "uk": "D-димер",
+      "ru": "D-димер",
+      "en": "D-dimer"
+    },
+    "aliases": [
+      "D-димер",
+      "Д-димер",
+      "D-dimer",
+      "DD"
+    ],
+    "canonicalUnit": "нг/мл FEU",
+    "units": [
+      {
+        "unit": "мкг/мл FEU",
+        "toCanonical": 1000,
+        "source": "мкг → нг (×1000)"
+      },
+      {
+        "unit": "мг/л FEU",
+        "toCanonical": 1000,
+        "source": "мг/л = мкг/мл → нг/мл (×1000)"
+      },
+      {
+        "unit": "мкг/л FEU",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "U_COLOR",
+    "category": "urine",
+    "names": {
+      "uk": "Колір сечі",
+      "ru": "Цвет мочи",
+      "en": "Urine color"
+    },
+    "aliases": [
+      "Колір",
+      "Цвет",
+      "Колір сечі",
+      "Color"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_CLARITY",
+    "category": "urine",
+    "names": {
+      "uk": "Прозорість сечі",
+      "ru": "Прозрачность мочи",
+      "en": "Urine clarity"
+    },
+    "aliases": [
+      "Прозорість",
+      "Прозрачность",
+      "Clarity"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_SG",
+    "category": "urine",
+    "names": {
+      "uk": "Питома вага (відносна густина) сечі",
+      "ru": "Удельный вес мочи",
+      "en": "Urine specific gravity"
+    },
+    "aliases": [
+      "Питома вага",
+      "Відносна густина",
+      "Відносна щільність",
+      "Удельный вес",
+      "Относительная плотность",
+      "SG",
+      "S.G."
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_PH",
+    "category": "urine",
+    "names": {
+      "uk": "Реакція (pH) сечі",
+      "ru": "Реакция (pH) мочи",
+      "en": "Urine pH"
+    },
+    "aliases": [
+      "pH",
+      "Реакція",
+      "Реакція (pH)",
+      "Реакция",
+      "PH"
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_PROTEIN",
+    "category": "urine",
+    "names": {
+      "uk": "Білок у сечі",
+      "ru": "Белок в моче",
+      "en": "Urine protein"
+    },
+    "aliases": [
+      "Білок",
+      "Білок у сечі",
+      "Белок",
+      "Белок в моче",
+      "PRO"
+    ],
+    "canonicalUnit": "г/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.01,
+        "source": "мг/дл → г/л (÷100)"
+      }
+    ],
+    "valueType": "number",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_GLUCOSE",
+    "category": "urine",
+    "names": {
+      "uk": "Глюкоза в сечі",
+      "ru": "Глюкоза в моче",
+      "en": "Urine glucose"
+    },
+    "aliases": [
+      "Глюкоза в сечі",
+      "Глюкоза в моче"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_KETONES",
+    "category": "urine",
+    "names": {
+      "uk": "Кетонові тіла",
+      "ru": "Кетоновые тела",
+      "en": "Urine ketones"
+    },
+    "aliases": [
+      "Кетонові тіла",
+      "Кетони",
+      "Ацетон",
+      "Кетоновые тела",
+      "KET"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_BILIRUBIN",
+    "category": "urine",
+    "names": {
+      "uk": "Білірубін у сечі",
+      "ru": "Билирубин в моче",
+      "en": "Urine bilirubin"
+    },
+    "aliases": [
+      "Білірубін",
+      "Білірубін у сечі",
+      "Билирубин",
+      "BIL"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_UROBILINOGEN",
+    "category": "urine",
+    "names": {
+      "uk": "Уробіліноген",
+      "ru": "Уробилиноген",
+      "en": "Urobilinogen"
+    },
+    "aliases": [
+      "Уробіліноген",
+      "Уробилиноген",
+      "URO",
+      "UBG"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_NITRITE",
+    "category": "urine",
+    "names": {
+      "uk": "Нітрити",
+      "ru": "Нитриты",
+      "en": "Urine nitrite"
+    },
+    "aliases": [
+      "Нітрити",
+      "Нитриты",
+      "NIT"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_BLOOD",
+    "category": "urine",
+    "names": {
+      "uk": "Кров / гемоглобін у сечі",
+      "ru": "Кровь / гемоглобин в моче",
+      "en": "Urine blood"
+    },
+    "aliases": [
+      "Кров",
+      "Еритроцити (тест-смужка)",
+      "Кровь",
+      "BLD",
+      "ERY"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_LEU_STRIP",
+    "category": "urine",
+    "names": {
+      "uk": "Лейкоцити (тест-смужка)",
+      "ru": "Лейкоциты (тест-полоска)",
+      "en": "Leukocyte esterase"
+    },
+    "aliases": [
+      "Лейкоцити (тест-смужка)",
+      "Лейкоцитарна естераза",
+      "LEU",
+      "Leukocytes"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_WBC",
+    "category": "urine",
+    "names": {
+      "uk": "Лейкоцити в осаді сечі",
+      "ru": "Лейкоциты в осадке мочи",
+      "en": "Urine WBC (sediment)"
+    },
+    "aliases": [
+      "Лейкоцити в п/з",
+      "Лейкоцити (мікроскопія)"
+    ],
+    "canonicalUnit": "в п/з",
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_RBC",
+    "category": "urine",
+    "names": {
+      "uk": "Еритроцити в осаді сечі",
+      "ru": "Эритроциты в осадке мочи",
+      "en": "Urine RBC (sediment)"
+    },
+    "aliases": [
+      "Еритроцити в п/з",
+      "Еритроцити незмінені",
+      "Еритроцити змінені"
+    ],
+    "canonicalUnit": "в п/з",
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_EPITHELIUM",
+    "category": "urine",
+    "names": {
+      "uk": "Епітелій",
+      "ru": "Эпителий",
+      "en": "Epithelial cells"
+    },
+    "aliases": [
+      "Епітелій плоский",
+      "Епітелій перехідний",
+      "Епітелій нирковий",
+      "Епітелій",
+      "Эпителий",
+      "EC"
+    ],
+    "canonicalUnit": "в п/з",
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_CASTS",
+    "category": "urine",
+    "names": {
+      "uk": "Циліндри",
+      "ru": "Цилиндры",
+      "en": "Casts"
+    },
+    "aliases": [
+      "Циліндри",
+      "Циліндри гіалінові",
+      "Цилиндры",
+      "CAST"
+    ],
+    "canonicalUnit": "в п/з",
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_BACTERIA",
+    "category": "urine",
+    "names": {
+      "uk": "Бактерії",
+      "ru": "Бактерии",
+      "en": "Bacteria"
+    },
+    "aliases": [
+      "Бактерії",
+      "Бактерии",
+      "BACT"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_MUCUS",
+    "category": "urine",
+    "names": {
+      "uk": "Слиз",
+      "ru": "Слизь",
+      "en": "Mucus"
+    },
+    "aliases": [
+      "Слиз",
+      "Слизь",
+      "MUC"
+    ],
+    "valueType": "text",
+    "defaultRetestMonths": 12
+  },
+  {
+    "code": "U_CRYSTALS",
+    "category": "urine",
+    "names": {
+      "uk": "Солі (кристали)",
+      "ru": "Соли (кристаллы)",
+      "en": "Crystals"
+    },
+    "aliases": [
+      "Солі",
+      "Кристали",
+      "Оксалати",
+      "Урати",
+      "Фосфати",
+      "Соли",
+      "CRY"
+    ],
+    "valueType": "text",
     "defaultRetestMonths": 12
   },
   {
@@ -1016,33 +2869,30 @@
     "names": {
       "uk": "Обʼєм правої частки щитовидної залози",
       "ru": "Объём правой доли щитовидной железы",
-      "en": "Right thyroid lobe volume"
+      "en": "Thyroid right lobe volume"
     },
     "aliases": [
-      "Обʼєм правої частки",
+      "Права частка, об'єм",
+      "Об'єм правої частки",
+      "V прав.",
+      "Правая доля объём",
       "Обʼєм правої частки щитовидної залози",
-      "Права частка обʼєм",
       "Объем правой доли",
       "Right lobe volume"
     ],
     "canonicalUnit": "см³",
     "units": [
       {
-        "unit": "см³",
-        "toCanonical": 1
-      },
-      {
         "unit": "мл",
         "toCanonical": 1,
-        "source": "1 мл = 1 см³"
+        "source": "Тотожні одиниці (1:1)"
       },
       {
         "unit": "cm3",
         "toCanonical": 1
       }
     ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
+    "valueType": "number"
   },
   {
     "code": "THYROID_VOL_L",
@@ -1050,32 +2900,53 @@
     "names": {
       "uk": "Обʼєм лівої частки щитовидної залози",
       "ru": "Объём левой доли щитовидной железы",
-      "en": "Left thyroid lobe volume"
+      "en": "Thyroid left lobe volume"
     },
     "aliases": [
-      "Обʼєм лівої частки",
+      "Ліва частка, об'єм",
+      "Об'єм лівої частки",
+      "V лів.",
+      "Левая доля объём",
       "Обʼєм лівої частки щитовидної залози",
-      "Ліва частка обʼєм",
       "Объем левой доли",
       "Left lobe volume"
     ],
     "canonicalUnit": "см³",
     "units": [
       {
-        "unit": "см³",
-        "toCanonical": 1
-      },
-      {
         "unit": "мл",
         "toCanonical": 1,
-        "source": "1 мл = 1 см³"
+        "source": "Тотожні одиниці (1:1)"
       },
       {
         "unit": "cm3",
         "toCanonical": 1
       }
     ],
-    "valueType": "number",
-    "defaultRetestMonths": 12
+    "valueType": "number"
+  },
+  {
+    "code": "THYROID_VOL_TOTAL",
+    "category": "imaging",
+    "names": {
+      "uk": "Загальний об'єм щитовидної залози",
+      "ru": "Общий объём щитовидной железы",
+      "en": "Total thyroid volume"
+    },
+    "aliases": [
+      "Загальний об'єм",
+      "Сумарний об'єм",
+      "Об'єм щитовидної залози",
+      "Общий объём"
+    ],
+    "canonicalUnit": "см³",
+    "units": [
+      {
+        "unit": "мл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number"
   }
 ]

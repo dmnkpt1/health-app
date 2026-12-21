@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/cn';
 
-// Усі кнопки мають висоту ≥ 3rem (54px при 18px), тобто тач-ціль ≥ 48px.
+// Усі кнопки мають висоту ≥ 3rem (60px при 20px), тобто тач-ціль ≥ 48px.
 export const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none select-none',
   {

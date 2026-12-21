@@ -42,7 +42,7 @@ export const uk = {
   },
   profile: {
     switcherLabel: 'Чия картка',
-    switchTo: (name: string) => `Перемкнути на профіль ${name}`,
+    switchToPrefix: 'Перемкнути на профіль',
     onboardingTitle: 'Вітаємо в Медкартці',
     onboardingText:
       'Тут зберігатимуться медичні документи. Усе лишається тільки на цьому телефоні.',
@@ -345,6 +345,7 @@ export const uk = {
     key: 'Ключ API',
     keySaved: 'Ключ збережено',
     model: 'Модель',
+    advanced: 'Додатково (для досвідчених)',
     save: 'Зберегти ключ',
     remove: 'Видалити ключ',
     removed: 'Ключ видалено',

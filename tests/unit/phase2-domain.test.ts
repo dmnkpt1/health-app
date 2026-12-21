@@ -58,7 +58,7 @@ describe('units', () => {
     expect(toCanonical(99, 'мг/дл', glucose)).toBeCloseTo(5.49, 2);
     expect(toCanonical(99, 'mg/dL', glucose)).toBeCloseTo(5.49, 2);
     const crea = getBiomarker('CREATININE')!;
-    expect(toCanonical(1, 'мг/дл', crea)).toBeCloseTo(88.42, 2);
+    expect(toCanonical(1, 'мг/дл', crea)).toBeCloseTo(88.4, 1); // LabCorp SI table
     expect(toCanonical(80, 'мкмоль/л', crea)).toBe(80);
   });
   it('unknown unit → undefined (not plotted), missing unit → canonical', () => {

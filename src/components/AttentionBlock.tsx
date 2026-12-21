@@ -4,7 +4,7 @@ import { AlertTriangle } from 'lucide-react';
 import { listMeasurements } from '@/db/repositories/measurements';
 import { attentionItems } from '@/domain/series';
 import { formatDateShort } from '@/domain/dates';
-import { formatValue } from '@/domain/numbers';
+import { formatValueUnit } from '@/domain/numbers';
 import { uk } from '@/i18n/uk';
 
 /** Головна: «Варто звернути увагу» — останні значення поза нормою бланка. Без діагнозів. */
@@ -20,7 +20,7 @@ export function AttentionBlock({ profileId }: { profileId: string }) {
         {items.map((i) => (
           <li key={i.key}>
             <Link to={`/biomarkers/${encodeURIComponent(i.key)}`} className="block min-h-touch py-1 underline-offset-4 hover:underline" data-testid="attention-item">
-              {uk.attention.item(i.name, i.flag, `${formatValue(i.value)}${i.unit ? ` ${i.unit}` : ''}`, formatDateShort(i.date))}
+              {uk.attention.item(i.name, i.flag, formatValueUnit(i.value, i.unit), formatDateShort(i.date))}
             </Link>
           </li>
         ))}

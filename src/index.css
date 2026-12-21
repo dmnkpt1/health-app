@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Базовий шрифт 18px × масштаб із налаштувань (SPEC §8). Усі розміри — у rem. */
+/* Базовий шрифт 20px × масштаб із налаштувань (SPEC §8). Усі розміри — у rem. */
 html {
-  font-size: calc(18px * var(--font-scale, 1));
+  font-size: calc(20px * var(--font-scale, 1));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

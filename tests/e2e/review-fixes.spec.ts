@@ -117,8 +117,11 @@ test('№9 — підписи нижньої навігації збільшую
   await page.getByRole('link', { name: 'Налаштування' }).click();
   await page.getByRole('radio', { name: '130%' }).click();
   await expect.poll(labelSize).toBeGreaterThan(base + 2);
+  // Найгірший випадок — широкий шрифт (у CI на Linux це DejaVu Sans): підписи мають підлаштуватись.
+  // (CSP забороняє вбудовані <style>, тож через CSSOM.)
+  await page.evaluate(() => document.body.style.setProperty('font-family', 'Verdana, "DejaVu Sans", sans-serif'));
 
-  const fits = await nav.evaluate((n) => {
+  const fits = () => nav.evaluate((n) => {
     const links = [...n.querySelectorAll('a')];
     const boxes = links.map((a) => a.getBoundingClientRect());
     const noOverflow = links.every((a) => a.scrollWidth <= a.clientWidth + 1);
@@ -126,7 +129,7 @@ test('№9 — підписи нижньої навігації збільшую
     const inside = boxes.every((b) => b.left >= 0 && b.right <= window.innerWidth + 1);
     return { noOverflow, noOverlap, inside };
   });
-  expect(fits).toEqual({ noOverflow: true, noOverlap: true, inside: true });
+  await expect.poll(fits).toEqual({ noOverflow: true, noOverlap: true, inside: true });
   for (const name of ['Головна', 'Документи', 'Показники', 'Лікарю']) {
     await expect(nav.getByRole('link', { name })).toBeInViewport();
   }

@@ -22,7 +22,7 @@ body {
 }
 
 .nav-label {
-  font-size: min(0.8rem, 5.4vw);
+  font-size: calc(0.8rem * var(--nav-fit, 1));
   white-space: nowrap;
 }
 

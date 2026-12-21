@@ -1,4 +1,5 @@
 import { db, toRecord } from '../schema';
+import { withReconnect } from '../resilience';
 import { newId, nowIso } from '../ids';
 import type { FileMime, MedDocument, StoredFile } from '../types';
 
@@ -37,10 +38,12 @@ export async function createDocument(input: DocumentInput, files: PreparedFile[]
     updatedAt: now,
   };
   const records = await Promise.all(stored.map(toRecord));
-  await db.transaction('rw', db.documents, db.files, async () => {
-    await db.files.bulkAdd(records);
-    await db.documents.add(doc);
-  });
+  await withReconnect(() =>
+    db.transaction('rw', db.documents, db.files, async () => {
+      await db.files.bulkAdd(records);
+      await db.documents.add(doc);
+    }),
+  );
   return doc;
 }
 
@@ -51,18 +54,22 @@ export async function updateDocument(id: string, patch: Partial<DocumentInput>):
   }
   if (patch.title !== undefined) clean.title = patch.title.trim();
   // Дата показників = дата документа, тож змінюємо їх разом в одній транзакції.
-  await db.transaction('rw', db.documents, db.measurements, async () => {
-    await db.documents.update(id, clean);
-    if (patch.date) await db.measurements.where('documentId').equals(id).modify({ date: patch.date });
-  });
+  await withReconnect(() =>
+    db.transaction('rw', db.documents, db.measurements, async () => {
+      await db.documents.update(id, clean);
+      if (patch.date) await db.measurements.where('documentId').equals(id).modify({ date: patch.date });
+    }),
+  );
 }
 
 export async function deleteDocument(id: string): Promise<void> {
-  await db.transaction('rw', db.documents, db.files, db.measurements, async () => {
-    await db.files.where('documentId').equals(id).delete();
-    await db.measurements.where('documentId').equals(id).delete();
-    await db.documents.delete(id);
-  });
+  await withReconnect(() =>
+    db.transaction('rw', db.documents, db.files, db.measurements, async () => {
+      await db.files.where('documentId').equals(id).delete();
+      await db.measurements.where('documentId').equals(id).delete();
+      await db.documents.delete(id);
+    }),
+  );
 }
 
 export async function getDocument(id: string): Promise<MedDocument | undefined> {

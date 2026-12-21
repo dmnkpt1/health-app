@@ -1,4 +1,5 @@
 import { db } from '../schema';
+import { withReconnect } from '../resilience';
 import { newId } from '../ids';
 import type { HealthEvent } from '../types';
 
@@ -28,10 +29,10 @@ function clean(input: EventInput): EventInput {
 
 export async function saveEvent(input: EventInput, id?: string): Promise<HealthEvent> {
   const ev: HealthEvent = { ...clean(input), id: id ?? newId() };
-  await db.events.put(ev);
+  await withReconnect(() => db.events.put(ev));
   return ev;
 }
 
 export async function deleteEvent(id: string): Promise<void> {
-  await db.events.delete(id);
+  await withReconnect(() => db.events.delete(id));
 }

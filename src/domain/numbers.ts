@@ -28,3 +28,13 @@ export function formatValueUnit(value: number | string, unit?: string): string {
   const v = formatValue(value);
   return unit ? `${v}\u00a0${unit.replace(/\//g, '/\u2060')}` : v;
 }
+
+/** Розмір для людей: «850 КБ», «12,3 МБ», «4,1 ГБ». */
+export function formatBytes(n: number): string {
+  const KB = 1024;
+  const MB = KB * 1024;
+  const GB = MB * 1024;
+  if (n < MB) return `${formatNumber(Math.max(1, Math.round(n / KB)), 0)} КБ`;
+  if (n < GB) return `${formatNumber(Math.round((n / MB) * 10) / 10, 1)} МБ`;
+  return `${formatNumber(Math.round((n / GB) * 10) / 10, 1)} ГБ`;
+}

@@ -1,4 +1,5 @@
 import { db } from '../schema';
+import { withReconnect } from '../resilience';
 import { newId } from '../ids';
 import type { MedDocument, Measurement } from '../types';
 import { computeFlag } from '@/domain/flags';
@@ -37,10 +38,12 @@ export async function replaceDocumentMeasurements(doc: MedDocument, drafts: Meas
     source: d.source ?? 'manual',
     verified: true,
   }));
-  await db.transaction('rw', db.measurements, async () => {
-    await db.measurements.where('documentId').equals(doc.id).delete();
-    await db.measurements.bulkAdd(rows);
-  });
+  await withReconnect(() =>
+    db.transaction('rw', db.measurements, async () => {
+      await db.measurements.where('documentId').equals(doc.id).delete();
+      await db.measurements.bulkAdd(rows);
+    }),
+  );
   return rows;
 }
 

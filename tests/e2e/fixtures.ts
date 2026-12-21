@@ -8,7 +8,19 @@ export const file = (name: string) => path.join(FILES, name);
  * Автоматична перевірка в кожному тесті: жодних запитів за межі origin застосунку
  * (CLAUDE.md, правило 1; SPEC §9 — `page.on('request')`).
  */
-export const test = base.extend<{ externalRequests: string[]; allowedHosts: string[] }>({
+export const test = base.extend<{ externalRequests: string[]; allowedHosts: string[]; standalone: boolean; standaloneMode: void }>({
+  // Чи відкрито застосунок «з головного екрана». На iPhone у вкладці Safari додавати документи
+  // не можна (ios-storage-safety), тож за замовчуванням тести імітують встановлений застосунок.
+  standalone: [true, { option: true }],
+  standaloneMode: [
+    async ({ page, standalone }, provide) => {
+      if (standalone) {
+        await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }));
+      }
+      await provide();
+    },
+    { auto: true },
+  ],
   // Хости, запити до яких тест перехоплює сам через page.route (лише api.anthropic.com у фазі 3).
   allowedHosts: [[], { option: true }],
   // У WebKit запити сторінки з активним service worker не проходять через page.route, і мок

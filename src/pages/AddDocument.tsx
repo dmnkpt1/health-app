@@ -1,0 +1,368 @@
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { ArrowUp, Camera, FileUp, X } from 'lucide-react';
+import { useActiveProfile } from '@/app/ProfileProvider';
+import { useToast } from '@/app/ToastProvider';
+import { createDocument, getDocument, listInstitutions, updateDocument, type PreparedFile } from '@/db/repositories/documents';
+import type { DocumentKind } from '@/db/types';
+import { DOCUMENT_KINDS, SUGGESTION_AREAS, TITLE_SUGGESTIONS } from '@/data/documentKinds';
+import { BODY_AREAS } from '@/data/bodyAreas';
+import { isIsoDate, todayIso } from '@/domain/dates';
+import { FileProblem, prepareFile } from '@/files/prepare';
+import { requestPersistOnce } from '@/pwa/persist';
+import { takeSharedFiles } from '@/pwa/sharedFiles';
+import { Button } from '@/components/ui/button';
+import { Chip } from '@/components/ui/chip';
+import { Field, Input, Textarea } from '@/components/ui/field';
+import { useObjectUrl } from '@/lib/useObjectUrl';
+import { cn } from '@/lib/cn';
+import { uk } from '@/i18n/uk';
+import { KindIcon } from '@/components/KindIcon';
+
+interface PageItem {
+  key: string;
+  name: string;
+  prepared: PreparedFile;
+}
+
+interface Errors {
+  files?: string;
+  kind?: string;
+  title?: string;
+  date?: string;
+}
+
+/** «Додати документ» (S1) і «Редагувати» — одна форма. Під час редагування сторінки не змінюються. */
+export default function AddDocument() {
+  const { id: editId } = useParams();
+  const isEdit = !!editId;
+  const profile = useActiveProfile();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const [params, setParams] = useSearchParams();
+
+  const [pages, setPages] = useState<PageItem[]>([]);
+  const [processing, setProcessing] = useState(0);
+  const [kind, setKind] = useState<DocumentKind>();
+  const [title, setTitle] = useState('');
+  const [date, setDate] = useState(todayIso());
+  const [institution, setInstitution] = useState('');
+  const [bodyAreas, setBodyAreas] = useState<string[]>([]);
+  const [notes, setNotes] = useState('');
+  const [errors, setErrors] = useState<Errors>({});
+  const [saving, setSaving] = useState(false);
+  const [loaded, setLoaded] = useState(!isEdit);
+  const cameraRef = useRef<HTMLInputElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const institutions = useLiveQuery(listInstitutions, []);
+
+  useEffect(() => {
+    if (!editId) return;
+    getDocument(editId).then((d) => {
+      if (!d) return;
+      setKind(d.kind);
+      setTitle(d.title);
+      setDate(d.date);
+      setInstitution(d.institution ?? '');
+      setBodyAreas(d.bodyAreas);
+      setNotes(d.notes ?? '');
+      setLoaded(true);
+    });
+  }, [editId]);
+
+  // Файли, отримані через «Поділитися» на Android (share_target → service worker).
+  useEffect(() => {
+    if (params.get('shared') !== '1') return;
+    setParams({}, { replace: true });
+    takeSharedFiles().then((files) => {
+      if (files.length) {
+        toast(uk.add.sharedLoaded(files.length), 'info');
+        void addFiles(files);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function addFiles(list: File[]) {
+    if (!list.length) return;
+    setErrors((e) => ({ ...e, files: undefined }));
+    setProcessing((n) => n + list.length);
+    // Обробляємо послідовно: порядок сторінок = порядок вибору файлів.
+    for (const file of list) {
+      try {
+        const prepared = await prepareFile(file);
+        setPages((p) => [...p, { key: crypto.randomUUID(), name: file.name, prepared }]);
+      } catch (e) {
+        toast(e instanceof FileProblem ? e.message : uk.errors.fileReadFailed(file.name), 'error');
+      } finally {
+        setProcessing((n) => n - 1);
+      }
+    }
+  }
+
+  function onPick(e: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = '';
+    void addFiles(files);
+  }
+
+  function chooseSuggestion(s: string) {
+    setTitle(s);
+    setErrors((e) => ({ ...e, title: undefined }));
+    const areas = SUGGESTION_AREAS[s];
+    if (areas) setBodyAreas((cur) => Array.from(new Set([...cur, ...areas])));
+  }
+
+  function validate(): Errors {
+    const e: Errors = {};
+    if (!isEdit && pages.length === 0) e.files = uk.add.filesRequired;
+    if (!kind) e.kind = uk.add.kindRequired;
+    if (!title.trim()) e.title = uk.add.titleRequired;
+    if (!isIsoDate(date)) e.date = uk.add.dateRequired;
+    return e;
+  }
+
+  async function submit(ev: FormEvent) {
+    ev.preventDefault();
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length) {
+      document.querySelector<HTMLElement>('[aria-invalid="true"], [data-error="true"]')?.focus();
+      return;
+    }
+    setSaving(true);
+    try {
+      const fields = { kind: kind!, title, date, institution, bodyAreas, notes };
+      if (isEdit) {
+        await updateDocument(editId!, fields);
+        toast(uk.add.updated);
+        navigate(`/documents/${editId}`, { replace: true });
+      } else {
+        const doc = await createDocument({ profileId: profile.id, ...fields }, pages.map((p) => p.prepared));
+        void requestPersistOnce();
+        toast(uk.add.saved);
+        navigate(`/documents/${doc.id}`, { replace: true });
+      }
+    } catch {
+      toast(uk.errors.saveFailed, 'error');
+      setSaving(false);
+    }
+  }
+
+  if (!loaded) return <p>{uk.common.loading}</p>;
+
+  return (
+    <form onSubmit={submit} noValidate className="space-y-6">
+      <h1 className="text-2xl font-bold">{isEdit ? uk.add.editTitle : uk.add.title}</h1>
+
+      {!isEdit && (
+        <section aria-labelledby="step-files" className="space-y-3">
+          <h2 id="step-files" className="text-xl font-bold">
+            {uk.add.stepFiles}
+          </h2>
+          <p className="text-ink-muted">{uk.add.filesHint}</p>
+          <div className="grid grid-cols-1 gap-3">
+            <Button size="lg" block onClick={() => cameraRef.current?.click()} data-error={!!errors.files}>
+              <Camera aria-hidden="true" className="h-8 w-8" /> {uk.add.takePhoto}
+            </Button>
+            <Button variant="secondary" size="lg" block onClick={() => fileRef.current?.click()}>
+              <FileUp aria-hidden="true" className="h-8 w-8" /> {uk.add.chooseFile}
+            </Button>
+          </div>
+          <input
+            ref={cameraRef}
+            data-testid="camera-input"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={onPick}
+          />
+          <input
+            ref={fileRef}
+            data-testid="file-input"
+            type="file"
+            accept="image/*,application/pdf"
+            multiple
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={onPick}
+          />
+          {errors.files && (
+            <p role="alert" className="font-semibold text-danger">
+              {errors.files}
+            </p>
+          )}
+          {processing > 0 && (
+            <p role="status" className="font-semibold">
+              {uk.add.processing}
+            </p>
+          )}
+          {pages.length > 0 && (
+            <ol className="grid grid-cols-2 gap-3" data-testid="page-list">
+              {pages.map((p, i) => (
+                <PagePreview
+                  key={p.key}
+                  item={p}
+                  index={i}
+                  onRemove={() => setPages((cur) => cur.filter((x) => x.key !== p.key))}
+                  onMoveUp={
+                    i > 0
+                      ? () =>
+                          setPages((cur) => {
+                            const next = [...cur];
+                            [next[i - 1], next[i]] = [next[i]!, next[i - 1]!];
+                            return next;
+                          })
+                      : undefined
+                  }
+                />
+              ))}
+            </ol>
+          )}
+        </section>
+      )}
+
+      <section aria-labelledby="step-form" className="space-y-5">
+        {!isEdit && (
+          <h2 id="step-form" className="text-xl font-bold">
+            {uk.add.stepForm}
+          </h2>
+        )}
+
+        <fieldset className="space-y-2">
+          <legend className="font-semibold">{uk.add.kind}</legend>
+          <div className="grid grid-cols-2 gap-2" data-error={!!errors.kind} tabIndex={errors.kind ? -1 : undefined}>
+            {DOCUMENT_KINDS.map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={kind === k}
+                onClick={() => {
+                  setKind(k);
+                  setErrors((e) => ({ ...e, kind: undefined }));
+                }}
+                className={cn(
+                  'flex min-h-[5rem] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2 text-center font-semibold leading-tight',
+                  kind === k ? 'border-brand bg-brand text-white' : 'border-gray-500 bg-white hover:border-brand',
+                )}
+              >
+                <KindIcon kind={k} className="h-7 w-7" />
+                {uk.kinds[k]}
+              </button>
+            ))}
+          </div>
+          {errors.kind && (
+            <p role="alert" className="font-semibold text-danger">
+              {errors.kind}
+            </p>
+          )}
+        </fieldset>
+
+        <Field label={uk.add.titleLabel} error={errors.title}>
+          {(p) => (
+            <Input
+              {...p}
+              value={title}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                setErrors((x) => ({ ...x, title: undefined }));
+              }}
+            />
+          )}
+        </Field>
+        {kind && (
+          <div role="group" aria-label={uk.add.titleSuggestions} className="-mt-3 flex flex-wrap gap-2">
+            {TITLE_SUGGESTIONS[kind].map((s) => (
+              <Chip key={s} selected={title === s} onClick={() => chooseSuggestion(s)}>
+                {s}
+              </Chip>
+            ))}
+          </div>
+        )}
+
+        <Field label={uk.add.date} error={errors.date}>
+          {(p) => <Input {...p} type="date" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />}
+        </Field>
+
+        <Field label={uk.add.institution} optional>
+          {(p) => (
+            <>
+              <Input
+                {...p}
+                list="institutions"
+                value={institution}
+                autoComplete="off"
+                placeholder={uk.add.institutionPlaceholder}
+                onChange={(e) => setInstitution(e.target.value)}
+              />
+              <datalist id="institutions">
+                {institutions?.map((i) => <option key={i} value={i} />)}
+              </datalist>
+            </>
+          )}
+        </Field>
+
+        <fieldset className="space-y-2">
+          <legend className="font-semibold">
+            {uk.add.bodyAreas} <span className="font-normal text-ink-muted">({uk.common.optional})</span>
+          </legend>
+          <div className="flex flex-wrap gap-2">
+            {BODY_AREAS.map((a) => (
+              <Chip
+                key={a}
+                selected={bodyAreas.includes(a)}
+                onClick={() => setBodyAreas((cur) => (cur.includes(a) ? cur.filter((x) => x !== a) : [...cur, a]))}
+              >
+                {uk.bodyAreas[a]}
+              </Chip>
+            ))}
+          </div>
+        </fieldset>
+
+        <Field label={uk.add.notes} optional>
+          {(p) => <Textarea {...p} value={notes} onChange={(e) => setNotes(e.target.value)} />}
+        </Field>
+      </section>
+
+      <div className="flex flex-col gap-3">
+        <Button type="submit" size="lg" block disabled={saving || processing > 0}>
+          {saving ? uk.common.saving : uk.common.save}
+        </Button>
+        <Button variant="secondary" block onClick={() => navigate(-1)}>
+          {uk.common.cancel}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function PagePreview({ item, index, onRemove, onMoveUp }: { item: PageItem; index: number; onRemove: () => void; onMoveUp?: () => void }) {
+  const url = useObjectUrl(item.prepared.thumbnail ?? (item.prepared.mime.startsWith('image/') ? item.prepared.blob : undefined));
+  const n = index + 1;
+  return (
+    <li className="space-y-1 rounded-xl border-2 border-gray-300 p-2" data-testid="page-preview">
+      <div className="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-gray-100">
+        {url ? <img src={url} alt={uk.add.pageN(n)} className="h-full w-full object-contain" /> : <span>PDF</span>}
+      </div>
+      <p className="font-semibold">
+        {uk.add.pageN(n)}
+        {item.prepared.pageCount && item.prepared.pageCount > 1 ? ` (PDF, ${item.prepared.pageCount})` : ''}
+      </p>
+      <div className="flex gap-2">
+        {onMoveUp && (
+          <Button variant="secondary" size="icon" onClick={onMoveUp} aria-label={uk.add.movePageUp(n)}>
+            <ArrowUp aria-hidden="true" />
+          </Button>
+        )}
+        <Button variant="dangerOutline" size="icon" onClick={onRemove} aria-label={uk.add.removePage(n)}>
+          <X aria-hidden="true" />
+        </Button>
+      </div>
+    </li>
+  );
+}

@@ -1,0 +1,24 @@
+import { Link } from 'react-router-dom';
+import type { MedDocument } from '@/db/types';
+import { formatDate } from '@/domain/dates';
+import { uk } from '@/i18n/uk';
+import { Thumbnail } from './Thumbnail';
+
+export function DocumentCard({ doc }: { doc: MedDocument }) {
+  return (
+    <Link
+      to={`/documents/${doc.id}`}
+      data-testid="document-card"
+      className="flex min-h-touch items-center gap-3 rounded-xl border-2 border-gray-300 bg-white p-2 hover:border-brand"
+    >
+      <Thumbnail fileId={doc.fileIds[0]} />
+      <span className="min-w-0 flex-1">
+        <span className="block break-words text-lg font-bold leading-snug">{doc.title}</span>
+        <span className="block text-ink-muted">
+          {formatDate(doc.date)} · {uk.kinds[doc.kind]}
+        </span>
+        {doc.institution && <span className="block truncate text-ink-muted">{doc.institution}</span>}
+      </span>
+    </Link>
+  );
+}

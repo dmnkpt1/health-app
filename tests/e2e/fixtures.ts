@@ -11,8 +11,16 @@ export const file = (name: string) => path.join(FILES, name);
 export const test = base.extend<{ externalRequests: string[]; allowedHosts: string[] }>({
   // Хости, запити до яких тест перехоплює сам через page.route (лише api.anthropic.com у фазі 3).
   allowedHosts: [[], { option: true }],
+  // У WebKit запити сторінки з активним service worker не проходять через page.route, і мок
+  // Claude API не спрацьовує (запит пішов би в мережу). Тож для тестів із моком SW вимикаємо.
+  serviceWorkers: async ({ allowedHosts }, provide) => {
+    await provide(allowedHosts.length ? 'block' : 'allow');
+  },
   externalRequests: [
     async ({ page, baseURL, allowedHosts }, use) => {
+      // Запасний маршрут: дозволений хост ніколи не дістається мережі, навіть якщо тест забув мок.
+      // Маршрути тесту, зареєстровані пізніше, мають пріоритет.
+      for (const host of allowedHosts) await page.route(`https://${host}/**`, (r) => r.abort());
       const origin = new URL(baseURL!).origin;
       const external: string[] = [];
       page.on('request', (r) => {
@@ -96,4 +104,51 @@ export async function addMeasurements(page: Page, rows: MeasurementSpec[]) {
   }
   await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
   await expect(page.getByText('Показники збережено')).toBeVisible();
+}
+
+export interface SavedFile {
+  name: string;
+  type: string;
+  bytes: Buffer;
+  /** 'download' — звичайне завантаження (Chromium); 'share' — аркуш «Поділитися» (iPhone, WebKit). */
+  via: 'download' | 'share';
+}
+
+/**
+ * Отримує файл, який застосунок «зберігає»: у Chromium це завантаження, у Safari/WebKit —
+ * Web Share з файлами. Справжній аркуш «Поділитися» в тесті відкрити не можна, тож
+ * navigator.share підміняємо: перевіряємо, що застосунок передав правильний File.
+ */
+export async function saveFile(page: Page, trigger: () => Promise<void>): Promise<SavedFile> {
+  await page.evaluate(() => {
+    const w = window as unknown as { __shared?: unknown };
+    w.__shared = undefined;
+    if (typeof navigator.share !== 'function') return;
+    navigator.share = async (data?: ShareData) => {
+      const f = data?.files?.[0];
+      if (!f) return;
+      const u = new Uint8Array(await f.arrayBuffer());
+      let s = '';
+      for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000));
+      w.__shared = { name: f.name, type: f.type, b64: btoa(s) };
+    };
+  });
+  const never = new Promise<never>(() => {});
+  const viaDownload = page
+    .waitForEvent('download', { timeout: 60_000 })
+    .then(async (d) => {
+      const path = await d.path();
+      const { readFile } = await import('node:fs/promises');
+      return { name: d.suggestedFilename(), type: '', bytes: await readFile(path!), via: 'download' as const };
+    })
+    .catch(() => never);
+  const viaShare = page
+    .waitForFunction(() => (window as unknown as { __shared?: unknown }).__shared, null, { timeout: 60_000 })
+    .then(async (h) => {
+      const v = (await h.jsonValue()) as { name: string; type: string; b64: string };
+      return { name: v.name, type: v.type, bytes: Buffer.from(v.b64, 'base64'), via: 'share' as const };
+    })
+    .catch(() => never);
+  await trigger();
+  return Promise.race([viaDownload, viaShare]);
 }

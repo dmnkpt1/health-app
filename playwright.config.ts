@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
 
@@ -19,7 +19,14 @@ export default defineConfig({
     locale: 'uk-UA',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'mobile-chromium', use: { browserName: 'chromium' } }],
+  projects: [
+    { name: 'mobile-chromium', use: { browserName: 'chromium' } },
+    {
+      // iPhone у Safari (WebKit): основна платформа мами. Viewport 393×852 — повний екран iPhone 15.
+      name: 'mobile-webkit',
+      use: { ...devices['iPhone 15'], viewport: { width: 393, height: 852 }, locale: 'uk-UA' },
+    },
+  ],
   webServer: {
     // Тестуємо продакшн-збірку: з CSP, service worker і base '/health-app/'.
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,

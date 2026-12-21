@@ -144,7 +144,7 @@ test.describe('S1 — додати документ', () => {
     await addDocument(page, { files: ['page-1.jpg'], title: 'Перший', institution: 'Тест-Лаб' });
     await page.goto('./#/add');
     await page.getByRole('button', { name: 'УЗД / МРТ / рентген', exact: true }).click();
-    await page.getByRole('button', { name: 'УЗД щитовидної залози' }).click();
+    await page.getByRole('group', { name: 'Підказки' }).getByRole('button', { name: 'УЗД щитовидної залози' }).click();
     await expect(page.getByLabel('Назва')).toHaveValue('УЗД щитовидної залози');
     await expect(page.getByRole('button', { name: 'Щитовидка', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('datalist#institutions option[value="Тест-Лаб"]')).toHaveCount(1);

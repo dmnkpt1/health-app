@@ -88,6 +88,11 @@ export default function DocumentView() {
   return (
     <article className="space-y-5">
       <h1 className="break-words text-2xl font-bold">{doc.title}</h1>
+      {!!doc.tags?.length && (
+        <p className="text-lg" data-testid="doc-tags">
+          <span className="font-semibold">{uk.add.alsoContains}:</span> {doc.tags.join(', ')}
+        </p>
+      )}
       {files.length > 0 && <PageViewer files={files} />}
       <dl className="space-y-3">
         {rows

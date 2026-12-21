@@ -22,6 +22,11 @@ export interface MedDocument {
   institution?: string;
   doctor?: string;
   bodyAreas: string[];
+  /**
+   * Інші аналізи на тому самому бланку: «Загальний аналіз крові», «Загальний аналіз сечі»
+   * (комплекс «біохімія + ЗАК + сеча»). Назва документа — головний аналіз, теги — решта.
+   */
+  tags?: string[];
   summary?: string;
   notes?: string;
   fileIds: ID[];

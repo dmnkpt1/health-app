@@ -1,0 +1,2779 @@
+{
+  "version": "2026-12-21",
+  "note": "Довідник для автопідказки назв. Не містить доз і рекомендацій. relatedBiomarkers — коди показників, які зазвичай контролюють на цьому препараті; рішення про аналізи приймає лікар.",
+  "source": "Державний реєстр лікарських засобів України, https://www.drlz.com.ua (сторінки МНН). Дата знімка — у полі registerSnapshot кожного запису.",
+  "medications": [
+    {
+      "id": "levothyroxine",
+      "inn": "levothyroxine sodium",
+      "innUk": "левотироксин натрію",
+      "group": "Щитоподібна залоза",
+      "tradeNames": [
+        "ЕУТИРОКС",
+        "ЕФЕРОКС®",
+        "СІНТОРІКС",
+        "L-ТИРОКСИН БЕРЛІН-ХЕМІ",
+        "L-ТИРОКСИН-ФАРМАК®"
+      ],
+      "relatedBiomarkers": [
+        "TSH",
+        "FT4",
+        "FT3"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/levothyroxine-sodium",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "thiamazole",
+      "inn": "thiamazole",
+      "innUk": "тіамазол",
+      "group": "Щитоподібна залоза",
+      "tradeNames": [
+        "МЕРКАЗОЛІЛ-ЗДОРОВ'Я",
+        "ТИРОЗОЛ®",
+        "ТІАМАЗОЛ"
+      ],
+      "relatedBiomarkers": [
+        "TSH",
+        "FT4",
+        "FT3",
+        "TRAB",
+        "WBC",
+        "NEUT_ABS",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/thiamazole",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "potassium_iodide",
+      "inn": "potassium iodide",
+      "innUk": "калію йодид",
+      "group": "Щитоподібна залоза",
+      "tradeNames": [
+        "ЙОДОМАРИН®",
+        "ЙОДИД-ФАРМАК®",
+        "ЙОДІКС",
+        "ЙОД-НОРМІЛ"
+      ],
+      "relatedBiomarkers": [
+        "TSH",
+        "FT4",
+        "IODINE_URINE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/potassium-iodide",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ferrous_sulfate",
+      "inn": "ferrous sulfate",
+      "innUk": "заліза сульфат",
+      "group": "Препарати заліза",
+      "tradeNames": [
+        "ТАРДИФЕРОН"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "FERRITIN",
+        "IRON",
+        "TSAT",
+        "TIBC",
+        "TRANSFERRIN",
+        "MCV"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ferrous-sulfate",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ferric_polymaltose",
+      "inn": "ferric oxide polymaltose complexes",
+      "innUk": "заліза (III) гідроксид-полімальтозний комплекс",
+      "group": "Препарати заліза",
+      "tradeNames": [
+        "МАЛЬТОФЕР®",
+        "ФЕРРУМ ЛЕК",
+        "АКВАФЕРРОЛ",
+        "ФЕРУМБО"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "FERRITIN",
+        "IRON",
+        "TSAT",
+        "TIBC",
+        "TRANSFERRIN",
+        "MCV"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ferric-oxide-polymaltose-complexes",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ferric_polymaltose_folic",
+      "inn": "ferric oxide polymaltose complexes and folic acid",
+      "innUk": "заліза полімальтозний комплекс і фолієва кислота",
+      "group": "Препарати заліза",
+      "tradeNames": [
+        "МАЛЬТОФЕР® ФОЛ",
+        "ФЕРРОФОЛ"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "FERRITIN",
+        "IRON",
+        "TSAT",
+        "TIBC",
+        "TRANSFERRIN",
+        "MCV",
+        "FOLATE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ferric-oxide-polymaltose-complexes-and-folic-acid",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ferrous_fumarate",
+      "inn": "ferrous fumarate",
+      "innUk": "заліза фумарат",
+      "group": "Препарати заліза",
+      "tradeNames": [
+        "ХЕФЕРОЛ"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "FERRITIN",
+        "IRON",
+        "TSAT",
+        "TIBC",
+        "TRANSFERRIN",
+        "MCV"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ferrous-fumarate",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ferrous_gluconate_folic",
+      "inn": "ferrous gluconate and folic acid",
+      "innUk": "заліза глюконат і фолієва кислота",
+      "group": "Препарати заліза",
+      "tradeNames": [
+        "ТОТИЛЕМ"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "FERRITIN",
+        "IRON",
+        "TSAT",
+        "TIBC",
+        "TRANSFERRIN",
+        "MCV",
+        "FOLATE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ferrous-gluconate-and-folic-acid",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "iron_b12_folic",
+      "inn": "iron, vitamin B12 and folic acid",
+      "innUk": "залізо, вітамін B12 і фолієва кислота",
+      "group": "Препарати заліза",
+      "tradeNames": [
+        "ГЕМОФЕРОН"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "FERRITIN",
+        "IRON",
+        "TSAT",
+        "TIBC",
+        "TRANSFERRIN",
+        "MCV",
+        "VIT_B12",
+        "FOLATE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/iron-vitamin-b12-and-folic-acid",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "iron_parenteral",
+      "inn": "iron, parenteral preparations",
+      "innUk": "залізо для внутрішньовенного введення",
+      "group": "Препарати заліза",
+      "tradeNames": [
+        "ВЕНОФЕР®",
+        "ФЕРИНЖЕКТ®",
+        "СУФЕР®",
+        "ФЕРМЕД®",
+        "ТАЙФЕР",
+        "ХАЙФЕР",
+        "ФЕРСІНОЛ",
+        "ФЕРОКСИД",
+        "ГЕМАФЕР-С",
+        "ВІСТАФЕРУМ",
+        "ФЕРВІВЕН",
+        "РЕДЦИТЕПЛАС",
+        "ФЕРРОЛЕК-ЗДОРОВ'Я"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "FERRITIN",
+        "IRON",
+        "TSAT",
+        "TIBC",
+        "TRANSFERRIN",
+        "MCV",
+        "PHOSPHORUS"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/iron-parenteral-preparations",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "colecalciferol",
+      "inn": "colecalciferol",
+      "innUk": "колекальциферол (вітамін D3)",
+      "group": "Вітаміни",
+      "tradeNames": [
+        "АКВАДЕТРИМ® ВІТАМІН D3",
+        "ДЕКРІСТОЛ®",
+        "ОЛІДЕТРИМ® Д3 ФОРТЕ",
+        "ОЛІДЕТРИМ® ПРО",
+        "ВІДЕЇН",
+        "ВІДЕЇН ФОРТЕ",
+        "ДЕОСТОН",
+        "КОЛЕДАН",
+        "АКВАВІТ-Д3"
+      ],
+      "relatedBiomarkers": [
+        "VIT_D",
+        "CALCIUM",
+        "PHOSPHORUS"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/colecalciferol",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "calcitriol",
+      "inn": "calcitriol",
+      "innUk": "кальцитріол",
+      "group": "Вітаміни",
+      "tradeNames": [
+        "ДЕКОСТРІОЛ®",
+        "ФОРКАЛ®"
+      ],
+      "relatedBiomarkers": [
+        "CALCIUM",
+        "PHOSPHORUS",
+        "PTH",
+        "CREATININE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/calcitriol",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "calcium_vit_d",
+      "inn": "calcium, combinations with vitamin D",
+      "innUk": "кальцій у комбінації з вітаміном D",
+      "group": "Мінерали та електроліти",
+      "tradeNames": [
+        "АЗВЕСТІВ"
+      ],
+      "relatedBiomarkers": [
+        "CALCIUM",
+        "VIT_D"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/calcium-combinations-with-vitamin-d-and-or-other-drugs",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "cyanocobalamin",
+      "inn": "cyanocobalamin",
+      "innUk": "ціанокобаламін (вітамін B12)",
+      "group": "Вітаміни",
+      "tradeNames": [
+        "ВІТАПРОМПТ®",
+        "В 12 АНКЕРМАН",
+        "ЦІАНОКОБАЛАМІН",
+        "ЦІАНОКОБАЛАМІН-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [
+        "VIT_B12",
+        "HGB",
+        "MCV"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/cyanocobalamin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "folic_acid",
+      "inn": "folic acid",
+      "innUk": "фолієва кислота",
+      "group": "Вітаміни",
+      "tradeNames": [
+        "ФОЛІЄВА КИСЛОТА",
+        "ФОЛІЄВА КИСЛОТА АСТРА"
+      ],
+      "relatedBiomarkers": [
+        "FOLATE",
+        "HGB",
+        "MCV",
+        "HOMOCYSTEINE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/folic-acid",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "vit_b_complex",
+      "inn": "vitamin B1 in combination with vitamin B6 and/or vitamin B12",
+      "innUk": "вітамін B1 з вітаміном B6 і/або B12",
+      "group": "Вітаміни",
+      "tradeNames": [
+        "МІЛЬГАМА®",
+        "НЕЙРОБІОН",
+        "НЕЙРОБІОН® АДВАНС",
+        "НЕЙРОМАКС",
+        "НЕЙРОРУБІН™",
+        "ДІАГАМА",
+        "ВІТАКСОН®",
+        "НЕЙРОМУЛЬТИВІТ",
+        "БЕДУО®",
+        "ВІТАЦЕРТИН",
+        "НЕВРАЛОН",
+        "НЕВРОЛЕК",
+        "НЕЙРАКОРД",
+        "НЕЙРАКСИН® В"
+      ],
+      "relatedBiomarkers": [
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/vitamin-b1-in-combination-with-vitamin-b6-and-or-vitamin-b12",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "mg_k_aspartate",
+      "inn": "magnesium, different salts in combination (potassium and magnesium aspartate)",
+      "innUk": "калію і магнію аспарагінат",
+      "group": "Мінерали та електроліти",
+      "tradeNames": [
+        "ПАНАНГІН",
+        "ПАНАНГІН ФОРТЕ",
+        "АСПАРКАМ",
+        "АСПАРКАМ АРТЕРІУМ",
+        "АСПАРКАМ-ЗДОРОВ'Я",
+        "АСПАРКАМ-ФАРМАК®",
+        "АСПАНГІН",
+        "БІОЛЕКТРА МАГНЕЗІУМ ФОРТІССІМУМ"
+      ],
+      "relatedBiomarkers": [
+        "MAGNESIUM",
+        "POTASSIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/magnesium-different-salts-in-combination",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "potassium_chloride",
+      "inn": "potassium chloride",
+      "innUk": "калію хлорид",
+      "group": "Мінерали та електроліти",
+      "tradeNames": [
+        "КАЛІЮ ХЛОРИД",
+        "КАЛЬДІУМ®"
+      ],
+      "relatedBiomarkers": [
+        "POTASSIUM",
+        "CREATININE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/potassium-chloride",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "warfarin",
+      "inn": "warfarin",
+      "innUk": "варфарин",
+      "group": "Антикоагулянти",
+      "tradeNames": [
+        "ВАРФАРИН ОРІОН",
+        "ВАРФАРИН НІКОМЕД",
+        "ВАРФАРЕКС®",
+        "ВАРФАРИН-ФС"
+      ],
+      "relatedBiomarkers": [
+        "INR",
+        "PT",
+        "HGB"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/warfarin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "rivaroxaban",
+      "inn": "rivaroxaban",
+      "innUk": "ривароксабан",
+      "group": "Антикоагулянти",
+      "tradeNames": [
+        "КСАРЕЛТО®",
+        "ЕМБОКСА",
+        "КАРДАТУКСАН®",
+        "КСАРІКС",
+        "РИВАРЕЛІС",
+        "РИВАРОКСАБАН",
+        "РИВАРОКСАБАН-ФАРМАК",
+        "РИВАРОКСІЯ",
+        "РІВАБАН®",
+        "ФЕНІКС®"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "CREATININE",
+        "EGFR",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/rivaroxaban",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "apixaban",
+      "inn": "apixaban",
+      "innUk": "апіксабан",
+      "group": "Антикоагулянти",
+      "tradeNames": [
+        "ЕЛІКВІС",
+        "ЕЛЮКСА®",
+        "ТРОМБАПІКС",
+        "АКСИКОГ",
+        "ЕЛІЄС",
+        "АБОКСОМА",
+        "АПІКСАБАН",
+        "АПІКСАБАН ГЕДЕОН РІХТЕР"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "CREATININE",
+        "EGFR",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/apixaban",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "dabigatran",
+      "inn": "dabigatran etexilate",
+      "innUk": "дабігатрану етексилат",
+      "group": "Антикоагулянти",
+      "tradeNames": [
+        "ПРАДАКСА®"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "CREATININE",
+        "EGFR",
+        "APTT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/dabigatran-etexilate",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "edoxaban",
+      "inn": "edoxaban",
+      "innUk": "едоксабан",
+      "group": "Антикоагулянти",
+      "tradeNames": [
+        "РОТЕАС®",
+        "ЕДВАКС",
+        "ЕДОКСАДАР",
+        "ЕДОКСАКОРД",
+        "РЕОБАН"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "CREATININE",
+        "EGFR",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/edoxaban",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "enoxaparin",
+      "inn": "enoxaparin",
+      "innUk": "еноксапарин",
+      "group": "Антикоагулянти",
+      "tradeNames": [
+        "КЛЕКСАН®",
+        "НАРДІН®",
+        "НОВОПАРИН®",
+        "ФЛЕНОКС®",
+        "ЕНОКСАПАРИН-ЛЕКХІМ",
+        "ЕНОКСАПАРИН-ФАРМЕКС"
+      ],
+      "relatedBiomarkers": [
+        "PLT",
+        "HGB",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/enoxaparin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "acetylsalicylic_acid",
+      "inn": "acetylsalicylic acid",
+      "innUk": "ацетилсаліцилова кислота",
+      "group": "Антиагреганти",
+      "tradeNames": [
+        "АСПІРИН КАРДІО®",
+        "КАРДІОМАГНІЛ",
+        "КАРДІОМАГНІЛ ФОРТЕ",
+        "МАГНІКОР",
+        "АСК-ТЕВА",
+        "АСПЕКАРД",
+        "ЛОСПИРИН®",
+        "ТРОМБОЛІК-КАРДІО",
+        "КАРДІСЕЙВ®",
+        "АЦЕКОР КАРДІО",
+        "АКАРД",
+        "АСАФЕН",
+        "АСПЕНОРМ",
+        "АСПІКАРД КАРДІО",
+        "КАРДІО-ДАР®"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "PLT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/acetylsalicylic-acid",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "clopidogrel",
+      "inn": "clopidogrel",
+      "innUk": "клопідогрель",
+      "group": "Антиагреганти",
+      "tradeNames": [
+        "ПЛАВІКС®",
+        "АТЕРОКАРД",
+        "АТРОГРЕЛ",
+        "КЛОПІДОГРЕЛ-ТЕВА",
+        "КЛОПІДОГРЕЛЬ",
+        "КЛОПІДОГРЕЛЬ МАКЛЕОДС",
+        "КЛОПІДОГРЕЛЬ-САНОФІ",
+        "КЛОПІДОГРЕЛЬ-ФАРМЕКС",
+        "МЕДОГРЕЛЬ",
+        "ОНЕКЛАПЗ",
+        "ПЛАТОГРІЛ®",
+        "ТРОМБОНЕТ®-ФАРМАК"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "PLT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/clopidogrel",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ticagrelor",
+      "inn": "ticagrelor",
+      "innUk": "тикагрелор",
+      "group": "Антиагреганти",
+      "tradeNames": [
+        "БРИЛІНТА",
+        "АГРЕТА®",
+        "АЛЬМІНДА",
+        "ГЕТИГЛОР",
+        "ГРЕГОРЕЛ",
+        "ГРЕЛОТІК",
+        "ДЕКАГРЕЛ",
+        "КАГРОЛ",
+        "КОГАВАНТ",
+        "ТИГАЛАНТ",
+        "ТИКАГРЕЛОР",
+        "ТИКАГРЕЛОР-ТЕВА",
+        "ТІКАРДА",
+        "ТРОБІНТА® ІС"
+      ],
+      "relatedBiomarkers": [
+        "HGB",
+        "PLT",
+        "CREATININE",
+        "URIC_ACID"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ticagrelor",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "enalapril",
+      "inn": "enalapril",
+      "innUk": "еналаприл",
+      "group": "Тиск: інгібітори АПФ",
+      "tradeNames": [
+        "ЕНАП®",
+        "БЕРЛІПРИЛ®",
+        "ЕНАЛОЗИД® МОНО",
+        "ЕНАЛАПРИЛ",
+        "ЕНАЛАПРИЛ КРКА",
+        "ЕНАЛАПРИЛ-АСТРАФАРМ",
+        "ЕНАЛАПРИЛ-ДАРНИЦЯ",
+        "ЕНАЛАПРИЛ-ЗДОРОВ'Я",
+        "ЕНАЛАПРИЛ-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/enalapril",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "lisinopril",
+      "inn": "lisinopril",
+      "innUk": "лізиноприл",
+      "group": "Тиск: інгібітори АПФ",
+      "tradeNames": [
+        "ДИРОТОН®",
+        "ЛІПРИЛ",
+        "ЛОПРИЛ БОСНАЛЕК®",
+        "СКОПРИЛ®",
+        "ЛІЗИНОПРИЛ",
+        "ЛІЗИНОПРИЛ-АСТРАФАРМ",
+        "ЛІЗИНОПРИЛ-АУРОБІНДО",
+        "ЛІЗИНОПРИЛ-ДАРНИЦЯ",
+        "ЛІЗИНОПРИЛ-ТЕВА",
+        "ЛІЗИНОПРИЛ-ФАРМАПЛАНТ"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/lisinopril",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ramipril",
+      "inn": "ramipril",
+      "innUk": "раміприл",
+      "group": "Тиск: інгібітори АПФ",
+      "tradeNames": [
+        "АМПРИЛ®",
+        "АНГІРАМ",
+        "БАРАТОН®",
+        "КАРДИПРИЛ",
+        "ЛАЦЕРАН",
+        "ПОЛАПРИЛ",
+        "РАМІ САНДОЗ®",
+        "РАМІЗЕС®",
+        "РАМІМЕД®"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ramipril",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "perindopril",
+      "inn": "perindopril",
+      "innUk": "периндоприл",
+      "group": "Тиск: інгібітори АПФ",
+      "tradeNames": [
+        "ПРЕСТАРІУМ®",
+        "АЛІТЕР",
+        "КОРДЕРІЯ МОНО",
+        "ПЕРІНДОПРЕС®",
+        "ПРЕНЕЛІЯ®",
+        "ПРЕНЕСА®",
+        "ПЕРИНДОПРИЛ КРКА",
+        "ПЕРИНДОПРИЛ-ДАРНИЦЯ",
+        "ПЕРИНДОПРИЛ-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/perindopril",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "losartan",
+      "inn": "losartan",
+      "innUk": "лозартан",
+      "group": "Тиск: сартани (БРА)",
+      "tradeNames": [
+        "ЛОРІСТА®",
+        "ЛОЗАП®",
+        "КЛОСАРТ®",
+        "ЛОТАР®",
+        "ПРЕСАРТАН®",
+        "ЛОЗАРТАН КРКА",
+        "ЛОЗАРТАН САНДОЗ®",
+        "ЛОЗАРТАН-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/losartan",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "valsartan",
+      "inn": "valsartan",
+      "innUk": "валсартан",
+      "group": "Тиск: сартани (БРА)",
+      "tradeNames": [
+        "ВАЛМІСАР",
+        "ВАЛСАРТАН",
+        "ВАЛСАРТАН МАКЛЕОДС"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/valsartan",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "telmisartan",
+      "inn": "telmisartan",
+      "innUk": "телмісартан",
+      "group": "Тиск: сартани (БРА)",
+      "tradeNames": [
+        "МІКАРДИС®",
+        "АРБИТЕЛЬ",
+        "ТЕЛМІСТА",
+        "ТЕЛНОР",
+        "ТЕЛПРЕС",
+        "ТЕЛСАРТАН",
+        "ХІПОТЕЛ",
+        "ТЕЛМІСАРТАН",
+        "ТЕЛМІСАРТАН-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/telmisartan",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "candesartan",
+      "inn": "candesartan",
+      "innUk": "кандесартан",
+      "group": "Тиск: сартани (БРА)",
+      "tradeNames": [
+        "КАСАРК®",
+        "КАНДЕСАР",
+        "КАНТАБ",
+        "АЙРА-САНОВЕЛЬ"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/candesartan",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "irbesartan",
+      "inn": "irbesartan",
+      "innUk": "ірбесартан",
+      "group": "Тиск: сартани (БРА)",
+      "tradeNames": [
+        "ІРБЕТАН",
+        "ІРБІГЕН",
+        "КОНВЕРІУМ",
+        "РОТАЗАР"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/irbesartan",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "olmesartan",
+      "inn": "olmesartan medoxomil",
+      "innUk": "олмесартану медоксоміл",
+      "group": "Тиск: сартани (БРА)",
+      "tradeNames": [
+        "КАРДОСАЛ®",
+        "ОЛМЕСАР",
+        "ОЛМЕСТАД®",
+        "ОЛСАПРЕС®",
+        "ПАСКАЛЬ УНО",
+        "ОЛМЕСАРТАН МАКЛЕОДС"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/olmesartan-medoxomil",
+      "registerSnapshot": "2026-11-28"
+    },
+    {
+      "id": "valsartan_sacubitril",
+      "inn": "valsartan and sacubitril",
+      "innUk": "валсартан і сакубітрил",
+      "group": "Тиск: сартани (БРА)",
+      "tradeNames": [
+        "ЮПЕРІО",
+        "ВАЛКУБІТ®",
+        "ДІОКОР КОР",
+        "КОРСАВАЛ",
+        "ЮВЕНТА®"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/valsartan-and-sacubitril",
+      "registerSnapshot": "2026-11-28"
+    },
+    {
+      "id": "amlodipine",
+      "inn": "amlodipine",
+      "innUk": "амлодипін",
+      "group": "Тиск: блокатори кальцієвих каналів",
+      "tradeNames": [
+        "АЛАДИН®",
+        "АЛАДИН®-ФАРМАК",
+        "АМЛОДИПІН",
+        "АМЛОДИПІН ЄВРО",
+        "АМЛОДИПІН САНДОЗ®",
+        "АМЛОДИПІН-АСТРАФАРМ",
+        "АМЛОДИПІН-ДАРНИЦЯ",
+        "АМЛОДИПІН-ЗДОРОВ'Я",
+        "АМЛОДИПІН-КВ",
+        "АМЛОДИПІН-ТЕВА"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/amlodipine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "lercanidipine",
+      "inn": "lercanidipine",
+      "innUk": "лерканідипін",
+      "group": "Тиск: блокатори кальцієвих каналів",
+      "tradeNames": [
+        "ЗАНІДІП®",
+        "ЛЕРКАМЕН®",
+        "ВАНЛЕРК",
+        "ЕЗАНТАЛ",
+        "ЛЕРКАНІЯ®",
+        "ЛЕРРЕКС",
+        "ТОРИДИП",
+        "ЛЕРКАНІДИПІН-ТЕВА"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/lercanidipine",
+      "registerSnapshot": "2026-11-28"
+    },
+    {
+      "id": "nifedipine",
+      "inn": "nifedipine",
+      "innUk": "ніфедипін",
+      "group": "Тиск: блокатори кальцієвих каналів",
+      "tradeNames": [
+        "КОРИНФАР®",
+        "КОРИНФАР® РЕТАРД",
+        "КОРИНФАР® УНО",
+        "КОРДИПІН XL",
+        "НІКАРДІЯ® РЕТАРД",
+        "ФАРМАДИПІН®",
+        "ФЕНІГІДИН-ЗДОРОВ'Я",
+        "НІФЕДИПІН",
+        "НІФЕДИПІН-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/nifedipine",
+      "registerSnapshot": "2026-12-08"
+    },
+    {
+      "id": "verapamil",
+      "inn": "verapamil",
+      "innUk": "верапаміл",
+      "group": "Тиск: блокатори кальцієвих каналів",
+      "tradeNames": [
+        "ІЗОПТИН®",
+        "ІЗОПТИН® SR",
+        "ВЕРАТАРД",
+        "ВЕРАПАМІЛ-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/verapamil",
+      "registerSnapshot": "2026-11-27"
+    },
+    {
+      "id": "bisoprolol",
+      "inn": "bisoprolol",
+      "innUk": "бісопролол",
+      "group": "Тиск і серце: бета-блокатори",
+      "tradeNames": [
+        "КОНКОР®",
+        "КОНКОР® КОР",
+        "БІПРОЛОЛ",
+        "БІСОПРОЛ®",
+        "БІСОТРОЛ",
+        "ДОРЕЗ®",
+        "КАРДОРИТМ",
+        "БІСОПРОЛОЛ-АСТРАФАРМ",
+        "БІСОПРОЛОЛ АУРОБІНДО",
+        "БІСОПРОЛОЛ САНДОЗ®",
+        "БІСОПРОЛОЛ-ЗДОРОВ'Я",
+        "БІСОПРОЛОЛ-КВ",
+        "БІСОПРОЛОЛ-ТЕВА"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/bisoprolol",
+      "registerSnapshot": "2026-11-27"
+    },
+    {
+      "id": "metoprolol",
+      "inn": "metoprolol",
+      "innUk": "метопролол",
+      "group": "Тиск і серце: бета-блокатори",
+      "tradeNames": [
+        "БЕТАЛОК",
+        "БЕТАЛОК ЗОК",
+        "ЕГІЛОК®",
+        "КАРДОЛАКС",
+        "КОРВІТОЛ®",
+        "МЕТОПРОЛОЛ"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/metoprolol",
+      "registerSnapshot": "2026-11-27"
+    },
+    {
+      "id": "nebivolol",
+      "inn": "nebivolol",
+      "innUk": "небіволол",
+      "group": "Тиск і серце: бета-блокатори",
+      "tradeNames": [
+        "НЕБІЛЕТ®",
+        "БІВОНЕБ",
+        "НЕБІАР®",
+        "НЕБІВАЛ",
+        "НЕБІВОРЛД",
+        "НЕБІКАРД",
+        "НЕБІМАК",
+        "НЕБІНОРМ",
+        "НЕБІПОЛЕКС",
+        "НЕБІТЕНЗ",
+        "НОЛЕТ",
+        "ОНОРІО",
+        "НЕБІВОЛОЛ",
+        "НЕБІВОЛОЛ-ДАРНИЦЯ",
+        "НЕБІВОЛОЛ-ТЕВА"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/nebivolol",
+      "registerSnapshot": "2026-11-28"
+    },
+    {
+      "id": "carvedilol",
+      "inn": "carvedilol",
+      "innUk": "карведилол",
+      "group": "Тиск і серце: бета-блокатори",
+      "tradeNames": [
+        "КОРІОЛ®",
+        "КОРВАЗАН®",
+        "ТАЛЛІТОН®",
+        "КАРВЕДИЛОЛ",
+        "КАРВЕДИЛОЛ АУРОБІНДО",
+        "КАРВЕДИЛОЛ САНДОЗ®",
+        "КАРВЕДИЛОЛ-КВ"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/carvedilol",
+      "registerSnapshot": "2026-11-30"
+    },
+    {
+      "id": "indapamide",
+      "inn": "indapamide",
+      "innUk": "індапамід",
+      "group": "Сечогінні (діуретики)",
+      "tradeNames": [
+        "АРИФОН® РЕТАРД",
+        "ІНДАП®",
+        "ІНДАПЕН",
+        "ІНДОПРЕС",
+        "ІПАМІД",
+        "РАВЕЛ® SR",
+        "СОФТЕНЗИФ",
+        "ІНДАПАМІД",
+        "ІНДАПАМІД-АСТРАФАРМ",
+        "ІНДАПАМІД-ТЕВА SR"
+      ],
+      "relatedBiomarkers": [
+        "SODIUM",
+        "POTASSIUM",
+        "URIC_ACID",
+        "GLUCOSE",
+        "CREATININE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/indapamide",
+      "registerSnapshot": "2026-11-28"
+    },
+    {
+      "id": "hydrochlorothiazide",
+      "inn": "hydrochlorothiazide",
+      "innUk": "гідрохлоротіазид",
+      "group": "Сечогінні (діуретики)",
+      "tradeNames": [
+        "ГІПОТІАЗИД®",
+        "ТИУРЕКС®",
+        "ГІДРОХЛОРОТІАЗИД"
+      ],
+      "relatedBiomarkers": [
+        "SODIUM",
+        "POTASSIUM",
+        "URIC_ACID",
+        "GLUCOSE",
+        "CREATININE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/hydrochlorothiazide",
+      "registerSnapshot": "2026-11-28"
+    },
+    {
+      "id": "torasemide",
+      "inn": "torasemide",
+      "innUk": "торасемід",
+      "group": "Сечогінні (діуретики)",
+      "tradeNames": [
+        "ДІУТОР®",
+        "ТОРАРЕН",
+        "ДІОРЕН",
+        "ПРОФИКОР®",
+        "ТОР-ЛУП",
+        "ТОРАДІВ",
+        "ТОРАСЕМІД",
+        "ТОРАСЕМІД САНДОЗ®",
+        "ТОРАСЕМІД-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [
+        "SODIUM",
+        "POTASSIUM",
+        "CREATININE",
+        "URIC_ACID"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/torasemide",
+      "registerSnapshot": "2026-12-02"
+    },
+    {
+      "id": "furosemide",
+      "inn": "furosemide",
+      "innUk": "фуросемід",
+      "group": "Сечогінні (діуретики)",
+      "tradeNames": [
+        "ФУРОСЕМІД",
+        "ФУРОСЕМІД СОФАРМА",
+        "ФУРОСЕМІД-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [
+        "SODIUM",
+        "POTASSIUM",
+        "CREATININE",
+        "URIC_ACID"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/furosemide",
+      "registerSnapshot": "2026-11-30"
+    },
+    {
+      "id": "spironolactone",
+      "inn": "spironolactone",
+      "innUk": "спіронолактон",
+      "group": "Сечогінні (діуретики)",
+      "tradeNames": [
+        "ВЕРОШПІРОН",
+        "СПІЛАКТОН",
+        "СПІРОНОЛАКТОН",
+        "СПІРОНОЛАКТОН САНДОЗ®",
+        "СПІРОНОЛАКТОН-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [
+        "POTASSIUM",
+        "SODIUM",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/spironolactone",
+      "registerSnapshot": "2026-11-30"
+    },
+    {
+      "id": "eplerenone",
+      "inn": "eplerenone",
+      "innUk": "еплеренон",
+      "group": "Сечогінні (діуретики)",
+      "tradeNames": [
+        "ІНСПРА®",
+        "АПЛЕРІЯ",
+        "ДЕКРИЗ",
+        "ЕПЛЕПРЕС",
+        "ЕПЛЕРІК",
+        "ЕПЛЕТОР",
+        "ЕСПІРО",
+        "ЕФЕЗ®",
+        "РЕНІАЛЬ®",
+        "ЕПЛЕРЕНОН"
+      ],
+      "relatedBiomarkers": [
+        "POTASSIUM",
+        "SODIUM",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/eplerenone",
+      "registerSnapshot": "2026-12-03"
+    },
+    {
+      "id": "moxonidine",
+      "inn": "moxonidine",
+      "innUk": "моксонідин",
+      "group": "Тиск: інші засоби",
+      "tradeNames": [
+        "ФІЗІОТЕНС®",
+        "МОКСОГАМА®",
+        "МОКСОПРЕС",
+        "МОКСОТЕНС",
+        "МОКСОНІДИН",
+        "МОКСОНІДИН-ФАРМАК"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/moxonidine",
+      "registerSnapshot": "2026-11-28"
+    },
+    {
+      "id": "enalapril_diuretic",
+      "inn": "enalapril and diuretics",
+      "innUk": "еналаприл і діуретик",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ЕНАП®-Н",
+        "ЕНАП®-НL",
+        "БЕРЛІПРИЛ® ПЛЮС",
+        "ЕНАЛОЗИД®",
+        "ЕНАЛОЗИД® ФОРТЕ",
+        "ЕНАПРІЛ-Н",
+        "ЕНАЛАПРИЛ Н-ТЕВА",
+        "ЕНАЛАПРИЛ-Н-ЗДОРОВ'Я"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/enalapril-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "lisinopril_diuretic",
+      "inn": "lisinopril and diuretics",
+      "innUk": "лізиноприл і діуретик",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "КО-ДИРОТОН®",
+        "ЛІЗОПРЕС",
+        "ЛІПРАЗИД",
+        "ЛОПРИЛ БОСНАЛЕК® Н",
+        "СКОПРИЛ ПЛЮС®",
+        "СТАТОРЕМ®-Н",
+        "ЛІЗИНОПРИЛ-Н"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/lisinopril-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "lisinopril_amlodipine",
+      "inn": "lisinopril and amlodipine",
+      "innUk": "лізиноприл і амлодипін",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ЕКВАТОР",
+        "АМЛІПІН",
+        "КОМБІПРИЛ-КВ",
+        "ЛІРАМ",
+        "ПРАМІЛЕТ®"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/lisinopril-and-amlodipine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ramipril_amlodipine",
+      "inn": "ramipril and amlodipine",
+      "innUk": "раміприл і амлодипін",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ХАРТИЛ®-АМ",
+        "ПОЛАПРИЛ А",
+        "РАМІТОН А",
+        "СУМІЛАР"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ramipril-and-amlodipine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ramipril_diuretic",
+      "inn": "ramipril and diuretics",
+      "innUk": "раміприл і діуретик",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ТРИТАЦЕ ПЛЮС®",
+        "ХАРТИЛ®-Н",
+        "АМПРИЛ® HD",
+        "АМПРИЛ® HL",
+        "ЛАЦЕРАН НСТ",
+        "ПОЛАПРИЛ ІНДА",
+        "РАМІ САНДОЗ® КОМПОЗИТУМ",
+        "РАМІЗЕС® КОМ"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ramipril-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "perindopril_amlodipine",
+      "inn": "perindopril and amlodipine",
+      "innUk": "периндоприл і амлодипін",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "БІ-ПРЕСТАРІУМ®",
+        "АМ-АЛІТЕР",
+        "АМЛЕССА",
+        "БІ-ПРЕНЕЛІЯ®",
+        "КОРДЕРІЯ АМ"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/perindopril-and-amlodipine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "perindopril_indapamide",
+      "inn": "perindopril and diuretics (indapamide)",
+      "innUk": "периндоприл та індапамід",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "НОЛІПРЕЛ® АРГІНІН",
+        "НОЛІПРЕЛ® АРГІНІН ФОРТЕ",
+        "НОЛІПРЕЛ® БІ-ФОРТЕ",
+        "КО-ПРЕНЕЛІЯ®",
+        "КО-ПРЕНЕСА®",
+        "ІН-АЛІТЕР",
+        "КОРДЕРІЯ ДУО",
+        "ПЕРІНДОПРЕС® ДУО",
+        "ПЕРИНДОПРИЛ/ІНДАПАМІД-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/perindopril-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "perindopril_amlodipine_indapamide",
+      "inn": "perindopril, amlodipine and indapamide",
+      "innUk": "периндоприл, амлодипін та індапамід",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "КО-АМЛЕССА",
+        "ТРИ-АЛІТЕР®",
+        "КОРДЕРІЯ ТРІО",
+        "ЛОПРІДАМ",
+        "ПЕРІНДОПРЕС® ТРІО",
+        "ПОЛТРІО"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/perindopril-amlodipine-and-indapamide",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "perindopril_bisoprolol",
+      "inn": "perindopril and bisoprolol",
+      "innUk": "периндоприл і бісопролол",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ПРЕСТИЛОЛ®",
+        "БІС-АЛІТЕР"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/perindopril-and-bisoprolol",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "losartan_diuretic",
+      "inn": "losartan and diuretics",
+      "innUk": "лозартан і діуретик",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ЛОРІСТА® Н",
+        "ЛОРІСТА® НD",
+        "ЛОЗАП® ПЛЮС",
+        "ПРЕСАРТАН® Н",
+        "ЛОЗАРТАН ПЛЮС-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/losartan-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "valsartan_amlodipine",
+      "inn": "valsartan and amlodipine",
+      "innUk": "валсартан і амлодипін",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ЕКСФОРЖ",
+        "ВАЛЄМБІК",
+        "ВАЛМІСАР А",
+        "ВАЛОДІП",
+        "ДІФОРС",
+        "КОМБІСАРТ",
+        "КОРСАР® АМ",
+        "ВАЛСАРТАН А-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/valsartan-and-amlodipine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "valsartan_diuretic",
+      "inn": "valsartan and diuretics",
+      "innUk": "валсартан і діуретик",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ВАЛЬСАКОР® Н",
+        "ВАЛЬСАКОР® НD",
+        "ВАЛМІСАР H",
+        "ВАЛСАР-Н",
+        "ВАЛСАРТАН Н-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/valsartan-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "telmisartan_amlodipine",
+      "inn": "telmisartan and amlodipine",
+      "innUk": "телмісартан і амлодипін",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "ТЕЛДІПІН",
+        "АТЕРА А",
+        "ІЗІКАРД® A",
+        "ТЕЛСАРТАН ДУО"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/telmisartan-and-amlodipine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "telmisartan_diuretic",
+      "inn": "telmisartan and diuretics",
+      "innUk": "телмісартан і діуретик",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "МІКАРДИСПЛЮС®",
+        "ТЕЛМІСТА H",
+        "ТЕЛМІСТА НD",
+        "АРБИТЕЛЬ Н",
+        "ІЗІКАРД® Н",
+        "ІЛПІО®",
+        "ТЕЛМІЛАКС ПЛЮС",
+        "ТЕЛПРЕС ПЛЮС",
+        "ТЕЛСАРТАН-Н"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/telmisartan-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "candesartan_diuretic",
+      "inn": "candesartan and diuretics",
+      "innUk": "кандесартан і діуретик",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "КАСАРК® Н",
+        "КАСАРК® HD",
+        "КАНДЕЦИЛ H",
+        "КАНДЕЦИЛ HD",
+        "КАНТАБ ПЛЮС"
+      ],
+      "relatedBiomarkers": [
+        "CREATININE",
+        "EGFR",
+        "POTASSIUM",
+        "SODIUM",
+        "URIC_ACID",
+        "GLUCOSE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/candesartan-and-diuretics",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "bisoprolol_amlodipine",
+      "inn": "bisoprolol and amlodipine",
+      "innUk": "бісопролол і амлодипін",
+      "group": "Тиск: комбіновані засоби",
+      "tradeNames": [
+        "АЛОТЕНДИН"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/bisoprolol-and-amlodipine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "atorvastatin",
+      "inn": "atorvastatin",
+      "innUk": "аторвастатин",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "ЛІПРИМАР®",
+        "АТОРИС®",
+        "ТОРЗАКС®",
+        "АСТИН®",
+        "АТОРВАКОР®",
+        "АТОРВАСТЕРОЛ",
+        "ВАСТПІН",
+        "ЕСКОЛАН-САНОВЕЛЬ",
+        "ЕТСЕТ®",
+        "ЛІВОСТОР",
+        "ЛІМІСТИН",
+        "МОДЛІП",
+        "СТОРВАС",
+        "ТОЛЕВАС®",
+        "АТОРВАСТАТИН КРКА",
+        "АТОРВАСТАТИН МАКЛЕОДС",
+        "АТОРВАСТАТИН-ТЕВА",
+        "АТОРВАСТАТИН-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT",
+        "AST",
+        "CK"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/atorvastatin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "rosuvastatin",
+      "inn": "rosuvastatin",
+      "innUk": "розувастатин",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "КРЕСТОР",
+        "РОКСЕРА®",
+        "РОЗУЛІП®",
+        "МЕРТЕНІЛ",
+        "КЛІВАС",
+        "ЕВОЙД®",
+        "ЛІПІРАСТОР",
+        "ЛІПРЕТТО",
+        "ОЗАЛЕКС®",
+        "ПРЕВЕНТОР",
+        "РОВАМЕД®",
+        "РОЗАСТИН®",
+        "РОЗВАТОР",
+        "РОЗІСТЕР®",
+        "РОЗУВАСІН",
+        "РОЗУСТАТ",
+        "РОМАЗИК",
+        "РОМЕСТІН®",
+        "РОСУМАК",
+        "РОЗУВАСТАТИН КРКА",
+        "РОЗУВАСТАТИН-ТЕВА",
+        "РОЗУВАСТАТИН-ДАРНИЦЯ",
+        "РОЗУВАСТАТИН-АУРОБІНДО"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT",
+        "AST",
+        "CK"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/rosuvastatin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "simvastatin",
+      "inn": "simvastatin",
+      "innUk": "симвастатин",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "ВАЗИЛІП®",
+        "АЛЛЕСТА®",
+        "ВАЗОСТАТ-ЗДОРОВ'Я",
+        "КАРДАК",
+        "СИМВАСТАТИН",
+        "СИМВАСТАТИН САНДОЗ®",
+        "СИМВАСТАТИН-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT",
+        "AST",
+        "CK"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/simvastatin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "pitavastatin",
+      "inn": "pitavastatin",
+      "innUk": "пітавастатин",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "ЛІВАЗО"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT",
+        "AST",
+        "CK"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/pitavastatin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "ezetimibe",
+      "inn": "ezetimibe",
+      "innUk": "езетиміб",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "ЕЗЕТРЕКС",
+        "ЛІПОБОН"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ezetimibe",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "rosuvastatin_ezetimibe",
+      "inn": "rosuvastatin and ezetimibe",
+      "innUk": "розувастатин і езетиміб",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "РОКСЕРА® ПЛЮС",
+        "РОЗУЛІП® ПЛЮС",
+        "КЛІВАС® ПЛЮС",
+        "РОЗІСТЕР® ДУО",
+        "ЕЗАТРО",
+        "РОЗЕТИН"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT",
+        "AST",
+        "CK"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/rosuvastatin-and-ezetimibe",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "atorvastatin_ezetimibe",
+      "inn": "atorvastatin and ezetimibe",
+      "innUk": "аторвастатин і езетиміб",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "АТОРИС® ПЛЮС",
+        "АТОРВАСТЕРОЛ КОМБІ",
+        "СТАТЕЗІ"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT",
+        "AST",
+        "CK"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/atorvastatin-and-ezetimibe",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "fenofibrate",
+      "inn": "fenofibrate",
+      "innUk": "фенофібрат",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "ТРАЙКОР®",
+        "ФІБГАЛ"
+      ],
+      "relatedBiomarkers": [
+        "CHOL_TOTAL",
+        "LDL",
+        "HDL",
+        "TG",
+        "NON_HDL",
+        "ALT",
+        "CREATININE",
+        "CK"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/fenofibrate",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "omega3",
+      "inn": "omega-3 triglycerides incl. other esters and acids",
+      "innUk": "омега-3 тригліцериди",
+      "group": "Холестерин і ліпіди",
+      "tradeNames": [
+        "ОМАКОР",
+        "ЕПАДОЛ НЕО",
+        "РИБ'ЯЧИЙ ЖИР",
+        "РИБ'ЯЧИЙ ЖИР-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "TG",
+        "LDL"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/omega-3-triglycerides-incl-other-esters-and-acids",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "metformin",
+      "inn": "metformin",
+      "innUk": "метформін",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ГЛЮКОФАЖ®",
+        "ГЛЮКОФАЖ XR",
+        "СІОФОР®",
+        "ДІАФОРМІН®",
+        "ДІАФОРМІН® SR",
+        "МЕТАМІН®",
+        "МЕТАМІН® SR",
+        "МЕТФОГАМА®",
+        "МЕТАФОРА®",
+        "МЕГЛІФОРТ",
+        "БРОТМІН",
+        "ІНСУФОР",
+        "МЕТФОРМІН",
+        "МЕТФОРМІН САНДОЗ®",
+        "МЕТФОРМІН-АСТРАФАРМ",
+        "МЕТФОРМІН-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/metformin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "gliclazide",
+      "inn": "gliclazide",
+      "innUk": "гліклазид",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ДІАБЕТОН® MR",
+        "ДІАГЛІЗИД®",
+        "ДІАГЛІЗИД® MR",
+        "ГЛІКЛАДА",
+        "ГЛІОРАЛ®",
+        "ОЗІКЛІД",
+        "ГЛІКЛАЗИД",
+        "ГЛІКЛАЗИД-ЗДОРОВ'Я",
+        "ГЛІКЛАЗИД-ТЕВА MR"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/gliclazide",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "glimepiride",
+      "inn": "glimepiride",
+      "innUk": "глімепірид",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "АМАРИЛ®",
+        "ГЛИМАКС®",
+        "ГЛІНОВА",
+        "ГЛІМЕПІРИД",
+        "ГЛІМЕПІРИД АЙКОР®",
+        "ГЛІМЕПІРИД-КВ",
+        "ГЛІМЕПІРИД-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/glimepiride",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "glibenclamide",
+      "inn": "glibenclamide",
+      "innUk": "глібенкламід",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "МАНІНІЛ®",
+        "ГЛІБЕНКЛАМІД",
+        "ГЛІБЕНКЛАМІД-ЗДОРОВ'Я"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/glibenclamide",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "sitagliptin",
+      "inn": "sitagliptin",
+      "innUk": "ситагліптин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ЯНУВІЯ",
+        "СИТЕНА®-ФАРМАК"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/sitagliptin",
+      "registerSnapshot": "2026-11-18"
+    },
+    {
+      "id": "vildagliptin",
+      "inn": "vildagliptin",
+      "innUk": "вілдагліптин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ГЛІПТАР®",
+        "АЙГЛІП®",
+        "АЛІКВАЛ®",
+        "БІДСІПТИН",
+        "ВІЛГЛЕД",
+        "ГЛІПВІЛО",
+        "ГЛІПІДА",
+        "ДАЛІЯ",
+        "ТАГЛІН",
+        "ВІЛДАГЛІПТИН"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/vildagliptin",
+      "registerSnapshot": "2026-11-18"
+    },
+    {
+      "id": "linagliptin",
+      "inn": "linagliptin",
+      "innUk": "лінагліптин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ЛІНАТІН"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/linagliptin",
+      "registerSnapshot": "2026-11-18"
+    },
+    {
+      "id": "saxagliptin",
+      "inn": "saxagliptin",
+      "innUk": "саксагліптин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ОНГЛІЗА"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/saxagliptin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "dapagliflozin",
+      "inn": "dapagliflozin",
+      "innUk": "дапагліфлозин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ФОРКСІГА",
+        "ДАГЛІФ®",
+        "ДАГЛЕТІК"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/dapagliflozin",
+      "registerSnapshot": "2026-11-27"
+    },
+    {
+      "id": "empagliflozin",
+      "inn": "empagliflozin",
+      "innUk": "емпагліфлозин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ДЖАРДІНС®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/empagliflozin",
+      "registerSnapshot": "2026-11-27"
+    },
+    {
+      "id": "pioglitazone",
+      "inn": "pioglitazone",
+      "innUk": "піоглітазон",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ГЛЮТАЗОН®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/pioglitazone",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "semaglutide",
+      "inn": "semaglutide",
+      "innUk": "семаглутид",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ОЗЕМПІК®",
+        "ВЕГОВІ®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "LIPASE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/semaglutide",
+      "registerSnapshot": "2026-11-18"
+    },
+    {
+      "id": "liraglutide",
+      "inn": "liraglutide",
+      "innUk": "ліраглутид",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ВІКТОЗА®",
+        "САКСЕНДА®",
+        "ЛІРАСЛІМ"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "LIPASE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/liraglutide",
+      "registerSnapshot": "2026-11-18"
+    },
+    {
+      "id": "metformin_sitagliptin",
+      "inn": "metformin and sitagliptin",
+      "innUk": "метформін і ситагліптин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ЯНУМЕТ"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/metformin-and-sitagliptin",
+      "registerSnapshot": "2026-11-18"
+    },
+    {
+      "id": "metformin_vildagliptin",
+      "inn": "metformin and vildagliptin",
+      "innUk": "метформін і вілдагліптин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ГЛІПТАР®-М",
+        "АЙГЛІМЕТ®",
+        "ГАЛЬВІНІЯ-М",
+        "ГЛІПВІЛО® МЕТ"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR",
+        "VIT_B12",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/metformin-and-vildagliptin",
+      "registerSnapshot": "2026-11-18"
+    },
+    {
+      "id": "metformin_dapagliflozin",
+      "inn": "metformin and dapagliflozin",
+      "innUk": "метформін і дапагліфлозин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "КСІГДУО ПРОЛОНГ",
+        "ДАГЛІФ® ДУО",
+        "ДАГЛЕТІК ДУО"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/metformin-and-dapagliflozin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "metformin_empagliflozin",
+      "inn": "metformin and empagliflozin",
+      "innUk": "метформін і емпагліфлозин",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "СІНДЖАРДІ®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/metformin-and-empagliflozin",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "metformin_sulfonylurea",
+      "inn": "metformin and sulfonylureas",
+      "innUk": "метформін і похідне сульфонілсечовини",
+      "group": "Діабет: таблетки та ін'єкції",
+      "tradeNames": [
+        "ГЛЮКОВАНС®",
+        "ГЛІБОМЕТ®",
+        "ГЛІБОФОР®",
+        "ГЛІМЕРІЯ-М®",
+        "ДИБІЗИД-М",
+        "ДІАНОРМ-М",
+        "ДУГЛИМАКС®",
+        "ІНСУКОМБ"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C",
+        "CREATININE",
+        "EGFR",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/metformin-and-sulfonylureas",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "insulin_human",
+      "inn": "insulin (human)",
+      "innUk": "інсулін людини",
+      "group": "Діабет: інсуліни",
+      "tradeNames": [
+        "АКТРАПІД® НМ",
+        "ПРОТАФАН® НМ",
+        "МІКСТАРД® НМ",
+        "ГЕНСУЛІН",
+        "ІНСУВІТ®",
+        "ФАРМАСУЛІН®",
+        "ХУМОДАР®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/insulin-human",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "insulin_glargine",
+      "inn": "insulin glargine",
+      "innUk": "інсулін гларгін",
+      "group": "Діабет: інсуліни",
+      "tradeNames": [
+        "ЛАНТУС® СОЛОСТАР®",
+        "ТОЖЕО СОЛОСТАР",
+        "АЙЛАР®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/insulin-glargine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "insulin_detemir",
+      "inn": "insulin detemir",
+      "innUk": "інсулін детемір",
+      "group": "Діабет: інсуліни",
+      "tradeNames": [
+        "ЛЕВЕМІР® ФЛЕКСПЕН®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/insulin-detemir",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "insulin_degludec",
+      "inn": "insulin degludec",
+      "innUk": "інсулін деглюдек",
+      "group": "Діабет: інсуліни",
+      "tradeNames": [
+        "ТРЕСІБА® ФЛЕКСТАЧ®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/insulin-degludec",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "insulin_aspart",
+      "inn": "insulin aspart",
+      "innUk": "інсулін аспарт",
+      "group": "Діабет: інсуліни",
+      "tradeNames": [
+        "НОВОРАПІД® ФЛЕКСПЕН®",
+        "НОВОМІКС® ФЛЕКСПЕН®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/insulin-aspart",
+      "registerSnapshot": "2026-12-02"
+    },
+    {
+      "id": "insulin_glulisine",
+      "inn": "insulin glulisine",
+      "innUk": "інсулін глулізин",
+      "group": "Діабет: інсуліни",
+      "tradeNames": [
+        "ЕПАЙДРА®"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "HBA1C"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/insulin-glulisine",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "estradiol",
+      "inn": "estradiol",
+      "innUk": "естрадіол",
+      "group": "Жіночі статеві гормони",
+      "tradeNames": [
+        "ПРОГІНОВА",
+        "ДИВІГЕЛЬ",
+        "ЕСТРОЖЕЛЬ",
+        "ЕСТРАКЛІН",
+        "ЕСТРАМОН",
+        "ЛЕНЗЕТТО®"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/estradiol",
+      "registerSnapshot": "2026-11-29"
+    },
+    {
+      "id": "dydrogesterone",
+      "inn": "dydrogesterone",
+      "innUk": "дидрогестерон",
+      "group": "Жіночі статеві гормони",
+      "tradeNames": [
+        "ДУФАСТОН®",
+        "ДАНІЄСТА®",
+        "ДИДРОБУН",
+        "ДІДРОЛЮТА",
+        "ДИДРОГЕСТЕРОН"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/dydrogesterone",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "dydrogesterone_estradiol",
+      "inn": "dydrogesterone and estrogen",
+      "innUk": "дидрогестерон і естрадіол",
+      "group": "Жіночі статеві гормони",
+      "tradeNames": [
+        "ФЕМОСТОН® КОНТІ",
+        "ФЕМОСТОН® КОНТІ МІНІ"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/dydrogesterone-and-estrogen",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "progesterone",
+      "inn": "progesterone",
+      "innUk": "прогестерон",
+      "group": "Жіночі статеві гормони",
+      "tradeNames": [
+        "ЛЮТЕІНА",
+        "ІНЖЕСТА®",
+        "КРИНОН®",
+        "ЕНДОМЕТРИН",
+        "ДАРСТІН",
+        "ПРОГИНОРМ",
+        "ПРОЖЕСТОЖЕЛЬ®",
+        "ПРОЛЮТА",
+        "ПРОГЕСТЕРОН"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/progesterone",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "dienogest",
+      "inn": "dienogest",
+      "innUk": "дієногест",
+      "group": "Жіночі статеві гормони",
+      "tradeNames": [
+        "ВІЗАН",
+        "ДІЄМОНО®",
+        "ДАЙНЕЛА",
+        "ДІМЕТРІО",
+        "ЕВАФАКТ",
+        "МАРІТА®",
+        "МІТРЕН",
+        "САВІС",
+        "ВІГЕСТ-КВ",
+        "ДІЄНОГЕСТ",
+        "ДІЄНОГЕСТ ЗЕНТІВА"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/dienogest",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "tibolone",
+      "inn": "tibolone",
+      "innUk": "тиболон",
+      "group": "Жіночі статеві гормони",
+      "tradeNames": [
+        "АЙВІАЛ",
+        "ЕСПА-ТИБОЛ®"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/tibolone",
+      "registerSnapshot": "2026-11-29"
+    },
+    {
+      "id": "drospirenone_ee",
+      "inn": "drospirenone and ethinylestradiol",
+      "innUk": "дроспіренон і етинілестрадіол",
+      "group": "Гормональна контрацепція",
+      "tradeNames": [
+        "ЯРИНА®",
+        "ЯРИНА® ПЛЮС",
+        "ДЖАЗ",
+        "ДЖАЗ ПЛЮС",
+        "МІДІАНА",
+        "ДАРІЛІЯ",
+        "ДЕЛСІЯ",
+        "ДІФЕНДА",
+        "ДРОСПІФЕМ®",
+        "ЖОЗЕГУД®",
+        "ЛІБЕРАТТІ®",
+        "МЕРІЖЕН®",
+        "МІЛАНДА",
+        "ФЕМІНАТІ®",
+        "ВІБІН",
+        "ВІБІН МІНІ",
+        "ВІДОРА",
+        "ВІДОРА МІКРО"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/drospirenone-and-ethinylestradiol",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "levonorgestrel_ee",
+      "inn": "levonorgestrel and ethinylestradiol",
+      "innUk": "левоноргестрел і етинілестрадіол",
+      "group": "Гормональна контрацепція",
+      "tradeNames": [
+        "РИГЕВІДОН",
+        "ТРИ-РЕГОЛ",
+        "ЛЕВЕРЕТ МІНІ",
+        "ЛЕВОМІН®",
+        "ЦЕРІНТА"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/levonorgestrel-and-ethinylestradiol",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "desogestrel",
+      "inn": "desogestrel",
+      "innUk": "дезогестрел",
+      "group": "Гормональна контрацепція",
+      "tradeNames": [
+        "ЛАКТИНЕТ®-РІХТЕР",
+        "ДЕЗИРЕТТ",
+        "ДЕЗОФЕМОНО®"
+      ],
+      "relatedBiomarkers": [],
+      "source": "https://www.drlz.com.ua/mnn/desogestrel",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "cabergoline",
+      "inn": "cabergoline",
+      "innUk": "каберголін",
+      "group": "Пролактин",
+      "tradeNames": [
+        "ДОСТИНЕКС",
+        "АЛАКТИН",
+        "КАБЕРЛАТ®",
+        "КАБЕРЛІН",
+        "КАБЕРГОЛІН"
+      ],
+      "relatedBiomarkers": [
+        "PROLACTIN"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/cabergoline",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "bromocriptine",
+      "inn": "bromocriptine",
+      "innUk": "бромокриптин",
+      "group": "Пролактин",
+      "tradeNames": [
+        "БРОМОКРИПТИН-РІХТЕР",
+        "БРОМКРИПТИН-КВ"
+      ],
+      "relatedBiomarkers": [
+        "PROLACTIN"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/bromocriptine",
+      "registerSnapshot": "2026-11-17"
+    },
+    {
+      "id": "testosterone",
+      "inn": "testosterone",
+      "innUk": "тестостерон",
+      "group": "Чоловічі статеві гормони",
+      "tradeNames": [
+        "АНДРОЖЕЛЬ",
+        "НЕБІДО",
+        "ОМНАДРЕН®"
+      ],
+      "relatedBiomarkers": [
+        "TESTOSTERONE_TOTAL",
+        "HGB",
+        "HCT",
+        "PSA_TOTAL"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/testosterone",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "prednisolone",
+      "inn": "prednisolone",
+      "innUk": "преднізолон",
+      "group": "Глюкокортикоїди",
+      "tradeNames": [
+        "ПРЕДНІЗОЛОН",
+        "ПРЕДНІЗОЛОН-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/prednisolone",
+      "registerSnapshot": "2026-12-18"
+    },
+    {
+      "id": "methylprednisolone",
+      "inn": "methylprednisolone",
+      "innUk": "метилпреднізолон",
+      "group": "Глюкокортикоїди",
+      "tradeNames": [
+        "МЕДРОЛ",
+        "МЕТИПРЕД",
+        "ДЕПО-МЕДРОЛ",
+        "СОЛУ-МЕДРОЛ",
+        "МЕТИЗОЛОН",
+        "МЕТИЛПРЕДНІЗОЛОН",
+        "МЕТИЛПРЕДНІЗОЛОН-ФАРМАК"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/methylprednisolone",
+      "registerSnapshot": "2026-12-18"
+    },
+    {
+      "id": "hydrocortisone",
+      "inn": "hydrocortisone",
+      "innUk": "гідрокортизон",
+      "group": "Глюкокортикоїди",
+      "tradeNames": [
+        "ГІДРОКОРТИЗОН МІБЕ®",
+        "ГІДРОКОРТИЗОН РОМФАРМ",
+        "СОЛУ-КОРТЕФ"
+      ],
+      "relatedBiomarkers": [
+        "GLUCOSE",
+        "POTASSIUM",
+        "SODIUM"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/hydrocortisone",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "allopurinol",
+      "inn": "allopurinol",
+      "innUk": "алопуринол",
+      "group": "Подагра та сечова кислота",
+      "tradeNames": [
+        "МІЛУРИТ®",
+        "АЛОПУРИНОЛ",
+        "АЛОПУРИНОЛ САНДОЗ®",
+        "АЛОПУРИНОЛ-ЗДОРОВ'Я",
+        "АЛОПУРИНОЛ-КВ"
+      ],
+      "relatedBiomarkers": [
+        "URIC_ACID",
+        "CREATININE",
+        "EGFR",
+        "ALT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/allopurinol",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "febuxostat",
+      "inn": "febuxostat",
+      "innUk": "фебуксостат",
+      "group": "Подагра та сечова кислота",
+      "tradeNames": [
+        "АДЕНУРІК®",
+        "ДЕНОФІКС",
+        "ЕФСТАТ",
+        "ЄВРОФЕБ",
+        "ЛІКВЕСТІЯ®",
+        "ПОДАГРАТ",
+        "ПОДАФЕБ",
+        "ФЕБЛОРІКА",
+        "ФЕБУМАКС",
+        "ФОРУР®",
+        "ФЕБУКСОСТАТ"
+      ],
+      "relatedBiomarkers": [
+        "URIC_ACID",
+        "ALT",
+        "AST"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/febuxostat",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "amiodarone",
+      "inn": "amiodarone",
+      "innUk": "аміодарон",
+      "group": "Серцевий ритм",
+      "tradeNames": [
+        "КОРДАРОН®",
+        "АМІОКОРДИН®",
+        "АРИТМІЛ",
+        "РОТАРИТМІЛ",
+        "ОПАКОРДЕН",
+        "КАРДІОДАРОН-ЗДОРОВ'Я",
+        "АМІДАРОН",
+        "АМІОДАРОН",
+        "АМІОДАРОН-ДАРНИЦЯ"
+      ],
+      "relatedBiomarkers": [
+        "TSH",
+        "FT4",
+        "FT3",
+        "ALT",
+        "AST"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/amiodarone",
+      "registerSnapshot": "2026-11-27"
+    },
+    {
+      "id": "digoxin",
+      "inn": "digoxin",
+      "innUk": "дигоксин",
+      "group": "Серцевий ритм",
+      "tradeNames": [
+        "ДИГОКСИН",
+        "ДИГОКСИН-ЗДОРОВ'Я"
+      ],
+      "relatedBiomarkers": [
+        "POTASSIUM",
+        "MAGNESIUM",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/digoxin",
+      "registerSnapshot": "2026-11-27"
+    },
+    {
+      "id": "omeprazole",
+      "inn": "omeprazole",
+      "innUk": "омепразол",
+      "group": "Шлунок і печінка",
+      "tradeNames": [
+        "ОМЕЗ®",
+        "ДІАПРАЗОЛ",
+        "ЕСЕЛАН",
+        "ОМЕЙРА",
+        "ОМЕНАКС®",
+        "ОМЕПРАЗОЛ",
+        "ОМЕПРАЗОЛ-ТЕВА",
+        "ОМЕПРАЗОЛ АНАНТА",
+        "ОМЕПРАЗОЛ АСТРА"
+      ],
+      "relatedBiomarkers": [
+        "MAGNESIUM",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/omeprazole",
+      "registerSnapshot": "2026-11-30"
+    },
+    {
+      "id": "pantoprazole",
+      "inn": "pantoprazole",
+      "innUk": "пантопразол",
+      "group": "Шлунок і печінка",
+      "tradeNames": [
+        "КОНТРОЛОК®",
+        "НОЛЬПАЗА®",
+        "ПАНТАСАН",
+        "ПАНОЦИД",
+        "ЗОЛОПЕНТ®",
+        "ЕСПА-ПРАЗОЛ®",
+        "ЗІГОЗІС",
+        "КОНТРАЦИД",
+        "ПАНГАСТРО®",
+        "ПАНТАМАК",
+        "ПАНТОЗОЛ",
+        "ПАНТОКАР®"
+      ],
+      "relatedBiomarkers": [
+        "MAGNESIUM",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/pantoprazole",
+      "registerSnapshot": "2026-11-30"
+    },
+    {
+      "id": "esomeprazole",
+      "inn": "esomeprazole",
+      "innUk": "езомепразол",
+      "group": "Шлунок і печінка",
+      "tradeNames": [
+        "ЕЗОЛОНГ®",
+        "ЕЗОНЕКСА®",
+        "ДЕСПАЗОЛ",
+        "ЕЗОМАПС",
+        "ЕЗОМЕР",
+        "ЕЗОПРОТЕКТ",
+        "ЕЗОРМА",
+        "ЕЗОМЕПРАЗОЛ",
+        "ЕЗОМЕПРАЗОЛ АНАНТА",
+        "ЕЗОМЕПРАЗОЛ-МБ",
+        "ЕЗОМЕПРАЗОЛ-ФАРМЕКС"
+      ],
+      "relatedBiomarkers": [
+        "MAGNESIUM",
+        "VIT_B12"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/esomeprazole",
+      "registerSnapshot": "2026-11-30"
+    },
+    {
+      "id": "ursodeoxycholic_acid",
+      "inn": "ursodeoxycholic acid",
+      "innUk": "урсодезоксихолева кислота",
+      "group": "Шлунок і печінка",
+      "tradeNames": [
+        "УКРЛІВ®",
+        "УРСОКЕР®",
+        "УРСОЛІВ",
+        "УРСОМАКС",
+        "ГРИНТЕРОЛ®",
+        "УРСІС®",
+        "УРСОВАЛ®",
+        "УРСОГЕН",
+        "УРСОЛІЗИН",
+        "ПМС-УРСОДІОЛ"
+      ],
+      "relatedBiomarkers": [
+        "ALT",
+        "AST",
+        "GGT",
+        "ALP",
+        "BILI_TOTAL"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/ursodeoxycholic-acid",
+      "registerSnapshot": "2026-11-30"
+    },
+    {
+      "id": "alendronic_acid",
+      "inn": "alendronic acid",
+      "innUk": "алендронова кислота",
+      "group": "Кістки",
+      "tradeNames": [
+        "АЛЄНДРА®"
+      ],
+      "relatedBiomarkers": [
+        "CALCIUM",
+        "VIT_D",
+        "CREATININE"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/alendronic-acid",
+      "registerSnapshot": "2026-12-21"
+    },
+    {
+      "id": "methotrexate",
+      "inn": "methotrexate",
+      "innUk": "метотрексат",
+      "group": "Імунодепресанти",
+      "tradeNames": [
+        "МЕТОДЖЕКТ®",
+        "МЕТОТАБ",
+        "МЕТОРТРІТ РОМФАРМ",
+        "МЕТОТРЕКСАТ \"ЕБЕВЕ\"",
+        "МЕТОТРЕКСАТ-ТЕВА"
+      ],
+      "relatedBiomarkers": [
+        "WBC",
+        "NEUT_ABS",
+        "PLT",
+        "HGB",
+        "ALT",
+        "AST",
+        "CREATININE",
+        "EGFR"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/methotrexate",
+      "registerSnapshot": "2026-12-04"
+    },
+    {
+      "id": "carbamazepine",
+      "inn": "carbamazepine",
+      "innUk": "карбамазепін",
+      "group": "Протисудомні",
+      "tradeNames": [
+        "ФІНЛЕПСИН®",
+        "ТЕГРЕТОЛ®",
+        "КАРБАЛЕКС",
+        "ЗЕПТОЛ",
+        "МЕЗАКАР®",
+        "МЕЗАКАР® SR",
+        "КАРБАМАЗЕПІН",
+        "КАРБАМАЗЕПІН-АСТРАФАРМ",
+        "КАРБАМАЗЕПІН-ДАРНИЦЯ",
+        "КАРБАМАЗЕПІН-ЗДОРОВ'Я",
+        "КАРБАМАЗЕПІН-ФС"
+      ],
+      "relatedBiomarkers": [
+        "SODIUM",
+        "ALT",
+        "WBC",
+        "PLT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/carbamazepine",
+      "registerSnapshot": "2026-11-17"
+    },
+    {
+      "id": "valproic_acid",
+      "inn": "valproic acid",
+      "innUk": "вальпроєва кислота",
+      "group": "Протисудомні",
+      "tradeNames": [
+        "ДЕПАКІН®",
+        "ДЕПАКІН ХРОНО®",
+        "ДЕПАКІН® ЕНТЕРІК",
+        "ЕНКОРАТ ХРОНО",
+        "КОНВУЛЕКС",
+        "ВАЛЬПРОКОМ ХРОНО",
+        "ВІНІТЕЛ®"
+      ],
+      "relatedBiomarkers": [
+        "ALT",
+        "AST",
+        "PLT"
+      ],
+      "source": "https://www.drlz.com.ua/mnn/valproic-acid",
+      "registerSnapshot": "2026-11-16"
+    }
+  ]
+}

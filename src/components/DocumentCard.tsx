@@ -14,6 +14,7 @@ export function DocumentCard({ doc }: { doc: MedDocument }) {
       <Thumbnail fileId={doc.fileIds[0]} />
       <span className="min-w-0 flex-1">
         <span className="block break-words text-lg font-bold leading-snug">{doc.title}</span>
+        {!!doc.tags?.length && <span className="block break-words leading-snug">+ {doc.tags.join(', ')}</span>}
         <span className="block text-ink-muted">
           {formatDate(doc.date)} · {uk.kinds[doc.kind]}
         </span>

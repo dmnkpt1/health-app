@@ -88,6 +88,11 @@ export default function DocumentView() {
   return (
     <article className="space-y-5">
       <h1 className="break-words text-2xl font-bold">{doc.title}</h1>
+      {!!doc.tags?.length && (
+        <p className="text-lg" data-testid="doc-tags">
+          <span className="font-semibold">{uk.add.alsoContains}:</span> {doc.tags.join(', ')}
+        </p>
+      )}
       {files.length > 0 && <PageViewer files={files} />}
       <dl className="space-y-3">
         {rows
@@ -113,6 +118,11 @@ export default function DocumentView() {
                   className="block min-h-touch rounded-xl border-2 border-gray-300 p-2 hover:border-brand"
                 >
                   <span className="block font-bold">{displayName(m)}</span>
+                  {(m.lesionLabel || m.context) && (
+                    <span className="block" data-testid="lesion-info">
+                      {[m.lesionLabel, m.context].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
                   <span className="text-lg font-semibold">
                     {formatValue(m.value)}
                     {m.unit ? ` ${m.unit}` : ''}

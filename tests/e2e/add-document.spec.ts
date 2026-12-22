@@ -69,23 +69,39 @@ test.describe('S1 — додати документ', () => {
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1100);
     expect(await img.evaluate((el: HTMLImageElement) => el.naturalHeight)).toBe(800);
     // Читаємо збережені байти напряму з IndexedDB (fetch(blob:) заборонений нашою CSP — і це правильно).
-    const hasExif = await page.evaluate(async () => {
+    // Safari при перекодуванні сам дописує мінімальний EXIF (ColorSpace, розміри), тому перевіряємо
+    // саме те, що важливо: у файлах немає GPS (0x8825) і Orientation (0x0112) з оригіналу.
+    const sensitive = await page.evaluate(async () => {
       const db: IDBDatabase = await new Promise((res, rej) => {
         const r = indexedDB.open('medkartka');
         r.onsuccess = () => res(r.result);
         r.onerror = () => rej(r.error);
       });
-      const files: { blob: Blob }[] = await new Promise((res) => {
+      const files: { blob: Blob | ArrayBuffer }[] = await new Promise((res) => {
         const r = db.transaction('files').objectStore('files').getAll();
         r.onsuccess = () => res(r.result);
       });
       db.close();
-      const texts = await Promise.all(
-        files.map(async (f) => new TextDecoder('latin1').decode(new Uint8Array(await f.blob.arrayBuffer()).subarray(0, 4096))),
-      );
-      return files.length === 2 && texts.some((t) => t.includes('Exif'));
+      const found: number[] = [];
+      for (const f of files) {
+        // Байти лежать як ArrayBuffer (Safari не зберігає Blob в IndexedDB у приватному режимі).
+        const u = new Uint8Array(f.blob instanceof Blob ? await f.blob.arrayBuffer() : f.blob);
+        for (let i = 2; i + 4 < u.length && u[i] === 0xff && u[i + 1] !== 0xda; ) {
+          const len = (u[i + 2]! << 8) | u[i + 3]!;
+          if (u[i + 1] === 0xe1 && String.fromCharCode(...u.subarray(i + 4, i + 8)) === 'Exif') {
+            const t = i + 10; // початок TIFF-заголовка
+            const le = u[t] === 0x49;
+            const r16 = (o: number) => (le ? u[o]! | (u[o + 1]! << 8) : (u[o]! << 8) | u[o + 1]!);
+            const r32 = (o: number) => (le ? r16(o) | (r16(o + 2) << 16) : (r16(o) << 16) | r16(o + 2));
+            const ifd0 = t + r32(t + 4);
+            for (let k = 0; k < r16(ifd0); k++) found.push(r16(ifd0 + 2 + k * 12));
+          }
+          i += 2 + len;
+        }
+      }
+      return { count: files.length, tags: found.filter((tag) => tag === 0x8825 || tag === 0x0112) };
     });
-    expect(hasExif).toBe(false);
+    expect(sensitive).toEqual({ count: 2, tags: [] });
   });
 
   test('PDF зберігається як є, сторінки рендеряться через pdf.js', async ({ page }) => {
@@ -144,7 +160,7 @@ test.describe('S1 — додати документ', () => {
     await addDocument(page, { files: ['page-1.jpg'], title: 'Перший', institution: 'Тест-Лаб' });
     await page.goto('./#/add');
     await page.getByRole('button', { name: 'УЗД / МРТ / рентген', exact: true }).click();
-    await page.getByRole('button', { name: 'УЗД щитовидної залози' }).click();
+    await page.getByRole('group', { name: 'Підказки' }).getByRole('button', { name: 'УЗД щитовидної залози' }).click();
     await expect(page.getByLabel('Назва')).toHaveValue('УЗД щитовидної залози');
     await expect(page.getByRole('button', { name: 'Щитовидка', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('datalist#institutions option[value="Тест-Лаб"]')).toHaveCount(1);

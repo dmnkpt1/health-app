@@ -2,6 +2,7 @@ import type { DocumentKind, MedDocument } from '@/db/types';
 import { TITLE_ALIASES, WORD_VARIANTS } from '@/data/documentAliases';
 import { uk } from '@/i18n/uk';
 import { normalizeText } from './text';
+import { documentAreas } from './documentAreas';
 
 export interface DocumentFilter {
   query?: string;
@@ -31,12 +32,14 @@ function titleAliases(title: string): string[] {
 
 /**
  * Текст, у якому шукаємо: назва, заклад, лікар, нотатки, резюме (SPEC §5, «Документи»),
- * назви зон тіла («Щитовидка») і синоніми назви («ЗАК» для «Загальний аналіз крові»).
+ * назви зон тіла («Щитовидка»), теги — інші аналізи на бланку — і синоніми назви та тегів
+ * («ЗАК» для «Загальний аналіз крові»).
  */
 function haystack(d: MedDocument): string {
-  const areas = d.bodyAreas.map((a) => (uk.bodyAreas as Record<string, string>)[a]).filter(Boolean);
-  const text = [d.title, d.institution, d.doctor, d.notes, d.summary, ...areas].filter(Boolean).join(' ');
-  return [normalizeForSearch(text), ...titleAliases(d.title)].join(' ');
+  const areas = documentAreas(d).map((a) => (uk.bodyAreas as Record<string, string>)[a]).filter(Boolean);
+  const tags = d.tags ?? [];
+  const text = [d.title, ...tags, d.institution, d.doctor, d.notes, d.summary, ...areas].filter(Boolean).join(' ');
+  return [normalizeForSearch(text), ...[d.title, ...tags].flatMap(titleAliases)].join(' ');
 }
 
 /**
@@ -71,7 +74,7 @@ export function filterDocuments(docs: MedDocument[], f: DocumentFilter): MedDocu
   return docs.filter(
     (d) =>
       (!f.kind || d.kind === f.kind) &&
-      (!f.bodyArea || d.bodyAreas.includes(f.bodyArea)) &&
+      (!f.bodyArea || documentAreas(d).includes(f.bodyArea)) &&
       (!f.query || matchesQuery(d, f.query)),
   );
 }

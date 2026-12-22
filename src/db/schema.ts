@@ -11,7 +11,22 @@ import type {
 } from './types';
 
 export const DB_NAME = 'medkartka';
-export const SCHEMA_VERSION = 2;
+
+/** Теги без порожніх і повторів (без урахування регістру), у порядку введення. */
+export function normalizeTags(tags: unknown): string[] {
+  if (!Array.isArray(tags)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const t of tags) {
+    if (typeof t !== 'string') continue;
+    const v = t.replace(/\s+/g, ' ').trim();
+    if (!v || seen.has(v.toLowerCase())) continue;
+    seen.add(v.toLowerCase());
+    out.push(v);
+  }
+  return out;
+}
+export const SCHEMA_VERSION = 3;
 
 export class HealthDB extends Dexie {
   profiles!: Table<Profile, string>;
@@ -50,8 +65,24 @@ export class HealthDB extends Dexie {
             }
           }),
       );
+    // Версія 3 — MedDocument.tags (кілька аналізів на одному бланку). Dexie виконує міграції
+    // по черзі: база версії 1 проходить спершу upgrade версії 2, потім 3.
+    // Індексу немає: пошук і теми фільтрують документи профілю в памʼяті.
+    this.version(3)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table<MedDocument, string>('documents')
+          .toCollection()
+          .modify((d) => {
+            const tags = normalizeTags(d.tags);
+            if (tags.length) d.tags = tags;
+            else delete d.tags;
+          }),
+      );
     // Файли: індекси не змінюються, тож окрема версія схеми не потрібна: ArrayBuffer → Blob при читанні,
-    // старі записи з Blob проходять без змін.
+    // старі записи з Blob проходять без змін. Хук — після ВСІХ version(): кожен .stores() створює
+    // нові обʼєкти таблиць, і хук, доданий раніше, губиться.
     this.files.hook('reading', (f) => fromRecord(f as unknown as StoredFileRecord));
   }
 

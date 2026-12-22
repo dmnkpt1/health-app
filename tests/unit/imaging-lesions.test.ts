@@ -52,7 +52,7 @@ describe('Dexie: міграція 1 → 2 (lesionLabel, context)', () => {
 
     const db = new HealthDB(NAME);
     await db.open();
-    expect(db.verno).toBe(2);
+    expect(db.verno).toBe(3); // далі ще версія 3 (MedDocument.tags)
     expect(await db.profiles.count()).toBe(1);
     const a = await db.measurements.get('a');
     expect(a).toMatchObject({ value: 5.1, biomarkerCode: 'THYROID_VOL_R' });

@@ -1,0 +1,17 @@
+{
+  "id": "msg_fake_0004",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "max_tokens",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"measurements\":[{\"rawName\":\"Гемогл"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3000,
+    "output_tokens": 16000
+  }
+}

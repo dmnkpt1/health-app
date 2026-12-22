@@ -74,6 +74,11 @@ export default function BiomarkerView() {
             return (
               <li key={p.id} className="space-y-1 rounded-xl border-2 border-gray-300 p-3" data-testid="history-row">
                 <p className="font-bold">{formatDate(p.date)}</p>
+                {(p.lesionLabel || p.context) && (
+                  <p className="font-semibold" data-testid="lesion-info">
+                    {[p.lesionLabel, p.context].filter(Boolean).join(' · ')}
+                  </p>
+                )}
                 <p className="text-lg">
                   <strong>
                     {formatValue(p.value)}

@@ -14,7 +14,7 @@ export async function documentMeasurements(documentId: string): Promise<Measurem
 
 export type MeasurementDraft = Pick<
   Measurement,
-  'biomarkerCode' | 'rawName' | 'value' | 'unit' | 'refLow' | 'refHigh' | 'refText'
+  'biomarkerCode' | 'rawName' | 'value' | 'unit' | 'refLow' | 'refHigh' | 'refText' | 'lesionLabel' | 'context'
 > & { id?: string; flag?: Measurement['flag']; source?: Measurement['source'] };
 
 /**
@@ -33,6 +33,8 @@ export async function replaceDocumentMeasurements(doc: MedDocument, drafts: Meas
     refLow: d.refLow,
     refHigh: d.refHigh,
     refText: d.refText?.trim() || undefined,
+    lesionLabel: d.lesionLabel?.trim() || undefined,
+    context: d.context?.trim() || undefined,
     date: doc.date,
     flag: computeFlag(d.value, d.refLow, d.refHigh, d.flag),
     source: d.source ?? 'manual',

@@ -3,29 +3,20 @@
   "type": "message",
   "role": "assistant",
   "model": "claude-haiku-5-5",
-  "stop_reason": "tool_use",
+  "stop_reason": "end_turn",
   "content": [
-    { "type": "text", "text": "Записую результат." },
     {
-      "type": "tool_use",
-      "id": "toolu_fake_0001",
-      "name": "record_lab_result",
-      "input": {
-        "documentKind": "lab",
-        "title": "Гормони щитовидної залози",
-        "date": "2026-05-03",
-        "institution": "Лабораторія «Тест-Лаб» (вигадана)",
-        "summary": "Аналіз крові на гормони щитовидної залози та феритин.",
-        "measurements": [
-          { "rawName": "TТГ", "value": 2.1, "unit": "мМО/л", "refLow": 0.4, "refHigh": 4.0, "confidence": "high" },
-          { "rawName": "Т4 вільний", "value": "14,2", "unit": "пмоль/л", "refLow": 10, "refHigh": 22, "confidence": "high" },
-          { "rawName": "Феритинн", "value": 12, "unit": "нг/мл", "refLow": 13, "refHigh": 150, "flag": "L", "confidence": "high" },
-          { "rawName": "Антитіла до чогось", "value": "негативно", "refText": "негативно", "confidence": "low" },
-          { "rawName": "", "value": 5, "confidence": "high" }
-        ],
-        "warnings": ["Нижній рядок таблиці нечитабельний."]
-      }
+      "type": "thinking",
+      "thinking": "",
+      "signature": "fake-signature"
+    },
+    {
+      "type": "text",
+      "text": "{\"documentKind\":\"lab\",\"title\":\"Гормони щитовидної залози\",\"date\":\"2026-05-03\",\"institution\":\"Лабораторія «Тест-Лаб» (вигадана)\",\"summary\":\"Аналіз крові на гормони щитовидної залози та феритин.\",\"measurements\":[{\"rawName\":\"TТГ\",\"value\":2.1,\"unit\":\"мМО/л\",\"refLow\":0.4,\"refHigh\":4,\"confidence\":\"high\"},{\"rawName\":\"Т4 вільний\",\"value\":\"14,2\",\"unit\":\"пмоль/л\",\"refLow\":10,\"refHigh\":22,\"confidence\":\"high\"},{\"rawName\":\"Феритинн\",\"value\":12,\"unit\":\"нг/мл\",\"refLow\":13,\"refHigh\":150,\"flag\":\"L\",\"confidence\":\"high\"},{\"rawName\":\"Антитіла до чогось\",\"value\":\"негативно\",\"refText\":\"негативно\",\"confidence\":\"low\"},{\"rawName\":\"\",\"value\":5,\"confidence\":\"high\"}],\"warnings\":[\"Нижній рядок таблиці нечитабельний.\"]}"
     }
   ],
-  "usage": { "input_tokens": 1500, "output_tokens": 300 }
+  "usage": {
+    "input_tokens": 1500,
+    "output_tokens": 300
+  }
 }

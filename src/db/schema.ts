@@ -7,6 +7,7 @@ import type {
   Reminder,
   Setting,
   StoredFile,
+  StoredFileRecord,
 } from './types';
 
 export const DB_NAME = 'medkartka';
@@ -15,7 +16,7 @@ export const SCHEMA_VERSION = 2;
 export class HealthDB extends Dexie {
   profiles!: Table<Profile, string>;
   documents!: Table<MedDocument, string>;
-  files!: Table<StoredFile, string>;
+  files!: Table<StoredFile, string, StoredFileRecord>;
   measurements!: Table<Measurement, string>;
   events!: Table<HealthEvent, string>;
   reminders!: Table<Reminder, string>;
@@ -49,6 +50,9 @@ export class HealthDB extends Dexie {
             }
           }),
       );
+    // Файли: індекси не змінюються, тож окрема версія схеми не потрібна: ArrayBuffer → Blob при читанні,
+    // старі записи з Blob проходять без змін.
+    this.files.hook('reading', (f) => fromRecord(f as unknown as StoredFileRecord));
   }
 
   get allTables() {
@@ -65,3 +69,25 @@ export class HealthDB extends Dexie {
 }
 
 export const db = new HealthDB();
+
+const asBlob = (v: ArrayBuffer | Blob, type: string): Blob => (v instanceof Blob ? v : new Blob([v], { type }));
+
+export function fromRecord(r: StoredFileRecord): StoredFile {
+  return {
+    ...r,
+    blob: asBlob(r.blob, r.mime),
+    thumbnail: r.thumbnail === undefined ? undefined : asBlob(r.thumbnail, 'image/jpeg'),
+  };
+}
+
+/**
+ * StoredFile → запис для IndexedDB. Асинхронне (Blob.arrayBuffer), тож викликати ДО транзакції:
+ * чекати не-IndexedDB проміси всередині транзакції не можна — вона закомітиться передчасно.
+ */
+export async function toRecord(f: StoredFile): Promise<StoredFileRecord> {
+  return {
+    ...f,
+    blob: await f.blob.arrayBuffer(),
+    thumbnail: f.thumbnail ? await f.thumbnail.arrayBuffer() : undefined,
+  };
+}

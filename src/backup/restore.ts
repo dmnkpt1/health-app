@@ -1,5 +1,5 @@
 import { db } from '@/db/schema';
-import type { StoredFile } from '@/db/types';
+import type { StoredFileRecord } from '@/db/types';
 import { parseArchive, type ArchiveContents } from './archive';
 import { base64ToBytes } from './base64';
 import { decrypt, deriveKey } from './crypto';
@@ -38,14 +38,12 @@ export async function openBackup(bytes: Uint8Array, password: string): Promise<O
  * Локальний apiKey (його немає в копії) зберігається.
  */
 export async function applyRestore(b: OpenedBackup): Promise<void> {
-  const files: StoredFile[] = b.data.files.map(({ hasThumbnail, ...meta }) => {
+  // Байти з архіву пишемо як ArrayBuffer (Safari не зберігає Blob в IndexedDB у приватному режимі).
+  const own = (u: Uint8Array): ArrayBuffer => u.slice().buffer as ArrayBuffer;
+  const files: StoredFileRecord[] = b.data.files.map(({ hasThumbnail, ...meta }) => {
     const bytes = b.files.get(meta.id)!;
     const thumb = hasThumbnail ? b.thumbnails.get(meta.id) : undefined;
-    return {
-      ...meta,
-      blob: new Blob([bytes], { type: meta.mime }),
-      thumbnail: thumb ? new Blob([thumb], { type: 'image/jpeg' }) : undefined,
-    };
+    return { ...meta, blob: own(bytes), thumbnail: thumb ? own(thumb) : undefined };
   });
 
   await db.transaction('rw', db.allTables, async () => {

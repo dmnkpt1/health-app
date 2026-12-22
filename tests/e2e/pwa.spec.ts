@@ -74,7 +74,8 @@ test('share target: файли з «Поділитися» відкривают�
   await expect(page.getByTestId('page-preview')).toHaveCount(1, { timeout: 20_000 });
 });
 
-test('Chrome вважає застосунок встановлюваним (замість PWA-категорії Lighthouse, якої немає в v12)', async ({ page }) => {
+test('Chrome вважає застосунок встановлюваним (замість PWA-категорії Lighthouse, якої немає в v12)', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'CDP є лише в Chromium; на iPhone встановлення — «На початковий екран», перевіряється вручну');
   await page.goto('./');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();

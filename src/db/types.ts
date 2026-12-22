@@ -42,6 +42,16 @@ export interface StoredFile {
   bytes: number;
 }
 
+/**
+ * Як StoredFile лежить в IndexedDB. Safari не зберігає Blob в IndexedDB у приватному режимі
+ * (і в Playwright WebKit): транзакція обривається. Тому байти пишемо як ArrayBuffer; записи,
+ * збережені раніше як Blob, читаються як і раніше (див. хук 'reading' у schema.ts).
+ */
+export type StoredFileRecord = Omit<StoredFile, 'blob' | 'thumbnail'> & {
+  blob: ArrayBuffer | Blob;
+  thumbnail?: ArrayBuffer | Blob;
+};
+
 export interface Measurement {
   id: ID;
   profileId: ID;

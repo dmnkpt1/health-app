@@ -44,6 +44,8 @@ describe('search', () => {
     expect(filterDocuments(docs, { kind: 'lab' })).toEqual([lab]);
     expect(filterDocuments(docs, { bodyArea: 'blood' })).toEqual([lab]);
     expect(filterDocuments(docs, { bodyArea: 'thyroid' })).toHaveLength(2);
-    expect(filterDocuments(docs, { query: 'щит', kind: 'lab' })).toEqual([]);
+    expect(filterDocuments(docs, { query: 'узд', kind: 'lab' })).toEqual([]);
+    // «щит» знаходить і аналіз ТТГ — за зоною тіла «Щитовидка».
+    expect(filterDocuments(docs, { query: 'щит', kind: 'lab' })).toEqual([lab]);
   });
 });

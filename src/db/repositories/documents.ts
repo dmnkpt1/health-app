@@ -1,4 +1,4 @@
-import { db } from '../schema';
+import { db, normalizeTags, toRecord } from '../schema';
 import { newId, nowIso } from '../ids';
 import type { FileMime, MedDocument, StoredFile } from '../types';
 
@@ -32,12 +32,14 @@ export async function createDocument(input: DocumentInput, files: PreparedFile[]
     doctor: input.doctor?.trim() || undefined,
     summary: input.summary?.trim() || undefined,
     notes: input.notes?.trim() || undefined,
+    tags: normalizeTags(input.tags).length ? normalizeTags(input.tags) : undefined,
     fileIds: stored.map((s) => s.id),
     createdAt: now,
     updatedAt: now,
   };
+  const records = await Promise.all(stored.map(toRecord));
   await db.transaction('rw', db.documents, db.files, async () => {
-    await db.files.bulkAdd(stored);
+    await db.files.bulkAdd(records);
     await db.documents.add(doc);
   });
   return doc;
@@ -49,6 +51,10 @@ export async function updateDocument(id: string, patch: Partial<DocumentInput>):
     if (key in patch) clean[key] = patch[key]?.trim() || undefined;
   }
   if (patch.title !== undefined) clean.title = patch.title.trim();
+  if ('tags' in patch) {
+    const tags = normalizeTags(patch.tags);
+    clean.tags = tags.length ? tags : undefined;
+  }
   // Дата показників = дата документа, тож змінюємо їх разом в одній транзакції.
   await db.transaction('rw', db.documents, db.measurements, async () => {
     await db.documents.update(id, clean);

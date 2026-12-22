@@ -37,7 +37,8 @@ export default defineConfig({
       injectRegister: false,
       manifestFilename: 'manifest.webmanifest',
       injectManifest: {
-        globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico}'],
+        // json — словник ліків, що вантажиться окремо від бандла (src/data/medications.ts).
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,json}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
       },
       manifest: {

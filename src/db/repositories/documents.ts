@@ -1,4 +1,4 @@
-import { db, normalizeTags } from '../schema';
+import { db, normalizeTags, toRecord } from '../schema';
 import { newId, nowIso } from '../ids';
 import type { FileMime, MedDocument, StoredFile } from '../types';
 
@@ -37,8 +37,9 @@ export async function createDocument(input: DocumentInput, files: PreparedFile[]
     createdAt: now,
     updatedAt: now,
   };
+  const records = await Promise.all(stored.map(toRecord));
   await db.transaction('rw', db.documents, db.files, async () => {
-    await db.files.bulkAdd(stored);
+    await db.files.bulkAdd(records);
     await db.documents.add(doc);
   });
   return doc;

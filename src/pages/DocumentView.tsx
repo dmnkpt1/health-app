@@ -118,6 +118,11 @@ export default function DocumentView() {
                   className="block min-h-touch rounded-xl border-2 border-gray-300 p-2 hover:border-brand"
                 >
                   <span className="block font-bold">{displayName(m)}</span>
+                  {(m.lesionLabel || m.context) && (
+                    <span className="block" data-testid="lesion-info">
+                      {[m.lesionLabel, m.context].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
                   <span className="text-lg font-semibold">
                     {formatValue(m.value)}
                     {m.unit ? ` ${m.unit}` : ''}

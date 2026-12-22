@@ -7,6 +7,7 @@ import type {
   Reminder,
   Setting,
   StoredFile,
+  StoredFileRecord,
 } from './types';
 
 export const DB_NAME = 'medkartka';
@@ -30,7 +31,7 @@ export const SCHEMA_VERSION = 3;
 export class HealthDB extends Dexie {
   profiles!: Table<Profile, string>;
   documents!: Table<MedDocument, string>;
-  files!: Table<StoredFile, string>;
+  files!: Table<StoredFile, string, StoredFileRecord>;
   measurements!: Table<Measurement, string>;
   events!: Table<HealthEvent, string>;
   reminders!: Table<Reminder, string>;
@@ -49,9 +50,23 @@ export class HealthDB extends Dexie {
       reminders: 'id, profileId, nextDue',
       settings: 'key',
     });
-    // Версія 3 — MedDocument.tags (кілька аналізів на одному бланку). Номер 2 зайнятий гілкою
-    // imaging-lesions (Measurement.lesionLabel): Dexie дозволяє пропуски у версіях, тож після
-    // обʼєднання гілок обидві міграції працюють у правильному порядку.
+    // Версія 2 — необовʼязкові Measurement.lesionLabel і context (docs/research/ultrasound-params.md,
+    // знахідки 1 і 3). Індексів не додаємо: фільтр за міткою робиться в памʼяті в межах одного показника.
+    // Міграція лише прибирає порожні рядки, якщо такі зʼявились у записах з резервної копії.
+    this.version(2)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table<Measurement, string>('measurements')
+          .toCollection()
+          .modify((m) => {
+            for (const k of ['lesionLabel', 'context'] as const) {
+              if (k in m && !m[k]?.trim()) delete m[k];
+            }
+          }),
+      );
+    // Версія 3 — MedDocument.tags (кілька аналізів на одному бланку). Dexie виконує міграції
+    // по черзі: база версії 1 проходить спершу upgrade версії 2, потім 3.
     // Індексу немає: пошук і теми фільтрують документи профілю в памʼяті.
     this.version(3)
       .stores({})
@@ -65,6 +80,10 @@ export class HealthDB extends Dexie {
             else delete d.tags;
           }),
       );
+    // Файли: індекси не змінюються, тож окрема версія схеми не потрібна: ArrayBuffer → Blob при читанні,
+    // старі записи з Blob проходять без змін. Хук — після ВСІХ version(): кожен .stores() створює
+    // нові обʼєкти таблиць, і хук, доданий раніше, губиться.
+    this.files.hook('reading', (f) => fromRecord(f as unknown as StoredFileRecord));
   }
 
   get allTables() {
@@ -81,3 +100,25 @@ export class HealthDB extends Dexie {
 }
 
 export const db = new HealthDB();
+
+const asBlob = (v: ArrayBuffer | Blob, type: string): Blob => (v instanceof Blob ? v : new Blob([v], { type }));
+
+export function fromRecord(r: StoredFileRecord): StoredFile {
+  return {
+    ...r,
+    blob: asBlob(r.blob, r.mime),
+    thumbnail: r.thumbnail === undefined ? undefined : asBlob(r.thumbnail, 'image/jpeg'),
+  };
+}
+
+/**
+ * StoredFile → запис для IndexedDB. Асинхронне (Blob.arrayBuffer), тож викликати ДО транзакції:
+ * чекати не-IndexedDB проміси всередині транзакції не можна — вона закомітиться передчасно.
+ */
+export async function toRecord(f: StoredFile): Promise<StoredFileRecord> {
+  return {
+    ...f,
+    blob: await f.blob.arrayBuffer(),
+    thumbnail: f.thumbnail ? await f.thumbnail.arrayBuffer() : undefined,
+  };
+}

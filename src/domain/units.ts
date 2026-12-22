@@ -8,6 +8,9 @@ import type { Biomarker } from '@/data/biomarkers';
 export function normalizeUnit(unit: string): string {
   let u = unit.trim().toLowerCase().replace(/\s+/g, '');
   u = u
+    // «×10⁹/л», «x10^9/l», «х10*9/л» (кирилична «х») і «10⁹/л» — одне й те саме.
+    .replace(/^[×xх*·](?=10)/, '')
+    .replace(/^тис\.?\//, '10^3/')
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)))
     .replace(/10[\^*x×]?(\d+)/g, '10^$1')
     .replace(/[µμ]/g, 'мк')
@@ -31,7 +34,7 @@ export function normalizeUnit(unit: string): string {
     [/mm\/h/g, 'мм/год'],
     [/мм\/ч$/g, 'мм/год'],
     [/(^|\/)g(?=\/|$)/g, '$1г'],
-    [/(^|\/)l$/g, '$1л'],
+    [/(^|\/|мк)l$/g, '$1л'],
     [/(^|\/)u(?=\/|$)/g, '$1од'],
     [/ммод/g, 'ммо'],
   ];

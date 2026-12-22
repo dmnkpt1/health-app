@@ -1,4 +1,4 @@
-import { addDocument, addMeasurements, expect, onboard, test } from './fixtures';
+import { addDocument, addMeasurements, expect, onboard, saveFile, test } from './fixtures';
 
 test('S4 — внести показники вручну: пошук «ферит» і «ferritin», кома = крапка, прапорець з норми бланка', async ({ page }) => {
   await onboard(page);
@@ -102,11 +102,10 @@ test('S6 — від відкриття застосунку до екрана «
   await expect(page.getByRole('heading', { name: 'Документи' })).toBeVisible();
   await expect(page.getByTestId('document-card')).toHaveCount(2);
 
-  const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Зберегти PDF' }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^medkartka-Щитовидка-\d{4}-\d{2}-\d{2}\.pdf$/);
-  const buf = await (await import('node:fs/promises')).readFile((await download.path())!);
+  const file = await saveFile(page, () => page.getByRole('button', { name: 'Зберегти PDF' }).click());
+  expect(file.name).toMatch(/^medkartka-Щитовидка-\d{4}-\d{2}-\d{2}\.pdf$/);
+  if (file.via === 'share') expect(file.type).toBe('application/pdf');
+  const buf = file.bytes;
   expect(buf.subarray(0, 5).toString()).toBe('%PDF-');
   const pages = (buf.toString('latin1').match(/\/Type \/Page\b/g) ?? []).length;
   expect(pages).toBeGreaterThanOrEqual(1);

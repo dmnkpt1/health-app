@@ -30,6 +30,9 @@ export interface Row {
   /** Назва як на бланку (для розпізнаних рядків) — зберігається в rawName. */
   origName?: string;
   confidence?: 'high' | 'medium' | 'low';
+  /** Імеджинг: мітка утворення і умови виміру (необовʼязкові). */
+  lesionLabel?: string;
+  context?: string;
 }
 
 export const emptyRow = (): Row => ({ key: crypto.randomUUID(), name: '', value: '', unit: '', refLow: '', refHigh: '', refText: '' });
@@ -55,6 +58,8 @@ export function rowToDraft(r: Row): MeasurementDraft {
     refText: r.refText.trim() || undefined,
     flag: r.flag,
     source: r.source,
+    lesionLabel: r.lesionLabel?.trim() || undefined,
+    context: r.context?.trim() || undefined,
   };
 }
 
@@ -89,6 +94,8 @@ export default function MeasurementsForm() {
               refText: m.refText ?? '',
               flag: m.flag,
               source: m.source,
+              lesionLabel: m.lesionLabel,
+              context: m.context,
             }))
           : [emptyRow()],
       );
@@ -191,6 +198,8 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
   const choose = (b: Biomarker) =>
     onChange({ code: b.code, name: b.names.uk, unit: row.unit || b.canonicalUnit || '' });
   const imaging = imagingOptions(imagingAreas, row);
+  // Мітку утворення й умови виміру показуємо лише для УЗД / МРТ: в аналізах крові вони зайві.
+  const showImagingDetails = !!imagingAreas || biomarker?.category === 'imaging' || !!row.lesionLabel || !!row.context;
 
   return (
     <li
@@ -334,6 +343,36 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
           onChange={(e) => onChange({ refText: e.target.value })}
         />
       </div>
+      {showImagingDetails && (
+        <>
+          <div className="space-y-1">
+            <label htmlFor={`${uid}-lesion`} className="block font-semibold">
+              {uk.imaging.lesionLabel} <span className="font-normal text-ink-muted">({uk.common.optional})</span>
+            </label>
+            <Input
+              id={`${uid}-lesion`}
+              value={row.lesionLabel ?? ''}
+              placeholder={uk.imaging.lesionPlaceholder}
+              aria-describedby={`${uid}-lesion-hint`}
+              onChange={(e) => onChange({ lesionLabel: e.target.value })}
+            />
+            <p id={`${uid}-lesion-hint`} className="text-ink-muted">
+              {uk.imaging.lesionHint}
+            </p>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor={`${uid}-context`} className="block font-semibold">
+              {uk.imaging.context} <span className="font-normal text-ink-muted">({uk.common.optional})</span>
+            </label>
+            <Input
+              id={`${uid}-context`}
+              value={row.context ?? ''}
+              placeholder={uk.imaging.contextPlaceholder}
+              onChange={(e) => onChange({ context: e.target.value })}
+            />
+          </div>
+        </>
+      )}
     </li>
   );
 }

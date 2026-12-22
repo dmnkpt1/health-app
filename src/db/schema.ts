@@ -11,7 +11,7 @@ import type {
 } from './types';
 
 export const DB_NAME = 'medkartka';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export class HealthDB extends Dexie {
   profiles!: Table<Profile, string>;
@@ -35,7 +35,22 @@ export class HealthDB extends Dexie {
       reminders: 'id, profileId, nextDue',
       settings: 'key',
     });
-    // Індекси не змінюються, тож нова версія схеми не потрібна: ArrayBuffer → Blob при читанні,
+    // Версія 2 — необовʼязкові Measurement.lesionLabel і context (docs/research/ultrasound-params.md,
+    // знахідки 1 і 3). Індексів не додаємо: фільтр за міткою робиться в памʼяті в межах одного показника.
+    // Міграція лише прибирає порожні рядки, якщо такі зʼявились у записах з резервної копії.
+    this.version(2)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table<Measurement, string>('measurements')
+          .toCollection()
+          .modify((m) => {
+            for (const k of ['lesionLabel', 'context'] as const) {
+              if (k in m && !m[k]?.trim()) delete m[k];
+            }
+          }),
+      );
+    // Файли: індекси не змінюються, тож окрема версія схеми не потрібна: ArrayBuffer → Blob при читанні,
     // старі записи з Blob проходять без змін.
     this.files.hook('reading', (f) => fromRecord(f as unknown as StoredFileRecord));
   }

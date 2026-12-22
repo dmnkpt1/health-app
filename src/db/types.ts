@@ -67,6 +67,13 @@ export interface Measurement {
   flag?: 'L' | 'N' | 'H';
   source: 'manual' | 'extracted';
   verified: boolean;
+  /**
+   * Мітка утворення для імеджингу: «Вузол 1, права частка». Розміри різних вузлів одного
+   * документа мають той самий biomarkerCode, тож динаміку будуємо окремо для кожної мітки.
+   */
+  lesionLabel?: string;
+  /** Умови виміру: «день циклу 7», «після сечовипускання». */
+  context?: string;
 }
 
 export type EventType = 'medication' | 'diagnosis' | 'procedure' | 'lifestyle' | 'note';

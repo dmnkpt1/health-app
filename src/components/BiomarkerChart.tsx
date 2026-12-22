@@ -1,9 +1,29 @@
 import { CartesianGrid, ComposedChart, Line, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import type { Point, RefSegment } from '@/domain/series';
+import { splitByLesion, type Point, type RefSegment } from '@/domain/series';
+import { uk } from '@/i18n/uk';
 import { formatDate } from '@/domain/dates';
 import { formatNumber } from '@/domain/numbers';
 
 const DAY = 86_400_000;
+
+// Лінії утворень відрізняються і кольором, і штрихом, і формою точки — не лише кольором (WCAG 1.4.1).
+// Усі кольори мають контраст ≥ 4.5:1 на білому.
+const LINE_STYLES = [
+  { color: '#0f5f8c', dash: undefined, shape: 'circle' },
+  { color: '#8a3b00', dash: '10 5', shape: 'square' },
+  { color: '#5b2a86', dash: '3 4', shape: 'diamond' },
+  { color: '#3d3d3d', dash: '14 4 3 4', shape: 'triangle' },
+] as const;
+type Shape = (typeof LINE_STYLES)[number]['shape'];
+
+function Marker({ cx, cy, shape, fill, testId }: { cx: number; cy: number; shape: Shape; fill: string; testId?: string }) {
+  const r = 7;
+  const common = { fill, stroke: '#fff', strokeWidth: 2, 'data-testid': testId };
+  if (shape === 'square') return <rect x={cx - r} y={cy - r} width={r * 2} height={r * 2} {...common} />;
+  if (shape === 'diamond') return <polygon points={`${cx},${cy - r - 1} ${cx + r + 1},${cy} ${cx},${cy + r + 1} ${cx - r - 1},${cy}`} {...common} />;
+  if (shape === 'triangle') return <polygon points={`${cx},${cy - r - 1} ${cx + r + 1},${cy + r} ${cx - r - 1},${cy + r}`} {...common} />;
+  return <circle cx={cx} cy={cy} r={r} {...common} />;
+}
 
 export interface ChartBand {
   x1?: number;
@@ -39,10 +59,19 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
   const span = Math.max(...ts) - Math.min(...ts);
   const pad = Math.max(span * 0.08, 20 * DAY);
   const domain: [number, number] = [Math.min(...ts) - pad, Math.max(...ts) + pad];
+  // Кілька утворень (вузол 1, вузол 2…) — окрема лінія на кожне. Рядок даних має значення
+  // лише у «своїй» колонці s0/s1…, а connectNulls зʼєднує точки однієї лінії через чужі дати.
+  const lesions = splitByLesion(data);
+  const multi = lesions.length > 1;
+  const lineOf = new Map(lesions.flatMap((l, i) => l.points.map((p) => [p.id, i] as const)));
+  const rows = multi ? data.map((p) => ({ ...p, [`s${lineOf.get(p.id)}`]: p.y })) : data;
+  const lines = multi
+    ? lesions.map((l, i) => ({ key: `s${i}`, name: l.label ?? uk.imaging.unlabeled, style: LINE_STYLES[i % LINE_STYLES.length]! }))
+    : [{ key: 'y', name: '', style: LINE_STYLES[0] }];
   return (
     <figure role="img" aria-label={label} className="rounded-xl border-2 border-gray-300 p-2" data-testid="biomarker-chart">
       <ResponsiveContainer width="100%" height={height}>
-        <ComposedChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: 0 }}>
+        <ComposedChart data={rows} margin={{ top: 12, right: 12, bottom: 4, left: 0 }}>
           <CartesianGrid stroke="#e5e5e5" />
           <XAxis
             dataKey="t"
@@ -112,33 +141,49 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
           })}
           <Tooltip
             labelFormatter={(t: number) => formatDate(new Date(t).toISOString())}
-            formatter={(v: number) => [`${formatNumber(v, 2)} ${unit}`, '']}
+            formatter={(v: number, name: string) => [`${formatNumber(v, 2)} ${unit}`, multi ? name : '']}
           />
-          <Line
-            // Пряма між точками: згладжена крива «вигадувала» б проміжні значення.
-            type="linear"
-            dataKey="y"
-            stroke="#0f5f8c"
-            strokeWidth={3}
-            isAnimationActive={false}
-            dot={(props: { cx?: number; cy?: number; payload?: Point; index?: number }) => {
-              const flagged = props.payload?.flag === 'L' || props.payload?.flag === 'H';
-              return (
-                <circle
-                  key={props.index}
-                  cx={props.cx}
-                  cy={props.cy}
-                  r={7}
-                  fill={flagged ? '#a61b1b' : '#0f5f8c'}
-                  stroke="#fff"
-                  strokeWidth={2}
-                  data-testid="chart-dot"
-                />
-              );
-            }}
-          />
+          {lines.map(({ key, name, style }) => (
+            <Line
+              key={key}
+              name={name}
+              // Пряма між точками: згладжена крива «вигадувала» б проміжні значення.
+              type="linear"
+              dataKey={key}
+              stroke={style.color}
+              strokeDasharray={style.dash}
+              strokeWidth={3}
+              connectNulls
+              isAnimationActive={false}
+              dot={(props: { cx?: number; cy?: number; payload?: Point; index?: number; value?: number }) => {
+                if (props.cx === undefined || props.cy === undefined || props.value === undefined || props.value === null)
+                  return <g key={`${key}-${props.index}`} />;
+                const flagged = props.payload?.flag === 'L' || props.payload?.flag === 'H';
+                return (
+                  <g key={`${key}-${props.index}`}>
+                    <Marker cx={props.cx} cy={props.cy} shape={style.shape} fill={flagged ? '#a61b1b' : style.color} testId="chart-dot" />
+                  </g>
+                );
+              }}
+            />
+          ))}
         </ComposedChart>
       </ResponsiveContainer>
+      {multi && (
+        <figcaption>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 px-1 pt-1" data-testid="lesion-legend">
+            {lines.map(({ key, name, style }) => (
+              <li key={key} className="flex items-center gap-2">
+                <svg width="36" height="16" aria-hidden="true">
+                  <line x1="2" y1="8" x2="34" y2="8" stroke={style.color} strokeWidth="3" strokeDasharray={style.dash} />
+                  <Marker cx={18} cy={8} shape={style.shape} fill={style.color} />
+                </svg>
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
+        </figcaption>
+      )}
     </figure>
   );
 }

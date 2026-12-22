@@ -29,6 +29,8 @@ export interface Point {
   yHigh?: number;
   flag?: Measurement['flag'];
   documentId?: string;
+  lesionLabel?: string;
+  context?: string;
 }
 
 export const dateToT = (iso: string) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
@@ -52,6 +54,8 @@ export function buildSeries(ms: Measurement[], b: Biomarker | undefined): Point[
         yHigh: conv(m.refHigh),
         flag: m.flag,
         documentId: m.documentId,
+        lesionLabel: m.lesionLabel,
+        context: m.context,
       };
     })
     .sort((a, b2) => a.t - b2.t || a.id.localeCompare(b2.id));
@@ -59,9 +63,41 @@ export function buildSeries(ms: Measurement[], b: Biomarker | undefined): Point[
 
 export type Trend = 'up' | 'down' | 'same';
 
+/** Ключ утворення для групування: мітка без регістру й зайвих пробілів; '' — без мітки. */
+export function lesionKey(p: Pick<Point, 'lesionLabel'> | undefined): string {
+  return normalizeText(p?.lesionLabel ?? '');
+}
+
+export interface LesionLine {
+  key: string;
+  /** Мітка, як її написали останнього разу; undefined — без мітки. */
+  label?: string;
+  points: Point[];
+}
+
+/**
+ * Окрема лінія для кожного утворення (docs/research/ultrasound-params.md, знахідка 1).
+ * Порядок — за міткою («Вузол 1», «Вузол 2», «Вузол 10»); без мітки — окрема лінія, остання.
+ */
+export function splitByLesion(points: Point[]): LesionLine[] {
+  const lines = new Map<string, LesionLine>();
+  for (const p of points) {
+    const k = lesionKey(p);
+    const line = lines.get(k) ?? { key: k, points: [] };
+    line.points.push(p);
+    if (p.lesionLabel?.trim()) line.label = p.lesionLabel.trim();
+    lines.set(k, line);
+  }
+  return [...lines.values()].sort((x, y) =>
+    !x.key ? 1 : !y.key ? -1 : x.key.localeCompare(y.key, 'uk', { numeric: true }),
+  );
+}
+
 /** Стрілка порівняно з попереднім значенням (↑ ↓ =). */
 export function trend(points: Point[]): Trend | undefined {
-  const nums = points.filter((p) => p.y !== undefined);
+  // Різні вузли одного показника не порівнюємо між собою: лише з попереднім виміром того ж утворення.
+  const lastLabel = lesionKey(points.filter((p) => p.y !== undefined).at(-1));
+  const nums = points.filter((p) => p.y !== undefined && lesionKey(p) === lastLabel);
   const last = nums[nums.length - 1];
   const prev = nums[nums.length - 2];
   if (!last || !prev) return undefined;

@@ -3,12 +3,25 @@ import { ProfileForm } from '@/components/ProfileForm';
 import { Button } from '@/components/ui/button';
 import { createProfile } from '@/db/repositories/profiles';
 import { uk } from '@/i18n/uk';
+import { Intro } from './Intro';
+import { isIntroSeen, markIntroSeen } from './introFlag';
 
 const Restore = lazy(() => import('@/pages/Restore'));
 
-/** Перший запуск: створення профілю (імʼя обовʼязкове) або відновлення з копії на новому телефоні. */
+/** Перший запуск: вступ (3 екрани, один раз), потім створення профілю (імʼя обовʼязкове) або відновлення з копії на новому телефоні. */
 export function Onboarding() {
   const [restoring, setRestoring] = useState(false);
+  const [intro, setIntro] = useState(() => !isIntroSeen());
+  if (intro) {
+    return (
+      <Intro
+        onDone={() => {
+          markIntroSeen();
+          setIntro(false);
+        }}
+      />
+    );
+  }
   if (restoring) {
     return (
       <main className="mx-auto max-w-md space-y-4 p-6">

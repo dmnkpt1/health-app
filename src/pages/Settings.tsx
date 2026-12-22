@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { DatabaseBackup, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { DatabaseBackup, Pencil, Plus, RotateCcw, Trash2, BookOpen } from 'lucide-react';
 import { db } from '@/db/schema';
 import type { Profile } from '@/db/types';
 import { countProfileDocuments, createProfile, deleteProfile, renameProfile } from '@/db/repositories/profiles';
@@ -112,6 +112,9 @@ export default function Settings() {
           {uk.settings.about}
         </h2>
         <p>{uk.settings.aboutText}</p>
+        <Link to="/intro" className={buttonVariants({ variant: 'secondary', block: true })}>
+          <BookOpen aria-hidden="true" /> {uk.intro.reopen}
+        </Link>
         <p className="text-ink-muted">{uk.settings.version(APP_VERSION)}</p>
       </section>
 

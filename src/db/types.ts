@@ -22,6 +22,11 @@ export interface MedDocument {
   institution?: string;
   doctor?: string;
   bodyAreas: string[];
+  /**
+   * Інші аналізи на тому самому бланку: «Загальний аналіз крові», «Загальний аналіз сечі»
+   * (комплекс «біохімія + ЗАК + сеча»). Назва документа — головний аналіз, теги — решта.
+   */
+  tags?: string[];
   summary?: string;
   notes?: string;
   fileIds: ID[];
@@ -67,6 +72,13 @@ export interface Measurement {
   flag?: 'L' | 'N' | 'H';
   source: 'manual' | 'extracted';
   verified: boolean;
+  /**
+   * Мітка утворення для імеджингу: «Вузол 1, права частка». Розміри різних вузлів одного
+   * документа мають той самий biomarkerCode, тож динаміку будуємо окремо для кожної мітки.
+   */
+  lesionLabel?: string;
+  /** Умови виміру: «день циклу 7», «після сечовипускання». */
+  context?: string;
 }
 
 export type EventType = 'medication' | 'diagnosis' | 'procedure' | 'lifestyle' | 'note';

@@ -56,6 +56,9 @@ export default function AddDocument() {
   const [date, setDate] = useState(todayIso());
   const [institution, setInstitution] = useState('');
   const [bodyAreas, setBodyAreas] = useState<string[]>([]);
+  // Інші аналізи на тому самому бланку (MedDocument.tags).
+  const [tags, setTags] = useState<string[]>([]);
+  const [customTag, setCustomTag] = useState('');
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   // Помилка збереження, яку треба бачити довше за toast (немає місця): форма лишається заповненою.
@@ -85,6 +88,7 @@ export default function AddDocument() {
       setDate(d.date);
       setInstitution(d.institution ?? '');
       setBodyAreas(d.bodyAreas);
+      setTags(d.tags ?? []);
       setNotes(d.notes ?? '');
       setLoaded(true);
     });
@@ -163,7 +167,7 @@ export default function AddDocument() {
     setSaving(true);
     setSaveError(undefined);
     try {
-      const fields = { kind: kind!, title, date, institution, bodyAreas, notes };
+      const fields = { kind: kind!, title, date, institution, bodyAreas, notes, tags };
       if (isEdit) {
         await updateDocument(editId!, fields);
         toast(uk.add.updated);
@@ -326,6 +330,8 @@ export default function AddDocument() {
           </div>
         )}
 
+        {kind && <TagsField kind={kind} title={title} tags={tags} onChange={setTags} custom={customTag} onCustom={setCustomTag} />}
+
         <Field label={uk.add.date} error={errors.date}>
           {(p) => <Input {...p} type="date" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />}
         </Field>
@@ -459,5 +465,64 @@ function PagePreview({ item, index, onRemove, onMoveUp, onMoveDown }: PagePrevie
         </Button>
       </div>
     </li>
+  );
+}
+
+interface TagsFieldProps {
+  kind: DocumentKind;
+  title: string;
+  tags: string[];
+  onChange: (tags: string[]) => void;
+  custom: string;
+  onCustom: (v: string) => void;
+}
+
+/** «Що ще є в цьому документі?» — ті самі підказки назв, що й для назви, плюс своя назва. */
+function TagsField({ kind, title, tags, onChange, custom, onCustom }: TagsFieldProps) {
+  const has = (t: string) => tags.some((x) => x.toLowerCase() === t.toLowerCase());
+  const toggle = (t: string) => onChange(has(t) ? tags.filter((x) => x.toLowerCase() !== t.toLowerCase()) : [...tags, t]);
+  const suggestions = TITLE_SUGGESTIONS[kind].filter((s) => s !== title.trim());
+  const extra = tags.filter((t) => !suggestions.some((s) => s.toLowerCase() === t.toLowerCase()));
+  const addCustom = () => {
+    const v = custom.trim();
+    if (v && !has(v)) onChange([...tags, v]);
+    onCustom('');
+  };
+  return (
+    <fieldset className="space-y-2">
+      <legend className="font-semibold">
+        {uk.add.tags} <span className="font-normal text-ink-muted">({uk.common.optional})</span>
+      </legend>
+      <p className="text-ink-muted">{uk.add.tagsHint}</p>
+      <div className="flex flex-wrap gap-2" data-testid="tag-suggestions">
+        {suggestions.map((s) => (
+          <Chip key={s} selected={has(s)} onClick={() => toggle(s)}>
+            {s}
+          </Chip>
+        ))}
+        {extra.map((t) => (
+          <Chip key={t} selected onClick={() => toggle(t)} aria-label={uk.add.tagRemove(t)}>
+            {t}
+          </Chip>
+        ))}
+      </div>
+      <div className="flex gap-2">
+        <Input
+          aria-label={uk.add.tagCustom}
+          placeholder={uk.add.tagCustom}
+          value={custom}
+          onChange={(e) => onCustom(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              addCustom();
+            }
+          }}
+        />
+        <Button variant="secondary" onClick={addCustom} disabled={!custom.trim()}>
+          {uk.add.tagAdd}
+        </Button>
+      </div>
+    </fieldset>
   );
 }

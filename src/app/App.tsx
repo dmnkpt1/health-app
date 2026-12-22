@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ProfileProvider, useProfiles } from './ProfileProvider';
 import { ToastProvider } from './ToastProvider';
 import { Layout } from './Layout';
 import { Onboarding } from './Onboarding';
+import { Intro } from './Intro';
+import { markIntroSeen } from './introFlag';
 import { useFontScale } from './useFontScale';
 import { uk } from '@/i18n/uk';
 import Home from '@/pages/Home';
@@ -44,6 +46,20 @@ function ScrollToTop() {
   return null;
 }
 
+/** Вступ, відкритий повторно з Налаштувань: повний екран без меню, після нього — назад у Налаштування. */
+function IntroAgain() {
+  const navigate = useNavigate();
+  return (
+    <Intro
+      finishLabel={uk.intro.done}
+      onDone={() => {
+        markIntroSeen();
+        navigate('/settings', { replace: true });
+      }}
+    />
+  );
+}
+
 function Gate() {
   const { loading, profiles } = useProfiles();
   useFontScale();
@@ -51,6 +67,7 @@ function Gate() {
   if (profiles.length === 0) return <Onboarding />;
   return (
     <Routes>
+      <Route path="intro" element={<Page><IntroAgain /></Page>} />
       <Route element={<Layout />}>
         <Route index element={<Page><Home /></Page>} />
         <Route path="documents" element={<Page><Documents /></Page>} />

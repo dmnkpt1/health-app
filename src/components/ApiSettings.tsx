@@ -3,10 +3,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ChevronDown, KeyRound } from 'lucide-react';
 import { db } from '@/db/schema';
 import { deleteSetting, setSetting } from '@/db/repositories/settings';
-import { DEFAULT_MODEL } from '@/extract/claude';
+import { CLAUDE_MODELS, DEFAULT_MODEL, isClaudeModel } from '@/extract/claude';
 import { useToast } from '@/app/ToastProvider';
 import { Button } from './ui/button';
 import { Field, Input } from './ui/field';
+import { cn } from '@/lib/cn';
 import { uk } from '@/i18n/uk';
 
 /** Ключ Claude API і модель (фаза 3). Ключ — лише на пристрої, не в бекапі. */
@@ -17,7 +18,6 @@ export function ApiSettings() {
     model: (await db.settings.get('claudeModel'))?.value as string | undefined,
   }));
   const [key, setKey] = useState('');
-  const [model, setModel] = useState<string>();
   const [error, setError] = useState<string>();
   if (!saved) return null;
   const hasKey = !!saved.key;
@@ -54,19 +54,34 @@ export function ApiSettings() {
           {uk.api.advanced}
           <ChevronDown aria-hidden="true" />
         </summary>
-        <div className="pb-3">
-          <Field label={uk.api.model}>
-            {(p) => (
-              <Input
-                {...p}
-                value={model ?? saved.model ?? DEFAULT_MODEL}
-                autoComplete="off"
-                onChange={(e) => setModel(e.target.value)}
-                onBlur={() => model !== undefined && setSetting('claudeModel', model.trim() || DEFAULT_MODEL)}
-              />
-            )}
-          </Field>
-        </div>
+        <fieldset className="space-y-2 pb-3">
+          <legend className="mb-2 font-semibold">{uk.api.model}</legend>
+          {CLAUDE_MODELS.map((m) => {
+            const current = isClaudeModel(saved.model) ? saved.model : DEFAULT_MODEL;
+            return (
+              <label
+                key={m}
+                className={cn(
+                  'flex min-h-touch cursor-pointer items-start gap-3 rounded-xl border-2 p-3',
+                  current === m ? 'border-brand bg-brand-light' : 'border-gray-300',
+                )}
+              >
+                <input
+                  type="radio"
+                  name="claude-model"
+                  value={m}
+                  checked={current === m}
+                  onChange={() => setSetting('claudeModel', m)}
+                  className="mt-1 h-6 w-6 shrink-0 accent-brand"
+                />
+                <span>
+                  <span className="block font-semibold">{uk.api.models[m].name}</span>
+                  <span className="block text-ink-muted">{uk.api.models[m].hint}</span>
+                </span>
+              </label>
+            );
+          })}
+        </fieldset>
       </details>
       {hasKey ? (
         <Button

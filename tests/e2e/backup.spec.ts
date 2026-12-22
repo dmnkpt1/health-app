@@ -45,6 +45,8 @@ test('S3 — бекап → новий телефон (порожня БД) → 
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const p2 = await ctx.newPage();
   await p2.goto(page.url());
+  // На новому телефоні спершу вступ — його можна пропустити.
+  await p2.getByRole('button', { name: 'Пропустити' }).click();
   await p2.getByRole('button', { name: 'У мене є резервна копія' }).click();
   await p2.getByTestId('restore-input').setInputFiles(path);
 

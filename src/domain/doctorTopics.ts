@@ -2,6 +2,7 @@
 import type { MedDocument, Measurement } from '@/db/types';
 import { BODY_AREAS } from '@/data/bodyAreas';
 import { biomarkerAreas } from '@/data/biomarkerAreas';
+import { documentAreas } from './documentAreas';
 
 export type TopicId = string; // 'area:<code>' | 'blood-all' | 'last-year'
 
@@ -10,14 +11,14 @@ export const LAST_YEAR = 'last-year';
 
 function measurementAreas(m: Measurement, docsById: Map<string, MedDocument>): string[] {
   const doc = m.documentId ? docsById.get(m.documentId) : undefined;
-  return [...new Set([...biomarkerAreas(m.biomarkerCode), ...(doc?.bodyAreas ?? [])])];
+  return [...new Set([...biomarkerAreas(m.biomarkerCode), ...(doc ? documentAreas(doc) : [])])];
 }
 
 /** Теми з даними: зони тіла, для яких є документи чи показники, у порядку довідника. */
 export function availableTopics(docs: MedDocument[], ms: Measurement[]): TopicId[] {
   const byId = new Map(docs.map((d) => [d.id, d]));
   const used = new Set<string>();
-  for (const d of docs) d.bodyAreas.forEach((a) => used.add(a));
+  for (const d of docs) documentAreas(d).forEach((a) => used.add(a));
   for (const m of ms) measurementAreas(m, byId).forEach((a) => used.add(a));
   return [...BODY_AREAS.filter((a) => used.has(a)).map((a) => `area:${a}`), BLOOD_ALL, LAST_YEAR];
 }
@@ -45,7 +46,7 @@ export function topicContent(topic: TopicId, docs: MedDocument[], ms: Measuremen
       ms.filter((m) => biomarkerAreas(m.biomarkerCode).includes('blood')).map((m) => m.documentId),
     );
     docFilter = (d) =>
-      d.kind === 'lab' && (d.bodyAreas.length === 0 || d.bodyAreas.includes('blood') || bloodMeasurementDocs.has(d.id));
+      d.kind === 'lab' && (d.bodyAreas.length === 0 || documentAreas(d).includes('blood') || bloodMeasurementDocs.has(d.id));
     mFilter = (m) => {
       if (biomarkerAreas(m.biomarkerCode).includes('blood')) return true;
       const doc = m.documentId ? byId.get(m.documentId) : undefined;
@@ -53,7 +54,7 @@ export function topicContent(topic: TopicId, docs: MedDocument[], ms: Measuremen
     };
   } else {
     const area = topic.replace(/^area:/, '');
-    docFilter = (d) => d.bodyAreas.includes(area);
+    docFilter = (d) => documentAreas(d).includes(area);
     mFilter = (m) => measurementAreas(m, byId).includes(area);
   }
   return {

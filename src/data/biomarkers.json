@@ -2948,5 +2948,1682 @@
       }
     ],
     "valueType": "number"
+  },
+  {
+    "code": "CORTISOL",
+    "category": "hormones",
+    "names": {
+      "uk": "Кортизол (сироватка)",
+      "ru": "Кортизол (сыворотка)",
+      "en": "Cortisol, serum"
+    },
+    "aliases": [
+      "Кортизол",
+      "Кортизол (сироватка)",
+      "Кортизол (у сироватці)",
+      "Кортизол в сыворотке",
+      "Cortisol"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 27.59,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CORTISOL_URINE",
+    "category": "hormones",
+    "names": {
+      "uk": "Кортизол у добовій сечі",
+      "ru": "Кортизол в суточной моче",
+      "en": "Cortisol, 24h urine"
+    },
+    "aliases": [
+      "Кортизол (сеча)",
+      "Кортизол (у добовій сечі)",
+      "Кортизол у сечі",
+      "Кортизол в моче",
+      "Urine cortisol"
+    ],
+    "canonicalUnit": "нмоль/добу",
+    "valueType": "number"
+  },
+  {
+    "code": "CORTISOL_SALIVA",
+    "category": "hormones",
+    "names": {
+      "uk": "Кортизол вільний у слині",
+      "ru": "Кортизол свободный в слюне",
+      "en": "Cortisol, saliva"
+    },
+    "aliases": [
+      "Кортизол (слина)",
+      "Кортизол (у слині) вільний",
+      "Кортизол у слині",
+      "Кортизол в слюне",
+      "Salivary cortisol"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "ACTH",
+    "category": "hormones",
+    "names": {
+      "uk": "Адренокортикотропний гормон",
+      "ru": "Адренокортикотропный гормон",
+      "en": "Adrenocorticotropic hormone"
+    },
+    "aliases": [
+      "АКТГ",
+      "Адренокортикотропний гормон (АКТГ)",
+      "Адренокортикотропный гормон",
+      "ACTH"
+    ],
+    "canonicalUnit": "пг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "ALDOSTERONE",
+    "category": "hormones",
+    "names": {
+      "uk": "Альдостерон",
+      "ru": "Альдостерон",
+      "en": "Aldosterone"
+    },
+    "aliases": [
+      "Альдостерон",
+      "Aldosterone"
+    ],
+    "canonicalUnit": "пг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "PROLACTIN",
+    "category": "hormones",
+    "names": {
+      "uk": "Пролактин",
+      "ru": "Пролактин",
+      "en": "Prolactin"
+    },
+    "aliases": [
+      "Пролактин",
+      "Пролактин (ПРЛ)",
+      "ПРЛ",
+      "PRL",
+      "Prolactin"
+    ],
+    "canonicalUnit": "мМО/л",
+    "valueType": "number"
+  },
+  {
+    "code": "MACROPROLACTIN",
+    "category": "hormones",
+    "names": {
+      "uk": "Макропролактин",
+      "ru": "Макропролактин",
+      "en": "Macroprolactin"
+    },
+    "aliases": [
+      "Макропролактин",
+      "Macroprolactin"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number"
+  },
+  {
+    "code": "LH",
+    "category": "hormones",
+    "names": {
+      "uk": "Лютеїнізуючий гормон",
+      "ru": "Лютеинизирующий гормон",
+      "en": "Luteinizing hormone"
+    },
+    "aliases": [
+      "ЛГ",
+      "Лютеїнізуючий гормон (ЛГ)",
+      "Лютеїнізуючий гормон",
+      "Лютеинизирующий гормон",
+      "LH"
+    ],
+    "canonicalUnit": "мМО/мл",
+    "units": [
+      {
+        "unit": "МО/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1 мМО/мл = 1 МО/л)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "FSH",
+    "category": "hormones",
+    "names": {
+      "uk": "Фолікулостимулюючий гормон",
+      "ru": "Фолликулостимулирующий гормон",
+      "en": "Follicle-stimulating hormone"
+    },
+    "aliases": [
+      "ФСГ",
+      "Фолікулостимулюючий гормон (ФСГ)",
+      "Фолікулостимулюючий гормон",
+      "Фолликулостимулирующий гормон",
+      "FSH"
+    ],
+    "canonicalUnit": "мМО/мл",
+    "units": [
+      {
+        "unit": "МО/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1 мМО/мл = 1 МО/л)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "ESTRADIOL",
+    "category": "hormones",
+    "names": {
+      "uk": "Естрадіол",
+      "ru": "Эстрадиол",
+      "en": "Estradiol"
+    },
+    "aliases": [
+      "Естрадіол",
+      "Естрадіол (E2)",
+      "E2",
+      "Эстрадиол",
+      "Estradiol"
+    ],
+    "canonicalUnit": "пмоль/л",
+    "units": [
+      {
+        "unit": "пг/мл",
+        "toCanonical": 3.671,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "PROGESTERONE",
+    "category": "hormones",
+    "names": {
+      "uk": "Прогестерон",
+      "ru": "Прогестерон",
+      "en": "Progesterone"
+    },
+    "aliases": [
+      "Прогестерон",
+      "Progesterone"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "units": [
+      {
+        "unit": "нг/мл",
+        "toCanonical": 3.18,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "TESTOSTERONE_TOTAL",
+    "category": "hormones",
+    "names": {
+      "uk": "Тестостерон загальний",
+      "ru": "Тестостерон общий",
+      "en": "Testosterone, total"
+    },
+    "aliases": [
+      "Тестостерон загальний",
+      "Тестостерон загальний (сироватка)",
+      "Тестостерон",
+      "Тестостерон общий",
+      "Total testosterone"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "units": [
+      {
+        "unit": "нг/мл",
+        "toCanonical": 3.467,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      },
+      {
+        "unit": "нг/дл",
+        "toCanonical": 0.03467,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "TESTOSTERONE_FREE",
+    "category": "hormones",
+    "names": {
+      "uk": "Тестостерон вільний",
+      "ru": "Тестостерон свободный",
+      "en": "Testosterone, free"
+    },
+    "aliases": [
+      "Тестостерон вільний",
+      "Тестостерон вільний (сироватка)",
+      "Тестостерон свободный",
+      "Free testosterone"
+    ],
+    "canonicalUnit": "пг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "DHEAS",
+    "category": "hormones",
+    "names": {
+      "uk": "Дегідроепіандростерон-сульфат",
+      "ru": "Дегидроэпиандростерон-сульфат",
+      "en": "DHEA sulfate"
+    },
+    "aliases": [
+      "ДГЕА-С",
+      "Дегідроепіандростерон-сульфат",
+      "Дегідроепіандростерон-сульфат (ДГЕА-с)",
+      "ДГЭА-С",
+      "Дегидроэпиандростерон-сульфат",
+      "DHEA-S",
+      "DHEA-SO4"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 0.02714,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "DHT",
+    "category": "hormones",
+    "names": {
+      "uk": "Дигідротестостерон",
+      "ru": "Дигидротестостерон",
+      "en": "Dihydrotestosterone"
+    },
+    "aliases": [
+      "Дигідротестостерон",
+      "Дигидротестостерон",
+      "DHT"
+    ],
+    "canonicalUnit": "пг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "SHBG",
+    "category": "hormones",
+    "names": {
+      "uk": "Глобулін, що зв'язує статеві гормони",
+      "ru": "Глобулин, связывающий половые гормоны",
+      "en": "Sex hormone-binding globulin"
+    },
+    "aliases": [
+      "СЗГ",
+      "Глобулін, що зв'язує статеві гормони",
+      "Глобулін, що зв'язує статеві гормони (СЗГ)",
+      "ГСПГ",
+      "SHBG"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "OHP_17",
+    "category": "hormones",
+    "names": {
+      "uk": "17-оксипрогестерон",
+      "ru": "17-гидроксипрогестерон",
+      "en": "17-hydroxyprogesterone"
+    },
+    "aliases": [
+      "17-оксипрогестерон",
+      "17-оксипрогестерон (17-OHП)",
+      "17-OHP",
+      "17-ОН-прогестерон",
+      "17-гидроксипрогестерон"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "ANDROSTENEDIONE",
+    "category": "hormones",
+    "names": {
+      "uk": "Андростендіон",
+      "ru": "Андростендион",
+      "en": "Androstenedione"
+    },
+    "aliases": [
+      "Андростендіон",
+      "Андростендион",
+      "Androstenedione"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "INHIBIN_B",
+    "category": "hormones",
+    "names": {
+      "uk": "Інгібін B",
+      "ru": "Ингибин B",
+      "en": "Inhibin B"
+    },
+    "aliases": [
+      "Інгібін B",
+      "Ингибин B",
+      "Inhibin B"
+    ],
+    "canonicalUnit": "пг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "AMH",
+    "category": "hormones",
+    "names": {
+      "uk": "Антимюллерів гормон",
+      "ru": "Антимюллеров гормон",
+      "en": "Anti-Müllerian hormone"
+    },
+    "aliases": [
+      "АМГ",
+      "Антимюллерів гормон",
+      "Антимюллерів гормон (АМГ)",
+      "Антимюллеров гормон",
+      "AMH"
+    ],
+    "canonicalUnit": "нг/мл",
+    "units": [
+      {
+        "unit": "пмоль/л",
+        "toCanonical": 0.14,
+        "source": "1 нг/мл ≈ 7,14 пмоль/л (молярна маса АМГ ~140 кДа); не звірено з бланком"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "PTH",
+    "category": "hormones",
+    "names": {
+      "uk": "Паратгормон",
+      "ru": "Паратгормон",
+      "en": "Parathyroid hormone"
+    },
+    "aliases": [
+      "ПТГ",
+      "Паратгормон",
+      "Паратгормон (ПТГ)",
+      "Паратгормон (1-84) (ПТГ)",
+      "Паратиреоїдний гормон",
+      "PTH"
+    ],
+    "canonicalUnit": "пг/мл",
+    "units": [
+      {
+        "unit": "пмоль/л",
+        "toCanonical": 9.43,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "GH",
+    "category": "hormones",
+    "names": {
+      "uk": "Соматотропний гормон",
+      "ru": "Соматотропный гормон",
+      "en": "Growth hormone"
+    },
+    "aliases": [
+      "СТГ",
+      "Соматотропний гормон",
+      "Соматотропний гормон СТГ/ ( HGH)",
+      "Гормон росту",
+      "Соматотропный гормон",
+      "HGH",
+      "GH"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "IGF1",
+    "category": "hormones",
+    "names": {
+      "uk": "Інсуліноподібний фактор росту 1",
+      "ru": "Инсулиноподобный фактор роста 1",
+      "en": "Insulin-like growth factor 1"
+    },
+    "aliases": [
+      "ІФР-1",
+      "Інсуліноподібний фактор росту - 1 (Соматомедин - С) / ІGF-1)",
+      "Інсуліноподібний фактор росту 1",
+      "Соматомедин С",
+      "ИФР-1",
+      "IGF-1"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "HCG",
+    "category": "hormones",
+    "names": {
+      "uk": "Хоріонічний гонадотропін людини",
+      "ru": "Хорионический гонадотропин человека",
+      "en": "Human chorionic gonadotropin"
+    },
+    "aliases": [
+      "ХГЛ",
+      "Хоріонічний гонадотропін",
+      "Онкомаркер Хоріонічний гонадотропін (ХГЛ)",
+      "бета-ХГЛ",
+      "ХГЧ",
+      "hCG",
+      "beta-hCG"
+    ],
+    "canonicalUnit": "мМО/мл",
+    "units": [
+      {
+        "unit": "МО/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1 мМО/мл = 1 МО/л)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CALCITONIN",
+    "category": "thyroid",
+    "names": {
+      "uk": "Кальцитонін",
+      "ru": "Кальцитонин",
+      "en": "Calcitonin"
+    },
+    "aliases": [
+      "Кальцитонін",
+      "Кальцитонин",
+      "Calcitonin"
+    ],
+    "canonicalUnit": "пг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "TRAB",
+    "category": "thyroid",
+    "names": {
+      "uk": "Антитіла до рецептора ТТГ",
+      "ru": "Антитела к рецептору ТТГ",
+      "en": "TSH receptor antibodies"
+    },
+    "aliases": [
+      "АТ-р-ТТГ",
+      "Антитіла до рецептору тиреотропного гормону",
+      "Антитіла до рецептору тиреотропного гормону стимулюючі (АТ-р-ТТГ стимул.)",
+      "Антитела к рецептору ТТГ",
+      "TRAb"
+    ],
+    "canonicalUnit": "МО/л",
+    "valueType": "number"
+  },
+  {
+    "code": "RT3",
+    "category": "thyroid",
+    "names": {
+      "uk": "Реверсивний Т3",
+      "ru": "Реверсивный Т3",
+      "en": "Reverse T3"
+    },
+    "aliases": [
+      "Реверсивний Т3",
+      "Реверсивний трийодтиронін",
+      "Реверсивный Т3",
+      "rT3",
+      "Reverse T3"
+    ],
+    "canonicalUnit": "нг/дл",
+    "valueType": "number"
+  },
+  {
+    "code": "IODINE_URINE",
+    "category": "other",
+    "names": {
+      "uk": "Йод у сечі",
+      "ru": "Йод в моче",
+      "en": "Urine iodine"
+    },
+    "aliases": [
+      "Йод у сечі",
+      "Йод в моче",
+      "Urine iodine"
+    ],
+    "canonicalUnit": "мкг/л",
+    "valueType": "number"
+  },
+  {
+    "code": "C_PEPTIDE",
+    "category": "glucose",
+    "names": {
+      "uk": "С-пептид",
+      "ru": "С-пептид",
+      "en": "C-peptide"
+    },
+    "aliases": [
+      "С-пептид",
+      "C-peptide"
+    ],
+    "canonicalUnit": "нмоль/л",
+    "units": [
+      {
+        "unit": "нг/мл",
+        "toCanonical": 0.331,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "ZINC",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Цинк",
+      "ru": "Цинк",
+      "en": "Zinc"
+    },
+    "aliases": [
+      "Цинк",
+      "Цинк / Zn",
+      "Цинк (венозна кров)",
+      "Zn",
+      "Zinc"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 0.153,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "COPPER",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Мідь",
+      "ru": "Медь",
+      "en": "Copper"
+    },
+    "aliases": [
+      "Мідь",
+      "Мідь / Cu",
+      "Мідь (венозна кров)",
+      "Медь",
+      "Cu",
+      "Copper"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "units": [
+      {
+        "unit": "мкг/дл",
+        "toCanonical": 0.157,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "SELENIUM",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Селен",
+      "ru": "Селен",
+      "en": "Selenium"
+    },
+    "aliases": [
+      "Селен",
+      "Селен (венозна кров)",
+      "Se",
+      "Selenium"
+    ],
+    "canonicalUnit": "мкг/л",
+    "units": [
+      {
+        "unit": "мкмоль/л",
+        "toCanonical": 78.96,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CERULOPLASMIN",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Церулоплазмін",
+      "ru": "Церулоплазмин",
+      "en": "Ceruloplasmin"
+    },
+    "aliases": [
+      "Церулоплазмін",
+      "Церулоплазмін (мідна оксидаза)",
+      "Церулоплазмин",
+      "Ceruloplasmin"
+    ],
+    "canonicalUnit": "г/л",
+    "valueType": "number"
+  },
+  {
+    "code": "TROPONIN_I",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Тропонін I",
+      "ru": "Тропонин I",
+      "en": "Troponin I"
+    },
+    "aliases": [
+      "Тропонін I",
+      "Тропонін I, кількісне визначення",
+      "Тропонін I високочутливий",
+      "Тропонин I",
+      "hs-TnI",
+      "TnI",
+      "Troponin I"
+    ],
+    "canonicalUnit": "нг/л",
+    "units": [
+      {
+        "unit": "пг/мл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1 пг/мл = 1 нг/л)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "TROPONIN_T",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Тропонін T",
+      "ru": "Тропонин T",
+      "en": "Troponin T"
+    },
+    "aliases": [
+      "Тропонін T",
+      "Тропонин T",
+      "hs-TnT",
+      "TnT",
+      "Troponin T"
+    ],
+    "canonicalUnit": "нг/л",
+    "units": [
+      {
+        "unit": "пг/мл",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1 пг/мл = 1 нг/л)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "NT_PROBNP",
+    "category": "biochemistry",
+    "names": {
+      "uk": "NT-proBNP",
+      "ru": "NT-proBNP",
+      "en": "NT-proBNP"
+    },
+    "aliases": [
+      "NT-proBNP",
+      "N-кінцевий фрагмент мозкового натрійуретичного пропептиду (NT-proBNP)",
+      "NT-proBNP (натрійуретичного гормону В типу N-кінцевий поліпептид)",
+      "N-кінцевий пропептид натрійуретичного гормону"
+    ],
+    "canonicalUnit": "пг/мл",
+    "units": [
+      {
+        "unit": "нг/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1 нг/л = 1 пг/мл)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CK_MB",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Креатинкіназа МВ-фракція",
+      "ru": "Креатинкиназа МВ",
+      "en": "Creatine kinase MB"
+    },
+    "aliases": [
+      "Креатинкіназа МВ-фракція",
+      "Креатинкіназа-МВ",
+      "Креатинкиназа МВ",
+      "CK-MB"
+    ],
+    "canonicalUnit": "Од/л",
+    "valueType": "number"
+  },
+  {
+    "code": "HOMOCYSTEINE",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Гомоцистеїн",
+      "ru": "Гомоцистеин",
+      "en": "Homocysteine"
+    },
+    "aliases": [
+      "Гомоцистеїн",
+      "Гомоцистеин",
+      "Homocysteine",
+      "Hcy"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "LPA",
+    "category": "lipids",
+    "names": {
+      "uk": "Ліпопротеїн (a)",
+      "ru": "Липопротеин (a)",
+      "en": "Lipoprotein(a)"
+    },
+    "aliases": [
+      "Ліпопротеїн (а)",
+      "Ліпопротеїн (a), Lp(a), кількісний",
+      "Липопротеин (а)",
+      "Lp(a)",
+      "Lipoprotein (a)"
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "APOA1",
+    "category": "lipids",
+    "names": {
+      "uk": "Аполіпопротеїн A1",
+      "ru": "Аполипопротеин A1",
+      "en": "Apolipoprotein A1"
+    },
+    "aliases": [
+      "апоА1",
+      "Аполіпопротеїн А-1",
+      "Аполіпопротеїн A1 (Apolipoprotein A1, Apo A1)",
+      "Аполипопротеин А1",
+      "ApoA1",
+      "Apolipoprotein A1"
+    ],
+    "canonicalUnit": "г/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.01,
+        "source": "мг/дл → г/л (÷100)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "APOB",
+    "category": "lipids",
+    "names": {
+      "uk": "Аполіпопротеїн B",
+      "ru": "Аполипопротеин B",
+      "en": "Apolipoprotein B"
+    },
+    "aliases": [
+      "апоВ",
+      "Аполіпопротеїн В",
+      "Аполіпопротеїн B ( Apolipoprotein В, ApoB)",
+      "Аполипопротеин В",
+      "ApoB",
+      "Apolipoprotein B"
+    ],
+    "canonicalUnit": "г/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.01,
+        "source": "мг/дл → г/л (÷100)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "REMNANT_CHOL",
+    "category": "lipids",
+    "names": {
+      "uk": "Залишковий (ремнантний) холестерин",
+      "ru": "Остаточный (ремнантный) холестерин",
+      "en": "Remnant cholesterol"
+    },
+    "aliases": [
+      "Залишковий (ремнантний) холестерин",
+      "Ремнантний холестерин",
+      "Залишковий холестерин",
+      "Remnant cholesterol"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "TC_HDL_RATIO",
+    "category": "lipids",
+    "names": {
+      "uk": "Співвідношення загальний холестерин / ЛПВЩ",
+      "ru": "Соотношение общий холестерин / ЛПВП",
+      "en": "Total cholesterol / HDL ratio"
+    },
+    "aliases": [
+      "Співвідношення Загальний холестерин/Холестерин ЛПВЩ",
+      "ЗХ/ЛПВЩ",
+      "TC/HDL"
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "CYSTATIN_C",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Цистатин C",
+      "ru": "Цистатин C",
+      "en": "Cystatin C"
+    },
+    "aliases": [
+      "Цистатин C",
+      "Cystatin C"
+    ],
+    "canonicalUnit": "мг/л",
+    "valueType": "number"
+  },
+  {
+    "code": "LACTATE",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Лактат",
+      "ru": "Лактат",
+      "en": "Lactate"
+    },
+    "aliases": [
+      "Лактат",
+      "Молочна кислота",
+      "Молочная кислота",
+      "Lactate"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "units": [
+      {
+        "unit": "мг/дл",
+        "toCanonical": 0.111,
+        "source": "Стандартний коефіцієнт SI (молярна маса); не звірено з бланком лабораторії"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "BICARBONATE",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Бікарбонати",
+      "ru": "Бикарбонаты",
+      "en": "Bicarbonate"
+    },
+    "aliases": [
+      "Бікарбонати",
+      "Бікарбонати (HCO3-)",
+      "Бикарбонаты",
+      "HCO3"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "BUN",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Азот сечовини",
+      "ru": "Азот мочевины",
+      "en": "Blood urea nitrogen"
+    },
+    "aliases": [
+      "Азот сечовини",
+      "Азот мочевины",
+      "BUN"
+    ],
+    "canonicalUnit": "ммоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "HAPTOGLOBIN",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Гаптоглобін",
+      "ru": "Гаптоглобин",
+      "en": "Haptoglobin"
+    },
+    "aliases": [
+      "Гаптоглобін",
+      "Гаптоглобін (ГПТ,HPT)",
+      "Гаптоглобин",
+      "Haptoglobin"
+    ],
+    "canonicalUnit": "г/л",
+    "valueType": "number"
+  },
+  {
+    "code": "ALPHA2_MACROGLOBULIN",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Альфа-2-макроглобулін",
+      "ru": "Альфа-2-макроглобулин",
+      "en": "Alpha-2-macroglobulin"
+    },
+    "aliases": [
+      "Альфа-2-макроглобулін",
+      "Альфа-2-макроглобулин",
+      "Alpha-2-macroglobulin"
+    ],
+    "canonicalUnit": "г/л",
+    "valueType": "number"
+  },
+  {
+    "code": "BILE_ACIDS",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Жовчні кислоти",
+      "ru": "Желчные кислоты",
+      "en": "Bile acids"
+    },
+    "aliases": [
+      "Жовчні кислоти",
+      "Желчные кислоты",
+      "Bile acids"
+    ],
+    "canonicalUnit": "мкмоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "LIPASE",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Ліпаза",
+      "ru": "Липаза",
+      "en": "Lipase"
+    },
+    "aliases": [
+      "Ліпаза",
+      "Ліпаза / Lipase",
+      "Липаза",
+      "Lipase",
+      "LIP"
+    ],
+    "canonicalUnit": "Од/л",
+    "units": [
+      {
+        "unit": "U/L",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1:1)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "AMYLASE_PANC",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Панкреатична амілаза",
+      "ru": "Панкреатическая амилаза",
+      "en": "Pancreatic amylase"
+    },
+    "aliases": [
+      "Панкреатична амілаза",
+      "Панкреатична амілаза (α-амілаза, AMY), кров",
+      "Панкреатическая амилаза",
+      "Pancreatic amylase"
+    ],
+    "canonicalUnit": "Од/л",
+    "valueType": "number"
+  },
+  {
+    "code": "CHOLINESTERASE",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Холінестераза",
+      "ru": "Холинэстераза",
+      "en": "Cholinesterase"
+    },
+    "aliases": [
+      "Холінестераза",
+      "Холінестераза (ХЕ,CHE)",
+      "ХЕ",
+      "Холинэстераза",
+      "CHE",
+      "Cholinesterase"
+    ],
+    "canonicalUnit": "Од/л",
+    "valueType": "number"
+  },
+  {
+    "code": "PROCALCITONIN",
+    "category": "biochemistry",
+    "names": {
+      "uk": "Прокальцитонін",
+      "ru": "Прокальцитонин",
+      "en": "Procalcitonin"
+    },
+    "aliases": [
+      "Прокальцитонін",
+      "Прокальцитонін (PCT)",
+      "Прокальцитонин",
+      "Procalcitonin"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "RF",
+    "category": "other",
+    "names": {
+      "uk": "Ревматоїдний фактор",
+      "ru": "Ревматоидный фактор",
+      "en": "Rheumatoid factor"
+    },
+    "aliases": [
+      "РФ",
+      "Ревматоїдний фактор",
+      "Ревматоїдний фактор (РФ)",
+      "Ревматоїдний фактор (РФ) - кількісн.",
+      "Ревматоидный фактор",
+      "RF"
+    ],
+    "canonicalUnit": "МО/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "ASO",
+    "category": "other",
+    "names": {
+      "uk": "Антистрептолізин-О",
+      "ru": "Антистрептолизин-О",
+      "en": "Antistreptolysin O"
+    },
+    "aliases": [
+      "АСЛО",
+      "Антистрептолізин-О",
+      "Антистрептолізин \"O\" (АСЛ-О)",
+      "Антистрептолізин-О (АСЛ-О)",
+      "Антистрептолизин-О",
+      "ASO",
+      "ASLO"
+    ],
+    "canonicalUnit": "МО/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "ANA",
+    "category": "other",
+    "names": {
+      "uk": "Антинуклеарні антитіла",
+      "ru": "Антинуклеарные антитела",
+      "en": "Antinuclear antibodies"
+    },
+    "aliases": [
+      "АНА",
+      "Антинуклеарні антитіла",
+      "Антинуклеарні антитіла ANA-скринінг",
+      "Антинуклеарні антитіла (ANA HEp-2, IFT)",
+      "Антинуклеарные антитела",
+      "ANA"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "CALPROTECTIN",
+    "category": "other",
+    "names": {
+      "uk": "Кальпротектин фекальний",
+      "ru": "Кальпротектин фекальный",
+      "en": "Fecal calprotectin"
+    },
+    "aliases": [
+      "Кальпротектин фекальний",
+      "Кальпротектин",
+      "Кальпротектин фекальный",
+      "Calprotectin"
+    ],
+    "canonicalUnit": "мкг/г",
+    "valueType": "number"
+  },
+  {
+    "code": "PANCREATIC_ELASTASE",
+    "category": "other",
+    "names": {
+      "uk": "Панкреатична еластаза (кал)",
+      "ru": "Панкреатическая эластаза (кал)",
+      "en": "Fecal pancreatic elastase"
+    },
+    "aliases": [
+      "Панкреатична еластаза",
+      "Панкреатична еластаза (матеріал - кал)",
+      "Еластаза-1",
+      "Панкреатическая эластаза",
+      "Fecal elastase"
+    ],
+    "canonicalUnit": "мкг/г",
+    "valueType": "number"
+  },
+  {
+    "code": "PSA_TOTAL",
+    "category": "other",
+    "names": {
+      "uk": "Простат-специфічний антиген загальний",
+      "ru": "ПСА общий",
+      "en": "Prostate-specific antigen, total"
+    },
+    "aliases": [
+      "ПСА",
+      "ПСА загальний",
+      "ПСА заг.",
+      "Простат-специфічний антиген загальний",
+      "Простат-специфічний антиген загальний, ПСА",
+      "Онкомаркер Простат-специфічний антиген загальний (ПСА заг.)",
+      "ПСА общий",
+      "PSA",
+      "tPSA",
+      "Total PSA"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "PSA_FREE",
+    "category": "other",
+    "names": {
+      "uk": "Простат-специфічний антиген вільний",
+      "ru": "ПСА свободный",
+      "en": "Prostate-specific antigen, free"
+    },
+    "aliases": [
+      "ПСА вільний",
+      "ПСА вільн.",
+      "Простат-специфічний антиген вільний",
+      "ПСА свободный",
+      "fPSA",
+      "Free PSA"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "PSA_FREE_INDEX",
+    "category": "other",
+    "names": {
+      "uk": "Індекс вільного ПСА",
+      "ru": "Индекс свободного ПСА",
+      "en": "Free PSA index"
+    },
+    "aliases": [
+      "Індекс вільного ПСА",
+      "Індекс вільного простат-специфічного антигену",
+      "ПСА вільний / загальний",
+      "Индекс свободного ПСА",
+      "Free/total PSA"
+    ],
+    "canonicalUnit": "%",
+    "valueType": "number"
+  },
+  {
+    "code": "CA125",
+    "category": "other",
+    "names": {
+      "uk": "СА 125",
+      "ru": "СА 125",
+      "en": "CA 125"
+    },
+    "aliases": [
+      "СА 125",
+      "CA-125",
+      "Онкомаркер яєчників (СА 125)"
+    ],
+    "canonicalUnit": "Од/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "CA15_3",
+    "category": "other",
+    "names": {
+      "uk": "СА 15-3",
+      "ru": "СА 15-3",
+      "en": "CA 15-3"
+    },
+    "aliases": [
+      "СА 15-3",
+      "Онкомаркер молочної залози (СА 15-3)"
+    ],
+    "canonicalUnit": "Од/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "CA19_9",
+    "category": "other",
+    "names": {
+      "uk": "СА 19-9",
+      "ru": "СА 19-9",
+      "en": "CA 19-9"
+    },
+    "aliases": [
+      "СА 19-9",
+      "Онкомаркер підшлункової залози, жовчного міхура (СА 19-9)",
+      "Онкомаркер підшлункової залози CA 19-9"
+    ],
+    "canonicalUnit": "Од/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "CA72_4",
+    "category": "other",
+    "names": {
+      "uk": "СА 72-4",
+      "ru": "СА 72-4",
+      "en": "CA 72-4"
+    },
+    "aliases": [
+      "СА 72-4",
+      "Онкомаркер шлунка CA 72-4"
+    ],
+    "canonicalUnit": "Од/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "CA242",
+    "category": "other",
+    "names": {
+      "uk": "СА 242",
+      "ru": "СА 242",
+      "en": "CA 242"
+    },
+    "aliases": [
+      "СА 242",
+      "CA-242",
+      "Онкомаркер пухлин ШКТ CA-242"
+    ],
+    "canonicalUnit": "Од/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "CEA",
+    "category": "other",
+    "names": {
+      "uk": "Раково-ембріональний антиген",
+      "ru": "Раково-эмбриональный антиген",
+      "en": "Carcinoembryonic antigen"
+    },
+    "aliases": [
+      "РЕА",
+      "Раково-ембріональний антиген",
+      "Раково-ембріональний антиген (РЕА)",
+      "Онкомаркер Раково-ембріональний антиген (CEA)",
+      "РЭА",
+      "CEA"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "AFP",
+    "category": "other",
+    "names": {
+      "uk": "Альфа-фетопротеїн",
+      "ru": "Альфа-фетопротеин",
+      "en": "Alpha-fetoprotein"
+    },
+    "aliases": [
+      "АФП",
+      "Альфа-фетопротеїн",
+      "Альфа-фетопротеїн (АФП)",
+      "Онкомаркер Альфа-фетопротеїн - АФП",
+      "Альфа-фетопротеин",
+      "AFP"
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "HE4",
+    "category": "other",
+    "names": {
+      "uk": "HE4",
+      "ru": "HE4",
+      "en": "Human epididymis protein 4"
+    },
+    "aliases": [
+      "HE4",
+      "Ранній онкомаркер яєчників HE-4",
+      "Онкомаркер яєчників ранній (HE4)"
+    ],
+    "canonicalUnit": "пмоль/л",
+    "valueType": "number"
+  },
+  {
+    "code": "CYFRA21_1",
+    "category": "other",
+    "names": {
+      "uk": "Cyfra 21-1",
+      "ru": "Cyfra 21-1",
+      "en": "Cyfra 21-1"
+    },
+    "aliases": [
+      "Cyfra 21-1",
+      "Онкомаркер Cyfra СА 21-1",
+      "CYFRA"
+    ],
+    "canonicalUnit": "нг/мл",
+    "valueType": "number"
+  },
+  {
+    "code": "HBSAG",
+    "category": "other",
+    "names": {
+      "uk": "HBsAg (гепатит B)",
+      "ru": "HBsAg (гепатит B)",
+      "en": "Hepatitis B surface antigen"
+    },
+    "aliases": [
+      "HBsAg",
+      "Вірус гепатиту B (HBV), HBsAg",
+      "HBsAg гепатит B",
+      "Гепатит B, HBsAg"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "ANTI_HBS",
+    "category": "other",
+    "names": {
+      "uk": "Антитіла до HBsAg (anti-HBs)",
+      "ru": "Антитела к HBsAg (anti-HBs)",
+      "en": "Anti-HBs antibodies"
+    },
+    "aliases": [
+      "anti-HBs",
+      "Анти-HBs",
+      "Вірус гепатиту B (HBV), anti HBs, антитіла сумарні",
+      "Антитіла до HBsAg"
+    ],
+    "canonicalUnit": "мМО/мл",
+    "units": [
+      {
+        "unit": "МО/л",
+        "toCanonical": 1,
+        "source": "Тотожні одиниці (1 мМО/мл = 1 МО/л)"
+      }
+    ],
+    "valueType": "number"
+  },
+  {
+    "code": "ANTI_HCV",
+    "category": "other",
+    "names": {
+      "uk": "Антитіла до гепатиту C (anti-HCV)",
+      "ru": "Антитела к гепатиту C (anti-HCV)",
+      "en": "Anti-HCV antibodies"
+    },
+    "aliases": [
+      "anti-HCV",
+      "Анти-HCV",
+      "Вірус гепатиту C (HCV), антитіла сумарні",
+      "Антитіла до HCV",
+      "Гепатит C, антитіла"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "HIV_AB",
+    "category": "other",
+    "names": {
+      "uk": "Антитіла до ВІЛ 1/2",
+      "ru": "Антитела к ВИЧ 1/2",
+      "en": "HIV-1/2 antibodies"
+    },
+    "aliases": [
+      "ВІЛ 1/2",
+      "Вірус імунодефіциту людини (HIV), антитіла до ВІЛ 1/2",
+      "Антитіла до ВІЛ",
+      "Антитела к ВИЧ",
+      "HIV 1/2"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "SYPHILIS_AB",
+    "category": "other",
+    "names": {
+      "uk": "Сифіліс, антитіла сумарні",
+      "ru": "Сифилис, антитела суммарные",
+      "en": "Treponema pallidum antibodies"
+    },
+    "aliases": [
+      "Сифіліс (Treponema pallidum), антитіла сумарні",
+      "Сифіліс, антитіла",
+      "Treponema pallidum антитіла",
+      "Сифилис антитела"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "SYPHILIS_RPR",
+    "category": "other",
+    "names": {
+      "uk": "Сифіліс, RPR",
+      "ru": "Сифилис, RPR",
+      "en": "Syphilis RPR"
+    },
+    "aliases": [
+      "RPR",
+      "Сифіліс (реагінові антитіла - RPR, в розведенні)",
+      "Сифіліс RPR"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "TOXO_IGG",
+    "category": "other",
+    "names": {
+      "uk": "Токсоплазмоз, антитіла IgG",
+      "ru": "Токсоплазмоз, антитела IgG",
+      "en": "Toxoplasma gondii IgG"
+    },
+    "aliases": [
+      "Токсоплазмоз IgG",
+      "Токсоплазмоз (Toxoplasma gondii), антитіла IgG",
+      "Toxoplasma gondii IgG"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "TOXO_IGM",
+    "category": "other",
+    "names": {
+      "uk": "Токсоплазмоз, антитіла IgM",
+      "ru": "Токсоплазмоз, антитела IgM",
+      "en": "Toxoplasma gondii IgM"
+    },
+    "aliases": [
+      "Токсоплазмоз IgM",
+      "Токсоплазмоз (Toxoplasma gondii), антитіла IgM",
+      "Toxoplasma gondii IgM"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "CMV_IGG",
+    "category": "other",
+    "names": {
+      "uk": "Цитомегаловірус, антитіла IgG",
+      "ru": "Цитомегаловирус, антитела IgG",
+      "en": "Cytomegalovirus IgG"
+    },
+    "aliases": [
+      "Цитомегаловірус IgG",
+      "Цитомегаловірус (CMV), IgG",
+      "CMV IgG",
+      "Цитомегаловирус IgG"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "CMV_IGM",
+    "category": "other",
+    "names": {
+      "uk": "Цитомегаловірус, антитіла IgM",
+      "ru": "Цитомегаловирус, антитела IgM",
+      "en": "Cytomegalovirus IgM"
+    },
+    "aliases": [
+      "Цитомегаловірус IgM",
+      "Цитомегаловірус (CMV), IgM",
+      "CMV IgM",
+      "Цитомегаловирус IgM"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "RUBELLA_IGG",
+    "category": "other",
+    "names": {
+      "uk": "Краснуха, антитіла IgG",
+      "ru": "Краснуха, антитела IgG",
+      "en": "Rubella virus IgG"
+    },
+    "aliases": [
+      "Краснуха IgG",
+      "Вірус краснухи (RuBella virus), антитіла IgG",
+      "Rubella IgG"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "RUBELLA_IGM",
+    "category": "other",
+    "names": {
+      "uk": "Краснуха, антитіла IgM",
+      "ru": "Краснуха, антитела IgM",
+      "en": "Rubella virus IgM"
+    },
+    "aliases": [
+      "Краснуха IgM",
+      "Вірус краснухи (RuBella virus), антитіла IgM",
+      "Rubella IgM"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "HSV12_IGG",
+    "category": "other",
+    "names": {
+      "uk": "Герпес простий 1/2 типу, антитіла IgG",
+      "ru": "Герпес простой 1/2 типа, IgG",
+      "en": "Herpes simplex virus 1/2 IgG"
+    },
+    "aliases": [
+      "Герпес простий 1/2 IgG",
+      "Вірус простого герпесу (HSV) 1/2 типів, IgG",
+      "Герпес простий, Herpes simplex, антитіла до типів 1/2 IgG",
+      "HSV 1/2 IgG"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "VZV_IGG",
+    "category": "other",
+    "names": {
+      "uk": "Вірус Varicella Zoster, антитіла IgG",
+      "ru": "Varicella Zoster, IgG",
+      "en": "Varicella zoster virus IgG"
+    },
+    "aliases": [
+      "Вірус Varicella Zoster (3 тип герпесу, VZV), IgG",
+      "VZV IgG",
+      "Вітряна віспа IgG"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "EBV_VCA_IGG",
+    "category": "other",
+    "names": {
+      "uk": "Вірус Епштейна-Барр VCA, антитіла IgG",
+      "ru": "Вирус Эпштейна-Барр VCA, IgG",
+      "en": "Epstein-Barr virus VCA IgG"
+    },
+    "aliases": [
+      "Вірус Епштейна-Барр (капсидний антиген, VCA), антитіла IgG",
+      "ВЕБ VCA IgG",
+      "EBV VCA IgG"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "HHV6_IGG",
+    "category": "other",
+    "names": {
+      "uk": "Вірус герпесу 6 типу, антитіла IgG",
+      "ru": "Вирус герпеса 6 типа, IgG",
+      "en": "Human herpesvirus 6 IgG"
+    },
+    "aliases": [
+      "Вірус герпесу 6 типу (HHV 6), антитіла IgG",
+      "HHV-6 IgG",
+      "ВГЛ-6 IgG"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "HPYLORI_AB",
+    "category": "other",
+    "names": {
+      "uk": "Helicobacter pylori, антитіла",
+      "ru": "Helicobacter pylori, антитела",
+      "en": "Helicobacter pylori antibodies"
+    },
+    "aliases": [
+      "HelicoBacter pylori, сумарні антитіла IgA/IgM/IgG",
+      "Хелікобактер, антитіла",
+      "H. pylori антитіла"
+    ],
+    "valueType": "text"
+  },
+  {
+    "code": "HPYLORI_AG_STOOL",
+    "category": "other",
+    "names": {
+      "uk": "Helicobacter pylori, антиген у калі",
+      "ru": "Helicobacter pylori, антиген в кале",
+      "en": "Helicobacter pylori stool antigen"
+    },
+    "aliases": [
+      "HelicoBacter pylori, антиген у калі",
+      "Хелікобактер, антиген у калі",
+      "H. pylori антиген"
+    ],
+    "valueType": "text"
   }
 ]

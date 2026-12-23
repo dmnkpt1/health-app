@@ -122,4 +122,5 @@ export type SettingKey =
   | 'storagePersisted'
   | 'pinnedBiomarkers'
   | 'claudeModel'
-  | 'declinedSuggestions';
+  | 'declinedSuggestions'
+  | 'demoProfileId';

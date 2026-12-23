@@ -5,7 +5,8 @@ import { applyRestore, openBackup, type OpenedBackup } from '@/backup/restore';
 import { BackupError } from '@/backup/errors';
 import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
-import { Field, Input } from '@/components/ui/field';
+import { Field } from '@/components/ui/field';
+import { PasswordInput } from '@/components/ui/password';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { formatDate } from '@/domain/dates';
 import { uk } from '@/i18n/uk';
@@ -112,6 +113,7 @@ export default function Restore() {
           className="sr-only"
           tabIndex={-1}
           aria-hidden="true"
+          aria-label={uk.restore.chooseFile}
           onChange={(e) => {
             setFile(e.target.files?.[0]);
             setError(undefined);
@@ -120,7 +122,7 @@ export default function Restore() {
         {file && <p className="break-all font-semibold">{file.name}</p>}
       </div>
       <Field label={uk.restore.password}>
-        {(p) => <Input {...p} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />}
+        {(p) => <PasswordInput {...p} autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />}
       </Field>
       {error && (
         <p role="alert" className="rounded-xl bg-danger-bg p-3 font-semibold text-danger">

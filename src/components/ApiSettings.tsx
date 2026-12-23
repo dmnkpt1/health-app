@@ -49,7 +49,7 @@ export function ApiSettings() {
         </Field>
       )}
       {/* Модель потрібна рідко — ховаємо, щоб не лякати технічним полем. */}
-      <details className="rounded-xl border-2 border-gray-300 px-3">
+      <details className="rounded-xl border-2 border-gray-300 px-2">
         <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
           {uk.api.advanced}
           <ChevronDown aria-hidden="true" />
@@ -62,7 +62,7 @@ export function ApiSettings() {
               <label
                 key={m}
                 className={cn(
-                  'flex min-h-touch cursor-pointer items-start gap-3 rounded-xl border-2 p-3',
+                  'flex min-h-touch cursor-pointer items-start gap-2 rounded-xl border-2 p-2',
                   current === m ? 'border-brand bg-brand-light' : 'border-gray-300',
                 )}
               >
@@ -74,7 +74,8 @@ export function ApiSettings() {
                   onChange={() => setSetting('claudeModel', m)}
                   className="mt-1 h-6 w-6 shrink-0 accent-brand"
                 />
-                <span>
+                {/* min-w-0: на 360 px зі шрифтом 130 % «Рекомендовано.» інакше виходить за картку. */}
+                <span className="min-w-0 break-words">
                   <span className="block font-semibold">{uk.api.models[m].name}</span>
                   <span className="block text-ink-muted">{uk.api.models[m].hint}</span>
                 </span>

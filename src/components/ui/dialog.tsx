@@ -14,6 +14,20 @@ interface DialogProps {
 export function Dialog({ open, onClose, title, children, footer }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  // Зміна адреси (кнопка «Назад» на Android, жест «назад» на iPhone, перехід за посиланням)
+  // закриває вікно, щоб воно не лишилось поверх іншого екрана (app-review №3).
+  useEffect(() => {
+    if (!open) return;
+    const close = () => onCloseRef.current();
+    window.addEventListener('popstate', close);
+    window.addEventListener('hashchange', close);
+    return () => {
+      window.removeEventListener('popstate', close);
+      window.removeEventListener('hashchange', close);
+    };
+  }, [open]);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;

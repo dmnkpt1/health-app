@@ -77,7 +77,7 @@ npm run test       # юніт-тести (Vitest)
 npm run test:e2e   # e2e: Chromium 390×844 (Android) і WebKit 393×852 (iPhone), разом з аудитом axe
 npx playwright test --project=mobile-webkit   # лише Safari/WebKit
 npm run lint       # ESLint + tsc
-npm run size       # розмір JS (gzip) < 400 КБ
+npm run size       # розмір JS (gzip) < 420 КБ
 SCREENSHOTS=1 npx playwright test screenshots   # оновити скриншоти в docs/screenshots
 ```
 

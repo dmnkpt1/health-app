@@ -15,7 +15,7 @@ export function FlagBadge({ flag, className }: { flag: Measurement['flag']; clas
   }
   return (
     <span
-      className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-danger-bg px-2 py-0.5 font-semibold text-danger', className)}
+      className={cn('inline-flex max-w-full items-center gap-1 rounded-full bg-danger-bg px-2 py-0.5 font-semibold text-danger', className)}
       title={uk.flags[flag]}
     >
       <span aria-hidden="true" className="inline-block h-3 w-3 rounded-full bg-danger" />

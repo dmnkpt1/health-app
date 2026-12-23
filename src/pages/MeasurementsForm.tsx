@@ -112,10 +112,21 @@ export default function MeasurementsForm() {
       const er: { name?: string; value?: string } = {};
       if (!r.name.trim()) er.name = uk.measurements.nameRequired;
       if (!r.value.trim()) er.value = uk.measurements.valueRequired;
+      // Числовий показник словника: «abc» чи «4,5,6» не зберігаємо як текст (qa BM-05).
+      // Свої назви й текстові показники («негативно») приймають будь-який текст.
+      else if (getBiomarker(r.code)?.valueType === 'number' && parseNumber(r.value) === undefined) er.value = uk.measurements.valueNotNumber;
       if (er.name || er.value) errs[r.key] = er;
     }
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    if (Object.keys(errs).length) {
+      // Після рендеру помилок: прокрутити до першого поля з помилкою і поставити фокус.
+      setTimeout(() => {
+        const el = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+        el?.scrollIntoView({ block: 'center' });
+        el?.focus({ preventScroll: true });
+      }, 0);
+      return;
+    }
     setSaving(true);
     try {
       await replaceDocumentMeasurements(doc, filled.map(rowToDraft));

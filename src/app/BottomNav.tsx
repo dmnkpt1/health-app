@@ -22,8 +22,12 @@ function useFitLabels() {
     if (!ul) return;
     const fit = () => {
       ul.style.removeProperty('--nav-fit');
-      if (ul.scrollWidth > ul.clientWidth) {
-        ul.style.setProperty('--nav-fit', String(Math.max(0.6, (ul.clientWidth / ul.scrollWidth) * 0.97)));
+      // Зменшується лише підпис, а іконки — ні, тож за один крок не завжди вміщується
+      // (360 px, 130 %: меню ширше за екран на 6 px). Підганяємо за кілька кроків.
+      let f = 1;
+      for (let i = 0; i < 6 && ul.scrollWidth > ul.clientWidth && f > 0.6; i++) {
+        f = Math.max(0.6, f * (ul.clientWidth / ul.scrollWidth) * 0.97);
+        ul.style.setProperty('--nav-fit', String(f));
       }
     };
     fit();

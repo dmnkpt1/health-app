@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
 import type { StoredFile } from '@/db/types';
 import { useObjectUrl } from '@/lib/useObjectUrl';
@@ -36,6 +36,10 @@ export function PageViewer({ files }: { files: StoredFile[] }) {
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [width, setWidth] = useState(0);
+  // Висота попередньої сторінки, поки нова не намалювалась. Без цього вікно перегляду на мить
+  // стискається до нуля, браузер зсуває прокрутку і зображення «тікає» з екрана (app-review №14).
+  const [holdHeight, setHoldHeight] = useState<number>();
+  const release = useCallback(() => setHoldHeight(undefined), []);
   const boxRef = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<{ startX: number; startY: number; pinchDist?: number; pinchZoom?: number }>({
@@ -56,9 +60,13 @@ export function PageViewer({ files }: { files: StoredFile[] }) {
   const page = pages[Math.min(index, total - 1)];
 
   function go(delta: number) {
-    setIndex((i) => Math.min(total - 1, Math.max(0, i + delta)));
+    const next = Math.min(total - 1, Math.max(0, index + delta));
+    if (next === index) return;
+    if (boxRef.current) setHoldHeight(boxRef.current.offsetHeight);
+    setIndex(next);
     setZoom(1);
   }
+
 
   const dist = () => {
     const [a, b] = [...pointers.current.values()];
@@ -113,14 +121,14 @@ export function PageViewer({ files }: { files: StoredFile[] }) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        style={{ touchAction: zoom === 1 ? 'pan-y' : 'pan-x pan-y' }}
+        style={{ touchAction: zoom === 1 ? 'pan-y' : 'pan-x pan-y', minHeight: holdHeight }}
         className="max-h-[70vh] overflow-auto rounded-xl border-2 border-gray-300 bg-gray-100"
       >
         {width > 0 &&
           (page.pdfPage ? (
-            <PdfPage key={`${page.file.id}-${page.pdfPage}`} blob={page.file.blob} pageNumber={page.pdfPage} width={contentWidth} />
+            <PdfPage key={`${page.file.id}-${page.pdfPage}`} blob={page.file.blob} pageNumber={page.pdfPage} width={contentWidth} onReady={release} />
           ) : (
-            <ImagePage key={page.file.id} blob={page.file.blob} width={contentWidth} index={index} />
+            <ImagePage key={page.file.id} blob={page.file.blob} width={contentWidth} index={index} onReady={release} />
           ))}
       </div>
 
@@ -148,7 +156,7 @@ export function PageViewer({ files }: { files: StoredFile[] }) {
   );
 }
 
-function ImagePage({ blob, width, index }: { blob: Blob; width: number; index: number }) {
+function ImagePage({ blob, width, index, onReady }: { blob: Blob; width: number; index: number; onReady: () => void }) {
   const url = useObjectUrl(blob);
   if (!url) return null;
   return (
@@ -157,13 +165,15 @@ function ImagePage({ blob, width, index }: { blob: Blob; width: number; index: n
       alt={uk.add.pageN(index + 1)}
       data-testid="page-image"
       draggable={false}
+      onLoad={onReady}
+      onError={onReady}
       style={{ width, maxWidth: 'none' }}
       className="block h-auto select-none"
     />
   );
 }
 
-function PdfPage({ blob, pageNumber, width }: { blob: Blob; pageNumber: number; width: number }) {
+function PdfPage({ blob, pageNumber, width, onReady }: { blob: Blob; pageNumber: number; width: number; onReady: () => void }) {
   const holder = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
@@ -181,15 +191,19 @@ function PdfPage({ blob, pageNumber, width }: { blob: Blob; pageNumber: number; 
         canvas.dataset.testid = 'pdf-page';
         holder.current.replaceChildren(canvas);
         setState('ready');
+        onReady();
       } catch {
-        if (!cancelled) setState('error');
+        if (!cancelled) {
+          setState('error');
+          onReady();
+        }
       }
     }, 120);
     return () => {
       cancelled = true;
       clearTimeout(t);
     };
-  }, [blob, pageNumber, width]);
+  }, [blob, pageNumber, width, onReady]);
   return (
     <div style={{ width, minHeight: state === 'ready' ? undefined : '12rem' }} className="relative">
       <div ref={holder} />

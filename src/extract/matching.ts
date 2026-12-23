@@ -42,6 +42,13 @@ for (const b of BIOMARKERS) {
 
 const byCode = new Map(BIOMARKERS.map((b) => [b.code, b]));
 
+// Параметри УЗД (category: imaging) у нечіткому збігу не беруть участі: «довжина» і «товщина»,
+// «ПЗР» і «ККР», «BI-RADS» і «TI-RADS» відрізняються на 1–2 літери, а означають різне
+// (docs/research/ultrasound-params.md, знахідка 4). Для них — лише точний збіг або ручний вибір.
+const fuzzyIndex = [...aliasIndex]
+  .map(([alias, codes]) => [alias, codes.filter((c) => byCode.get(c)?.category !== 'imaging')] as const)
+  .filter(([alias, codes]) => alias.length > 5 && codes.length > 0);
+
 // Пари «відсоток / абсолютна кількість» за кодом: NEUT_PCT ↔ NEUT_ABS, LYMPH_PCT ↔ LYMPH_ABS…
 const PAIR_SUFFIX = /_(PCT|ABS)$/;
 const siblingsOf = new Map<string, string[]>();
@@ -141,7 +148,7 @@ function result(codes: string[], unit: string | undefined, via: MatchResult['via
 
 /**
  * Латинський код із %/# → точний збіг з aliases → aliasOverrides користувача → нечіткий збіг
- * (≤ 2 правки, назви > 5 символів). Для точного і нечіткого збігу одиниця з бланка обирає
+ * (≤ 2 правки, назви > 5 символів, без параметрів УЗД). Для точного і нечіткого збігу одиниця з бланка обирає
  * між відсотком і абсолютною кількістю.
  */
 export function matchName(rawName: string, overrides: AliasOverrides = {}, unit?: string): MatchResult {
@@ -157,8 +164,7 @@ export function matchName(rawName: string, overrides: AliasOverrides = {}, unit?
   if (n.length <= 5) return {};
   let best: { codes: string[]; d: number } | undefined;
   let tie = false;
-  for (const [alias, codes] of aliasIndex) {
-    if (alias.length <= 5) continue;
+  for (const [alias, codes] of fuzzyIndex) {
     const d = levenshtein(n, alias, 2);
     if (d > 2) continue;
     if (!best || d < best.d) {

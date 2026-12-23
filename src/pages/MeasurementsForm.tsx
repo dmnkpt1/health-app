@@ -14,6 +14,7 @@ import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
 import { uk } from '@/i18n/uk';
+import { useFocusFirstError } from '@/lib/focusFirstError';
 
 export interface Row {
   key: string;
@@ -30,6 +31,9 @@ export interface Row {
   /** Назва як на бланку (для розпізнаних рядків) — зберігається в rawName. */
   origName?: string;
   confidence?: 'high' | 'medium' | 'low';
+  /** Імеджинг: мітка утворення і умови виміру (необовʼязкові). */
+  lesionLabel?: string;
+  context?: string;
 }
 
 export const emptyRow = (): Row => ({ key: crypto.randomUUID(), name: '', value: '', unit: '', refLow: '', refHigh: '', refText: '' });
@@ -55,6 +59,8 @@ export function rowToDraft(r: Row): MeasurementDraft {
     refText: r.refText.trim() || undefined,
     flag: r.flag,
     source: r.source,
+    lesionLabel: r.lesionLabel?.trim() || undefined,
+    context: r.context?.trim() || undefined,
   };
 }
 
@@ -67,6 +73,7 @@ export default function MeasurementsForm() {
   const [doc, setDoc] = useState<MedDocument | null>();
   const [rows, setRows] = useState<Row[]>([]);
   const [errors, setErrors] = useState<Record<string, { name?: string; value?: string }>>({});
+  const [formRef, focusError] = useFocusFirstError();
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -89,6 +96,8 @@ export default function MeasurementsForm() {
               refText: m.refText ?? '',
               flag: m.flag,
               source: m.source,
+              lesionLabel: m.lesionLabel,
+              context: m.context,
             }))
           : [emptyRow()],
       );
@@ -119,12 +128,7 @@ export default function MeasurementsForm() {
     }
     setErrors(errs);
     if (Object.keys(errs).length) {
-      // Після рендеру помилок: прокрутити до першого поля з помилкою і поставити фокус.
-      setTimeout(() => {
-        const el = document.querySelector<HTMLElement>('[aria-invalid="true"]');
-        el?.scrollIntoView({ block: 'center' });
-        el?.focus({ preventScroll: true });
-      }, 0);
+      focusError();
       return;
     }
     setSaving(true);
@@ -139,7 +143,7 @@ export default function MeasurementsForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">{uk.measurements.title}</h1>
         <p className="text-lg font-semibold">
@@ -202,6 +206,8 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
   const choose = (b: Biomarker) =>
     onChange({ code: b.code, name: b.names.uk, unit: row.unit || b.canonicalUnit || '' });
   const imaging = imagingOptions(imagingAreas, row);
+  // Мітку утворення й умови виміру показуємо лише для УЗД / МРТ: в аналізах крові вони зайві.
+  const showImagingDetails = !!imagingAreas || biomarker?.category === 'imaging' || !!row.lesionLabel || !!row.context;
 
   return (
     <li
@@ -245,13 +251,16 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         <label htmlFor={`${uid}-name`} className="block font-semibold">
           {uk.measurements.biomarker}
         </label>
+        {/* Підказка — над полем, а не в placeholder: той обрізався при великому шрифті й зникав при введенні. */}
+        <p id={`${uid}-name-hint`} className="text-ink-muted">
+          {uk.measurements.biomarkerHint}
+        </p>
         <Input
           id={`${uid}-name`}
           value={row.name}
           autoComplete="off"
-          placeholder={uk.measurements.biomarkerPlaceholder}
           aria-invalid={errors?.name ? true : undefined}
-          aria-describedby={`${uid}-status`}
+          aria-describedby={`${uid}-name-hint ${uid}-status`}
           onFocus={() => setFocused(true)}
           onBlur={() => setTimeout(() => setFocused(false), 200)}
           onChange={(e) => onChange({ name: e.target.value, code: undefined })}
@@ -287,7 +296,8 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      {/* Дві колонки, якщо «нг/мл» і «Норма від» вміщаються (мін. 7,5rem росте з текстом); інакше одна. */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-3">
         <div className="space-y-1">
           <label htmlFor={`${uid}-value`} className="block font-semibold">
             {uk.measurements.value}
@@ -320,7 +330,8 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3">
+      {/* Дві колонки, якщо «нг/мл» і «Норма від» вміщаються (мін. 7,5rem росте з текстом); інакше одна. */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-3">
         <div className="space-y-1">
           <label htmlFor={`${uid}-lo`} className="block font-semibold">
             {uk.measurements.refLow}
@@ -338,13 +349,46 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         <label htmlFor={`${uid}-rt`} className="block font-semibold">
           {uk.measurements.refText}
         </label>
+        <p id={`${uid}-rt-hint`} className="text-ink-muted">
+          {uk.measurements.refTextHint}
+        </p>
         <Input
           id={`${uid}-rt`}
           value={row.refText}
-          placeholder={uk.measurements.refTextPlaceholder}
+          aria-describedby={`${uid}-rt-hint`}
           onChange={(e) => onChange({ refText: e.target.value })}
         />
       </div>
+      {showImagingDetails && (
+        <>
+          <div className="space-y-1">
+            <label htmlFor={`${uid}-lesion`} className="block font-semibold">
+              {uk.imaging.lesionLabel} <span className="font-normal text-ink-muted">({uk.common.optional})</span>
+            </label>
+            <Input
+              id={`${uid}-lesion`}
+              value={row.lesionLabel ?? ''}
+              placeholder={uk.imaging.lesionPlaceholder}
+              aria-describedby={`${uid}-lesion-hint`}
+              onChange={(e) => onChange({ lesionLabel: e.target.value })}
+            />
+            <p id={`${uid}-lesion-hint`} className="text-ink-muted">
+              {uk.imaging.lesionHint}
+            </p>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor={`${uid}-context`} className="block font-semibold">
+              {uk.imaging.context} <span className="font-normal text-ink-muted">({uk.common.optional})</span>
+            </label>
+            <Input
+              id={`${uid}-context`}
+              value={row.context ?? ''}
+              placeholder={uk.imaging.contextPlaceholder}
+              onChange={(e) => onChange({ context: e.target.value })}
+            />
+          </div>
+        </>
+      )}
     </li>
   );
 }

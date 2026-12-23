@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowUp, Camera, FileUp, ScanText, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Camera, FileUp, ScanText, X } from 'lucide-react';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { useToast } from '@/app/ToastProvider';
 import { createDocument, getDocument, listInstitutions, updateDocument, type PreparedFile } from '@/db/repositories/documents';
@@ -10,7 +10,11 @@ import { DOCUMENT_KINDS, SUGGESTION_AREAS, TITLE_SUGGESTIONS } from '@/data/docu
 import { BODY_AREAS } from '@/data/bodyAreas';
 import { isIsoDate, todayIso } from '@/domain/dates';
 import { FileProblem, prepareFile } from '@/files/prepare';
-import { requestPersistOnce } from '@/pwa/persist';
+import { requestPersistence } from '@/pwa/persist';
+import { mustInstallFirst } from '@/pwa/ios';
+import { quotaError } from '@/db/resilience';
+import { formatBytes } from '@/domain/numbers';
+import { InstallFirstWarning } from '@/components/InstallFirstWarning';
 import { takeSharedFiles } from '@/pwa/sharedFiles';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
@@ -21,6 +25,7 @@ import { uk } from '@/i18n/uk';
 import { KindIcon } from '@/components/KindIcon';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { db } from '@/db/schema';
+import { useFocusFirstError } from '@/lib/focusFirstError';
 
 interface PageItem {
   key: string;
@@ -51,9 +56,20 @@ export default function AddDocument() {
   const [date, setDate] = useState(todayIso());
   const [institution, setInstitution] = useState('');
   const [bodyAreas, setBodyAreas] = useState<string[]>([]);
+  // Інші аналізи на тому самому бланку (MedDocument.tags).
+  const [tags, setTags] = useState<string[]>([]);
+  const [customTag, setCustomTag] = useState('');
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Errors>({});
+  // Помилка збереження, яку треба бачити довше за toast (немає місця): форма лишається заповненою.
+  const [saveError, setSaveError] = useState<{ title: string; text: string }>();
+  const saveErrorRef = useRef<HTMLDivElement>(null);
+  // Фокус на повідомлення про помилку, щоб його прочитав і читач екрана.
+  useEffect(() => {
+    if (saveError) saveErrorRef.current?.focus();
+  }, [saveError]);
   const [saving, setSaving] = useState(false);
+  const [formRef, focusError] = useFocusFirstError();
   const [loaded, setLoaded] = useState(!isEdit);
   const cameraRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -72,6 +88,7 @@ export default function AddDocument() {
       setDate(d.date);
       setInstitution(d.institution ?? '');
       setBodyAreas(d.bodyAreas);
+      setTags(d.tags ?? []);
       setNotes(d.notes ?? '');
       setLoaded(true);
     });
@@ -134,7 +151,8 @@ export default function AddDocument() {
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
-      document.querySelector<HTMLElement>('[aria-invalid="true"], [data-error="true"]')?.focus();
+      // Помилки вгорі форми, а кнопка «Зберегти» внизу: прокручуємо до першої і ставимо фокус.
+      focusError();
       return;
     }
     if (!isEdit && hasKey && recognize) {
@@ -147,28 +165,46 @@ export default function AddDocument() {
   async function save(withRecognition: boolean) {
     setConsentOpen(false);
     setSaving(true);
+    setSaveError(undefined);
     try {
-      const fields = { kind: kind!, title, date, institution, bodyAreas, notes };
+      const fields = { kind: kind!, title, date, institution, bodyAreas, notes, tags };
       if (isEdit) {
         await updateDocument(editId!, fields);
         toast(uk.add.updated);
         navigate(`/documents/${editId}`, { replace: true });
       } else {
         const doc = await createDocument({ profileId: profile.id, ...fields }, pages.map((p) => p.prepared));
-        void requestPersistOnce();
+        void requestPersistence();
         toast(uk.add.saved);
         navigate(withRecognition ? `/documents/${doc.id}/review` : `/documents/${doc.id}`, { replace: true });
       }
-    } catch {
-      toast(uk.errors.saveFailed, 'error');
+    } catch (e) {
+      const q = quotaError(e);
+      if (q) {
+        const need = q.requested && q.quota !== undefined ? ' ' + uk.storage.quotaNeed(formatBytes(q.requested)) : '';
+        setSaveError({ title: uk.storage.quotaTitle, text: uk.storage.quota + need });
+      } else toast(uk.errors.saveFailed, 'error');
       setSaving(false);
     }
   }
 
   if (!loaded) return <p>{uk.common.loading}</p>;
 
+  if (!isEdit && mustInstallFirst()) {
+    return (
+      <div className="space-y-5">
+        <h1 className="text-2xl font-bold">{uk.add.title}</h1>
+        <InstallFirstWarning />
+        <p>{uk.installFirst.addDisabled}</p>
+        <Button variant="secondary" block onClick={() => navigate('/')}>
+          {uk.common.back}
+        </Button>
+      </div>
+    );
+  }
+
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-6">
       <h1 className="text-2xl font-bold">{isEdit ? uk.add.editTitle : uk.add.title}</h1>
 
       {!isEdit && (
@@ -194,6 +230,7 @@ export default function AddDocument() {
             className="sr-only"
             tabIndex={-1}
             aria-hidden="true"
+            aria-label={uk.add.takePhoto}
             onChange={onPick}
           />
           <input
@@ -205,6 +242,7 @@ export default function AddDocument() {
             className="sr-only"
             tabIndex={-1}
             aria-hidden="true"
+            aria-label={uk.add.chooseFile}
             onChange={onPick}
           />
           {errors.files && (
@@ -218,23 +256,16 @@ export default function AddDocument() {
             </p>
           )}
           {pages.length > 0 && (
-            <ol className="grid grid-cols-2 gap-3" data-testid="page-list">
+            // Дві колонки, якщо кнопки «Прибрати» тощо вміщаються (7,5rem росте разом з текстом); інакше одна.
+            <ol className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-3" data-testid="page-list">
               {pages.map((p, i) => (
                 <PagePreview
                   key={p.key}
                   item={p}
                   index={i}
                   onRemove={() => setPages((cur) => cur.filter((x) => x.key !== p.key))}
-                  onMoveUp={
-                    i > 0
-                      ? () =>
-                          setPages((cur) => {
-                            const next = [...cur];
-                            [next[i - 1], next[i]] = [next[i]!, next[i - 1]!];
-                            return next;
-                          })
-                      : undefined
-                  }
+                  onMoveUp={i > 0 ? () => setPages((cur) => swap(cur, i - 1, i)) : undefined}
+                  onMoveDown={i < pages.length - 1 ? () => setPages((cur) => swap(cur, i, i + 1)) : undefined}
                 />
               ))}
             </ol>
@@ -300,11 +331,13 @@ export default function AddDocument() {
           </div>
         )}
 
+        {kind && <TagsField kind={kind} title={title} tags={tags} onChange={setTags} custom={customTag} onCustom={setCustomTag} />}
+
         <Field label={uk.add.date} error={errors.date}>
           {(p) => <Input {...p} type="date" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />}
         </Field>
 
-        <Field label={uk.add.institution} optional>
+        <Field label={uk.add.institution} hint={uk.add.institutionHint} optional>
           {(p) => (
             <>
               <Input
@@ -312,7 +345,6 @@ export default function AddDocument() {
                 list="institutions"
                 value={institution}
                 autoComplete="off"
-                placeholder={uk.add.institutionPlaceholder}
                 onChange={(e) => setInstitution(e.target.value)}
               />
               <datalist id="institutions">
@@ -371,6 +403,13 @@ export default function AddDocument() {
         onCancel={() => setConsentOpen(false)}
       />
 
+      {saveError && (
+        <div ref={saveErrorRef} id="save-error" role="alert" tabIndex={-1} data-testid="save-error" className="space-y-1 rounded-xl border-2 border-danger bg-danger-bg p-4 outline-none">
+          <p className="text-lg font-bold text-danger">{saveError.title}</p>
+          <p>{saveError.text}</p>
+        </div>
+      )}
+
       <div className="flex flex-col gap-3">
         <Button type="submit" size="lg" block disabled={saving || processing > 0}>
           {saving ? uk.common.saving : uk.common.save}
@@ -383,7 +422,22 @@ export default function AddDocument() {
   );
 }
 
-function PagePreview({ item, index, onRemove, onMoveUp }: { item: PageItem; index: number; onRemove: () => void; onMoveUp?: () => void }) {
+function swap<T>(list: T[], a: number, b: number): T[] {
+  const next = [...list];
+  [next[a], next[b]] = [next[b]!, next[a]!];
+  return next;
+}
+
+interface PagePreviewProps {
+  item: PageItem;
+  index: number;
+  onRemove: () => void;
+  onMoveUp?: () => void;
+  onMoveDown?: () => void;
+}
+
+/** Мініатюра сторінки з підписаними кнопками «Вище» / «Нижче» / «Прибрати» (app-review №12). */
+function PagePreview({ item, index, onRemove, onMoveUp, onMoveDown }: PagePreviewProps) {
   const url = useObjectUrl(item.prepared.thumbnail ?? (item.prepared.mime.startsWith('image/') ? item.prepared.blob : undefined));
   const n = index + 1;
   return (
@@ -395,16 +449,81 @@ function PagePreview({ item, index, onRemove, onMoveUp }: { item: PageItem; inde
         {uk.add.pageN(n)}
         {item.prepared.pageCount && item.prepared.pageCount > 1 ? ` (PDF, ${item.prepared.pageCount})` : ''}
       </p>
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2">
         {onMoveUp && (
-          <Button variant="secondary" size="icon" onClick={onMoveUp} aria-label={uk.add.movePageUp(n)}>
-            <ArrowUp aria-hidden="true" />
+          <Button variant="secondary" block className="px-2" onClick={onMoveUp} aria-label={uk.add.movePageUp(n)}>
+            <ArrowUp aria-hidden="true" /> {uk.add.pageUp}
           </Button>
         )}
-        <Button variant="dangerOutline" size="icon" onClick={onRemove} aria-label={uk.add.removePage(n)}>
-          <X aria-hidden="true" />
+        {onMoveDown && (
+          <Button variant="secondary" block className="px-2" onClick={onMoveDown} aria-label={uk.add.movePageDown(n)}>
+            <ArrowDown aria-hidden="true" /> {uk.add.pageDown}
+          </Button>
+        )}
+        <Button variant="dangerOutline" block className="px-2" onClick={onRemove} aria-label={uk.add.removePage(n)}>
+          <X aria-hidden="true" /> {uk.add.pageRemove}
         </Button>
       </div>
     </li>
+  );
+}
+
+interface TagsFieldProps {
+  kind: DocumentKind;
+  title: string;
+  tags: string[];
+  onChange: (tags: string[]) => void;
+  custom: string;
+  onCustom: (v: string) => void;
+}
+
+/** «Що ще є в цьому документі?» — ті самі підказки назв, що й для назви, плюс своя назва. */
+function TagsField({ kind, title, tags, onChange, custom, onCustom }: TagsFieldProps) {
+  const has = (t: string) => tags.some((x) => x.toLowerCase() === t.toLowerCase());
+  const toggle = (t: string) => onChange(has(t) ? tags.filter((x) => x.toLowerCase() !== t.toLowerCase()) : [...tags, t]);
+  const suggestions = TITLE_SUGGESTIONS[kind].filter((s) => s !== title.trim());
+  const extra = tags.filter((t) => !suggestions.some((s) => s.toLowerCase() === t.toLowerCase()));
+  const addCustom = () => {
+    const v = custom.trim();
+    if (v && !has(v)) onChange([...tags, v]);
+    onCustom('');
+  };
+  return (
+    <fieldset className="space-y-2">
+      <legend className="font-semibold">
+        {uk.add.tags} <span className="font-normal text-ink-muted">({uk.common.optional})</span>
+      </legend>
+      <p className="text-ink-muted">{uk.add.tagsHint}</p>
+      <div className="flex flex-wrap gap-2" data-testid="tag-suggestions">
+        {suggestions.map((s) => (
+          <Chip key={s} selected={has(s)} onClick={() => toggle(s)}>
+            {s}
+          </Chip>
+        ))}
+        {extra.map((t) => (
+          <Chip key={t} selected onClick={() => toggle(t)} aria-label={uk.add.tagRemove(t)}>
+            {t}
+          </Chip>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Input
+          className="min-w-[10rem] flex-1"
+          aria-label={uk.add.tagCustom}
+          placeholder={uk.add.tagCustom}
+          value={custom}
+          onChange={(e) => onCustom(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              addCustom();
+            }
+          }}
+        />
+        <Button variant="secondary" onClick={addCustom} disabled={!custom.trim()}>
+          {uk.add.tagAdd}
+        </Button>
+      </div>
+    </fieldset>
   );
 }

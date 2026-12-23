@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { useToast } from '@/app/ToastProvider';
@@ -11,6 +11,9 @@ import { Chip } from '@/components/ui/chip';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { Field, Input, Textarea } from '@/components/ui/field';
 import { uk } from '@/i18n/uk';
+import { useFocusFirstError } from '@/lib/focusFirstError';
+import { loadMedications, type Medication } from '@/data/medications';
+import { searchMedications, type MedicationHit } from '@/domain/medicationSearch';
 
 const TYPES: EventType[] = ['medication', 'diagnosis', 'procedure', 'lifestyle', 'note'];
 
@@ -35,9 +38,32 @@ export default function EventForm() {
   const [confirmed, setConfirmed] = useState(false);
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Errors>({});
+  const [formRef, focusError] = useFocusFirstError();
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(!isEdit);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // Довідник ліків вантажиться лише для типу «Ліки»; без нього форма працює як раніше.
+  const [meds, setMeds] = useState<Medication[]>([]);
+  const [nameFocused, setNameFocused] = useState(false);
+  // Показники, підставлені з довідника: під ними підпис «Зазвичай контролюють — уточніть у лікаря».
+  const [fromDictionary, setFromDictionary] = useState<string[]>([]);
+  useEffect(() => {
+    if (type !== 'medication' || meds.length) return;
+    loadMedications().then(setMeds, () => {});
+  }, [type, meds.length]);
+  const medHits = useMemo(
+    () => (type === 'medication' && nameFocused ? searchMedications(meds, title) : []),
+    [type, nameFocused, meds, title],
+  );
+
+  function chooseMedication(h: MedicationHit) {
+    setTitle(h.title);
+    setErrors((x) => ({ ...x, title: undefined }));
+    setNameFocused(false);
+    const known = h.med.relatedBiomarkers;
+    setRelated((cur) => [...new Set([...cur, ...known])]);
+    setFromDictionary(known);
+  }
 
   useEffect(() => {
     if (!id) return;
@@ -63,7 +89,7 @@ export default function EventForm() {
     if (endDate && isIsoDate(startDate) && endDate < startDate) e.endDate = uk.events.endBeforeStart;
     setErrors(e);
     if (Object.keys(e).length) {
-      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      focusError();
       return;
     }
     setSaving(true);
@@ -84,7 +110,7 @@ export default function EventForm() {
   if (!loaded) return <p>{uk.common.loading}</p>;
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-5">
       <h1 className="text-2xl font-bold">{isEdit ? uk.events.editTitle : uk.events.newTitle}</h1>
 
       <fieldset className="space-y-2">
@@ -98,9 +124,38 @@ export default function EventForm() {
         </div>
       </fieldset>
 
-      <Field label={uk.events.name} error={errors.title}>
-        {(p) => <Input {...p} value={title} placeholder={uk.events.namePlaceholder} onChange={(e) => setTitle(e.target.value)} />}
+      <Field label={uk.events.name} hint={type === 'medication' ? uk.events.medNameHint : undefined} error={errors.title}>
+        {(p) => (
+          <Input
+            {...p}
+            value={title}
+            autoComplete="off"
+            placeholder={uk.events.namePlaceholder}
+            onFocus={() => setNameFocused(true)}
+            onBlur={() => setTimeout(() => setNameFocused(false), 200)}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              setNameFocused(true);
+            }}
+          />
+        )}
       </Field>
+      {medHits.length > 0 && (
+        <div role="group" aria-label={uk.events.medSuggestions} className="-mt-3 flex flex-col gap-2">
+          <p className="font-semibold">{uk.events.medSuggestions}</p>
+          {medHits.map((h) => (
+            <button
+              key={h.label}
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => chooseMedication(h)}
+              className="min-h-touch rounded-xl border-2 border-brand bg-brand-light px-3 py-2 text-left font-semibold"
+            >
+              {h.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <Field label={uk.events.startDate} error={errors.startDate}>
         {(p) => <Input {...p} type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />}
@@ -122,7 +177,14 @@ export default function EventForm() {
         </label>
       )}
 
-      <BiomarkerPicker profileId={profile.id} selected={related} onChange={setRelated} label={uk.events.related} hint={uk.events.relatedHint} />
+      <BiomarkerPicker
+        profileId={profile.id}
+        selected={related}
+        onChange={setRelated}
+        label={uk.events.related}
+        hint={uk.events.relatedHint}
+        note={related.some((c) => fromDictionary.includes(c)) ? uk.events.relatedFromDictionary : undefined}
+      />
 
       <Field label={uk.events.notes} optional>
         {(p) => <Textarea {...p} value={notes} onChange={(e) => setNotes(e.target.value)} />}

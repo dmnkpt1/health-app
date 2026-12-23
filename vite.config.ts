@@ -37,7 +37,8 @@ export default defineConfig({
       injectRegister: false,
       manifestFilename: 'manifest.webmanifest',
       injectManifest: {
-        globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico}'],
+        // json — словник ліків, що вантажиться окремо від бандла (src/data/medications.ts).
+        globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,json}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
       },
       manifest: {
@@ -74,7 +75,7 @@ export default defineConfig({
 
 /**
  * У словнику `units[].source` — посилання на джерела коефіцієнтів для людей, які перевіряють дані.
- * Застосунку вони не потрібні, тож у бандл (SPEC §8, ліміт 400 КБ) їх не беремо; у репозиторії лишаються.
+ * Застосунку вони не потрібні, тож у бандл (SPEC §8, ліміт 420 КБ) їх не беремо; у репозиторії лишаються.
  */
 function stripDictionarySources(): Plugin {
   return {

@@ -1,0 +1,67 @@
+diff --git a/src/app/Header.tsx b/src/app/Header.tsx
+index 147ab05..8b93d49 100644
+--- a/src/app/Header.tsx
++++ b/src/app/Header.tsx
+@@ -26,10 +26,10 @@ function BackButton() {
+     <button
+       type="button"
+       onClick={() => (key !== 'default' ? navigate(-1) : navigate(parentPath(pathname)))}
+-      className="flex min-h-touch shrink-0 items-center gap-0.5 rounded-xl pl-1 pr-3 font-semibold text-brand hover:bg-brand-light"
++      className="flex min-h-touch shrink-0 items-center gap-0.5 rounded-xl pl-1 pr-2 font-semibold text-brand hover:bg-brand-light"
+       data-testid="header-back"
+     >
+-      <ChevronLeft aria-hidden="true" className="h-7 w-7" />
++      <ChevronLeft aria-hidden="true" className="h-6 w-6" />
+       {uk.common.back}
+     </button>
+   );
+@@ -37,23 +37,27 @@ function BackButton() {
+ 
+ export function Header() {
+   const { profiles, active, setActive } = useProfiles();
++  const { pathname } = useLocation();
++  // На вкладених екранах поруч стоїть «‹ Назад»: на вузькому телефоні з великим текстом імʼя
++  // не вміщається, тож показуємо лише аватар (імʼя лишається в назві кнопки для читачів екрана).
++  const nested = !TOP_LEVEL.has(pathname);
+   const [open, setOpen] = useState(false);
+   const [adding, setAdding] = useState(false);
+   if (!active) return null;
+   return (
+     <header className="pt-safe sticky top-0 z-30 border-b border-gray-300 bg-white">
+-      <div className="mx-auto flex max-w-2xl items-center justify-between gap-1 px-2 py-2">
++      <div className="mx-auto flex max-w-2xl items-center justify-between gap-1 px-1 py-2">
+         <BackButton />
+         <button
+           type="button"
+           onClick={() => setOpen(true)}
+-          className="flex min-h-touch min-w-0 flex-1 items-center gap-2 rounded-xl px-2 text-left hover:bg-brand-light"
++          className={`flex min-h-touch min-w-0 flex-1 items-center rounded-xl text-left hover:bg-brand-light ${nested ? 'gap-1 px-1' : 'gap-2 px-2'}`}
+           aria-haspopup="dialog"
+         >
+           <Avatar profile={active} />
+           {/* Назва кнопки містить видимий текст (WCAG 2.5.3): «Чия картка: Мама». */}
+           <span className="sr-only">{uk.profile.switcherLabel}: </span>
+-          <span className="truncate text-lg font-bold">{active.name}</span>
++          <span className={nested ? 'sr-only' : 'truncate text-lg font-bold'}>{active.name}</span>
+           <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0" />
+         </button>
+         <Link to="/settings" className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'shrink-0' })} aria-label={uk.nav.settings}>
+diff --git a/src/app/BottomNav.tsx b/src/app/BottomNav.tsx
+index 6ccb46a..a76339a 100644
+--- a/src/app/BottomNav.tsx
++++ b/src/app/BottomNav.tsx
+@@ -22,8 +22,12 @@ function useFitLabels() {
+     if (!ul) return;
+     const fit = () => {
+       ul.style.removeProperty('--nav-fit');
+-      if (ul.scrollWidth > ul.clientWidth) {
+-        ul.style.setProperty('--nav-fit', String(Math.max(0.6, (ul.clientWidth / ul.scrollWidth) * 0.97)));
++      // Зменшується лише підпис, а іконки — ні, тож за один крок не завжди вміщується
++      // (360 px, 130 %: меню ширше за екран на 6 px). Підганяємо за кілька кроків.
++      let f = 1;
++      for (let i = 0; i < 6 && ul.scrollWidth > ul.clientWidth && f > 0.6; i++) {
++        f = Math.max(0.6, f * (ul.clientWidth / ul.scrollWidth) * 0.97);
++        ul.style.setProperty('--nav-fit', String(f));
+       }
+     };
+     fit();

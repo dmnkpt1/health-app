@@ -1,4 +1,5 @@
 // P1-кейси з docs/qa/qa-test-cases.md, яких не було в інших e2e. ID кейсу — на початку назви тесту.
+// BK-02 (пароль коротший за 8) покриває review-fixes.spec.ts › №6.
 // Claude API ніколи не викликається насправді: page.route перехоплює запити (як у recognize.spec.ts).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -182,24 +183,13 @@ test.describe('Резервна копія', () => {
     await page.getByRole('link', { name: 'Зробити резервну копію' }).click();
   }
 
-  test('BK-02 — пароль із 7 символів: помилка про мінімум 8', async ({ page }) => {
-    await onboard(page);
-    await openBackupForm(page);
-    await page.getByLabel('Пароль', { exact: true }).fill('1234567');
-    await page.getByLabel('Повторіть пароль').fill('1234567');
-    await page.getByLabel(/пароль; без нього копію не відновити/).check();
-    await page.getByRole('button', { name: 'Створити копію' }).click();
-    await expect(page.getByText('Пароль має бути не коротший за 8 символів')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Зберегти файл копії' })).toHaveCount(0);
-  });
-
   test('BK-08 — змінений 1 байт у файлі: відновлення відмовляє, дані не змінено', async ({ page }, info) => {
     await onboard(page);
     await addDocument(page, { files: ['page-1.jpg'], title: 'Перший документ' });
     await openBackupForm(page);
     await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD);
     await page.getByLabel('Повторіть пароль').fill(PASSWORD);
-    await page.getByLabel(/пароль; без нього копію не відновити/).check();
+    await page.getByLabel(/без нього копію не відновити/).check();
     await page.getByRole('button', { name: 'Створити копію' }).click();
     const save = page.getByRole('button', { name: 'Зберегти файл копії' });
     await expect(save).toBeVisible({ timeout: 30_000 });

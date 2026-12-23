@@ -1,7 +1,7 @@
 // Персональна норма (SPEC §5, фаза 4): «звичний для вас коридор» з власних значень.
 // Це не діагноз і не норма — лише м'яка позначка «Незвично для вас».
 import type { Point } from './series';
-import { dateToT } from './series';
+import { dateToT, lesionKey } from './series';
 
 export const BASELINE_MIN_VALUES = 3;
 export const BASELINE_MAX_VALUES = 6;
@@ -32,7 +32,10 @@ export function corridor(values: number[]): Baseline | undefined {
   const med = median(xs);
   const mad = median(xs.map((x) => Math.abs(x - med)));
   const half = Math.max(2 * MAD_TO_SIGMA * mad, MIN_RELATIVE_WIDTH * Math.abs(med));
-  return { median: med, low: med - half, high: med + half, n: xs.length };
+  // Концентрації не бувають відʼємними: для невідʼємних значень коридор не опускається нижче 0
+  // (інакше графік малює вісь до −50 при великому розкиді, як у феритину 9 → 52).
+  const low = xs.every((x) => x >= 0) ? Math.max(0, med - half) : med - half;
+  return { median: med, low, high: med + half, n: xs.length };
 }
 
 const YEAR_MS = 365.25 * 86_400_000;
@@ -64,6 +67,8 @@ export interface UnusualCheck {
  * Позначка лише якщо бланк каже «в нормі» (flag N): поза нормою бланка вже є сильніша позначка.
  */
 export function checkUnusual(points: Point[]): UnusualCheck {
+  // Кілька утворень (вузлів) — це різні ряди; спільний «звичний коридор» для них не має сенсу.
+  if (new Set(points.map(lesionKey)).size > 1) return { unusual: false };
   const sorted = [...points].sort((a, b) => a.t - b.t);
   const last = sorted[sorted.length - 1];
   if (!last || typeof last.y !== 'number') return { unusual: false };

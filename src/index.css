@@ -21,6 +21,17 @@ body {
   outline-offset: 2px;
 }
 
+.nav-label {
+  font-size: calc(0.8rem * var(--nav-fit, 1));
+  white-space: nowrap;
+}
+
+/* <fieldset> за замовчуванням не стискається вужче за свій вміст (min-inline-size: min-content):
+   на 360 px з великим шрифтом довгі підписи виштовхували його за край екрана. */
+fieldset {
+  min-inline-size: 0;
+}
+
 dialog::backdrop {
   background: rgb(0 0 0 / 0.5);
 }

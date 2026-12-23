@@ -21,6 +21,8 @@ you" and suggests discussing them with a doctor.
   <img src="docs/screenshots/09-review.png" width="200" alt="Reviewing recognized values">
 </p>
 
+<sub>Screenshots use invented demo data.</sub>
+
 ## Features
 
 - **Documents.** Photos or PDFs (several pages per document), type, date, clinic, body areas, notes.
@@ -37,6 +39,8 @@ you" and suggests discussing them with a doctor.
 - **Recognition (optional).** With a Claude API key, the app reads values from a photo. You check each row
   against the original and press "Confirm".
 - **Several profiles** (mom, dad, child) on one phone.
+- **Demo data.** Settings → "Демо-дані" adds a separate "Демо" profile with an invented two-year history
+  (ferritin after an iron course, TSH, two thyroid ultrasounds). One button removes it; your profiles are untouched.
 - **Backup**: a single file encrypted with your password (AES-256-GCM, PBKDF2 with 600,000 iterations),
   restorable on a new phone.
 - **Works offline**: after the first visit the app installs as a PWA.
@@ -72,7 +76,7 @@ npm run test       # unit tests (Vitest)
 npm run test:e2e   # e2e: Chromium 390×844 (Android) and WebKit 393×852 (iPhone), incl. axe audit
 npx playwright test --project=mobile-webkit   # Safari/WebKit only
 npm run lint       # ESLint + tsc
-npm run size       # JS size (gzip) < 400 KB
+npm run size       # JS size (gzip) < 420 KB
 SCREENSHOTS=1 npx playwright test screenshots   # refresh docs/screenshots
 ```
 

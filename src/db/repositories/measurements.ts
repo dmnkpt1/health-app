@@ -1,4 +1,5 @@
 import { db } from '../schema';
+import { withReconnect } from '../resilience';
 import { newId } from '../ids';
 import type { MedDocument, Measurement } from '../types';
 import { computeFlag } from '@/domain/flags';
@@ -13,7 +14,7 @@ export async function documentMeasurements(documentId: string): Promise<Measurem
 
 export type MeasurementDraft = Pick<
   Measurement,
-  'biomarkerCode' | 'rawName' | 'value' | 'unit' | 'refLow' | 'refHigh' | 'refText'
+  'biomarkerCode' | 'rawName' | 'value' | 'unit' | 'refLow' | 'refHigh' | 'refText' | 'lesionLabel' | 'context'
 > & { id?: string; flag?: Measurement['flag']; source?: Measurement['source'] };
 
 /**
@@ -32,15 +33,19 @@ export async function replaceDocumentMeasurements(doc: MedDocument, drafts: Meas
     refLow: d.refLow,
     refHigh: d.refHigh,
     refText: d.refText?.trim() || undefined,
+    lesionLabel: d.lesionLabel?.trim() || undefined,
+    context: d.context?.trim() || undefined,
     date: doc.date,
     flag: computeFlag(d.value, d.refLow, d.refHigh, d.flag),
     source: d.source ?? 'manual',
     verified: true,
   }));
-  await db.transaction('rw', db.measurements, async () => {
-    await db.measurements.where('documentId').equals(doc.id).delete();
-    await db.measurements.bulkAdd(rows);
-  });
+  await withReconnect(() =>
+    db.transaction('rw', db.measurements, async () => {
+      await db.measurements.where('documentId').equals(doc.id).delete();
+      await db.measurements.bulkAdd(rows);
+    }),
+  );
   return rows;
 }
 

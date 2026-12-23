@@ -15,7 +15,7 @@ async function makeBackup(page: Page, outDir: string): Promise<string> {
 
   await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Повторіть пароль').fill(PASSWORD);
-  await page.getByLabel('Я записала пароль; без нього копію не відновити').check();
+  await page.getByLabel('Пароль записано; без нього копію не відновити').check();
   await page.getByRole('button', { name: 'Створити копію' }).click();
   const save = page.getByRole('button', { name: 'Зберегти файл копії' });
   await expect(save).toBeVisible({ timeout: 30_000 });
@@ -45,6 +45,8 @@ test('S3 — бекап → новий телефон (порожня БД) → 
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const p2 = await ctx.newPage();
   await p2.goto(page.url());
+  // На новому телефоні спершу вступ — його можна пропустити.
+  await p2.getByRole('button', { name: 'Пропустити' }).click();
   await p2.getByRole('button', { name: 'У мене є резервна копія' }).click();
   await p2.getByTestId('restore-input').setInputFiles(path);
 

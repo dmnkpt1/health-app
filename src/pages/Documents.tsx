@@ -6,6 +6,7 @@ import { listDocuments } from '@/db/repositories/documents';
 import type { DocumentKind } from '@/db/types';
 import { DOCUMENT_KINDS } from '@/data/documentKinds';
 import { BODY_AREAS } from '@/data/bodyAreas';
+import { documentAreas } from '@/domain/documentAreas';
 import { filterDocuments } from '@/domain/search';
 import { flattenGroups, groupByYear, type ListRow } from '@/domain/grouping';
 import { DocumentCard } from '@/components/DocumentCard';
@@ -26,7 +27,7 @@ export default function Documents() {
   const [area, setArea] = useState<string>();
 
   const usedKinds = useMemo(() => DOCUMENT_KINDS.filter((k) => docs?.some((d) => d.kind === k)), [docs]);
-  const usedAreas = useMemo(() => BODY_AREAS.filter((a) => docs?.some((d) => d.bodyAreas.includes(a))), [docs]);
+  const usedAreas = useMemo(() => BODY_AREAS.filter((a) => docs?.some((d) => documentAreas(d).includes(a))), [docs]);
   const filtered = useMemo(() => filterDocuments(docs ?? [], { query, kind, bodyArea: area }), [docs, query, kind, area]);
   const rows = useMemo(() => flattenGroups(groupByYear(filtered)), [filtered]);
 

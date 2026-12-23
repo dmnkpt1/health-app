@@ -77,7 +77,7 @@ test.describe('Показники (фаза 2)', () => {
     const row = group.getByTestId('biomarker-row').filter({ hasText: 'Феритин' });
     await expect(row).toContainText('12 нг/мл');
     await expect(row.getByRole('img', { name: 'нижче, ніж минулого разу' })).toHaveText('↓');
-    const d = await row.locator('svg path').getAttribute('d');
+    const d = await row.locator('svg:not(.lucide) path').getAttribute('d');
     expect(d?.match(/[ML]/g)).toHaveLength(3);
 
     // GR-01: лінійний графік з 3 точок, одна смуга норми (межі однакові), таблиця з посиланнями.

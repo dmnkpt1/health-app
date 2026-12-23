@@ -1,5 +1,5 @@
 import { db } from '@/db/schema';
-import { ClaudeExtractor, DEFAULT_MODEL } from './claude';
+import { ClaudeExtractor, DEFAULT_MODEL, isClaudeModel, type ClaudeModel } from './claude';
 import { ExtractError } from './errors';
 import type { AliasOverrides } from './matching';
 
@@ -8,9 +8,10 @@ export async function getApiKey(): Promise<string | undefined> {
   return typeof v === 'string' && v.trim() ? v.trim() : undefined;
 }
 
-export async function getModel(): Promise<string> {
+/** Модель з налаштувань. Збережене раніше довільне значення (старе поле вводу) замінюється типовим. */
+export async function getModel(): Promise<ClaudeModel> {
   const v = (await db.settings.get('claudeModel'))?.value;
-  return typeof v === 'string' && v.trim() ? v.trim() : DEFAULT_MODEL;
+  return isClaudeModel(v) ? v : DEFAULT_MODEL;
 }
 
 /** Екстрактор з налаштувань. Без збереженого ключа — помилка ще до будь-якого запиту. */

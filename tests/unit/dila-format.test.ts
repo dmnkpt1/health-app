@@ -4,7 +4,7 @@ import { setupServer } from 'msw/node';
 import { readFileSync } from 'node:fs';
 import { API_URL, ClaudeExtractor, type PageEncoder } from '@/extract/claude';
 import { sanitizeResult, toIsoDate } from '@/extract/sanitize';
-import { RECORD_TOOL, SYSTEM_PROMPT } from '@/extract/schema';
+import { EXTRACTION_SCHEMA, SYSTEM_PROMPT } from '@/extract/schema';
 import type { ExtractionResult } from '@/extract/types';
 
 // Вигаданий бланк у стилі мережевої лабораторії (tests/fixtures/files/lab-dila-style.pdf)
@@ -121,8 +121,8 @@ describe('prompt and tool schema mention the Dila rules', () => {
       expect(SYSTEM_PROMPT).toContain(s);
     }
   });
-  it('tool schema: «*» flag and a separate printDate', () => {
-    const props = RECORD_TOOL.input_schema.properties;
+  it('output schema: «*» flag and a separate printDate', () => {
+    const props = EXTRACTION_SCHEMA.properties;
     expect(props.measurements.items.properties.flag.enum).toContain('*');
     expect(props.printDate.type).toBe('string');
   });

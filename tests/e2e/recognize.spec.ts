@@ -62,7 +62,11 @@ test.describe('з ключем API', () => {
 
     // Діалог згоди — до нього жодного запиту.
     const dialog = page.getByRole('dialog');
-    await expect(dialog.getByText('Документ буде надіслано в Claude API для розпізнавання. Продовжити?')).toBeVisible();
+    await expect(
+      dialog.getByText(
+        'Документ буде надіслано в Claude API (Anthropic) для розпізнавання. Anthropic не використовує ці дані для навчання і за замовчуванням не зберігає їх після відповіді. Продовжити?',
+      ),
+    ).toBeVisible();
     expect(calls).toHaveLength(0);
     await dialog.getByRole('button', { name: 'Так, розпізнати' }).click();
 
@@ -72,10 +76,12 @@ test.describe('з ключем API', () => {
     const req = calls[0]!;
     expect(req.method()).toBe('POST');
     expect(req.headers()['x-api-key']).toBe(FAKE_KEY);
-    expect(req.headers()['anthropic-version']).toBe('2023-06-01');
+    expect(req.headers()['anthropic-version']).toBe('2026-10-21');
     expect(req.headers()['anthropic-dangerous-direct-browser-access']).toBe('true');
     const body = req.postDataJSON();
     expect(body.messages[0].content.some((b: { type: string }) => b.type === 'image')).toBe(true);
+    expect(body.output_config.format.type).toBe('json_schema');
+    expect(body.tools).toBeUndefined();
 
     // Оригінал зверху, попередження з бланка видно.
     await expect(page.getByRole('heading', { name: 'Оригінал' })).toBeVisible();

@@ -27,8 +27,11 @@ export function BackupBanner() {
       )}
     >
       <Icon aria-hidden="true" className="h-7 w-7 shrink-0" />
-      <span className="flex-1 font-semibold">{text}</span>
-      {st.stale && <span className="font-bold underline">{uk.backupBanner.action}</span>}
+      {/* Дія — під текстом: поруч на вузькому екрані з великим шрифтом вона виходить за рамку. */}
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="font-semibold">{text}</span>
+        {st.stale && <span className="font-bold underline">{uk.backupBanner.action}</span>}
+      </span>
     </Link>
   );
 }

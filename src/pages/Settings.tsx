@@ -83,7 +83,9 @@ export default function Settings() {
                   'min-h-touch rounded-xl border-2 font-bold',
                   checked ? 'border-brand bg-brand text-white' : 'border-gray-500 bg-white',
                 )}
-                style={{ fontSize: `${s * 1.1}rem` }}
+                // Кожна кнопка показує свій розмір (20 px × масштаб), а не множить поточний:
+                // інакше «130%» при вже вибраних 130 % не вміщається у свою кнопку.
+                style={{ fontSize: `${Math.round(20 * s * 1.1)}px` }}
               >
                 {uk.settings.fontScaleOption(Math.round(s * 100))}
               </button>

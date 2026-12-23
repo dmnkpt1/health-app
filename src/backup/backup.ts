@@ -8,8 +8,12 @@ import { encodeBackupFile, encodeHeader, FORMAT_VERSION, type BackupHeader } fro
 
 export const MIN_PASSWORD_LENGTH = 8;
 
-/** Ключі налаштувань, які не потрапляють у бекап (SPEC §6). */
-const EXCLUDED_SETTINGS = new Set(['apiKey']);
+/**
+ * Налаштування цього пристрою, які не потрапляють у бекап і не переносяться з нього (SPEC §6):
+ * ключ API і стан сховища браузера. Дозвіл `persist()` видається конкретному браузеру на
+ * конкретному телефоні, тож «захищено» зі старого телефона на новому було б неправдою.
+ */
+export const DEVICE_SETTINGS: ReadonlySet<string> = new Set(['apiKey', 'persistRequested', 'storagePersisted']);
 
 async function blobBytes(b: Blob): Promise<Uint8Array<ArrayBuffer>> {
   return new Uint8Array(await b.arrayBuffer());
@@ -61,7 +65,7 @@ export async function createBackup(
     measurements: snapshot.measurements,
     events: snapshot.events,
     reminders: snapshot.reminders,
-    settings: snapshot.settings.filter((s) => !EXCLUDED_SETTINGS.has(s.key)),
+    settings: snapshot.settings.filter((s) => !DEVICE_SETTINGS.has(s.key)),
   };
 
   const zip = buildArchive({ data, files, thumbnails });

@@ -18,7 +18,7 @@ async function createBackupFile(page: Page) {
   await page.goto('./#/settings/backup');
   await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Повторіть пароль').fill(PASSWORD);
-  await page.getByLabel('Я записала пароль; без нього копію не відновити').check();
+  await page.getByLabel('Пароль записано; без нього копію не відновити').check();
   await page.getByRole('button', { name: 'Створити копію' }).click();
   const save = page.getByRole('button', { name: 'Зберегти файл копії' });
   await expect(save).toBeVisible({ timeout: 30_000 });

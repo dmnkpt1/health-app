@@ -33,6 +33,9 @@ async function layoutProblems(page: Page): Promise<string[]> {
         .slice(0, 50);
     for (const el of Array.from(document.querySelectorAll<HTMLElement>('body *'))) {
       if (el.closest('[aria-hidden="true"], dialog:not([open])')) continue;
+      // Вміст закритого <details> не видно (у новіших браузерах він має розміри через content-visibility).
+      const details = el.closest('details:not([open])');
+      if (details && !el.closest('summary')) continue;
       const r = el.getBoundingClientRect();
       if (r.width <= 1 || r.height <= 1) continue; // sr-only і приховані
       const cs = getComputedStyle(el);
@@ -102,6 +105,11 @@ test('мама: перший запуск → фото → пошук → фер
   await page.getByRole('radio', { name: '130%' }).click();
   await expect(page.getByRole('radio', { name: '130%' })).toHaveAttribute('aria-checked', 'true');
   await check(page, info, 'налаштування-130');
+  // Прихований блок вибору моделі теж має вміщатися, коли його розкрити.
+  await page.getByText('Додатково (для досвідчених)').click();
+  await expect(page.getByRole('group', { name: 'Модель' })).toBeVisible();
+  await check(page, info, 'налаштування-модель');
+  await page.getByText('Додатково (для досвідчених)').click();
   await page.getByRole('link', { name: 'Головна' }).click();
   await check(page, info, 'головна');
 

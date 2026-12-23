@@ -17,7 +17,9 @@ export const buttonVariants = cva(
       },
       size: {
         default: 'min-h-touch px-5 py-2 text-base',
-        lg: 'min-h-[4.5rem] px-6 py-3 text-xl',
+        // flex-wrap: якщо слово з іконкою не вміщається в рядок (360 px, 130 %: «Сфотографувати»),
+        // іконка переходить над текст замість того, щоб текст вилазив за кнопку.
+        lg: 'min-h-[4.5rem] flex-wrap px-4 py-3 text-center text-xl',
         icon: 'min-h-touch min-w-touch p-2',
       },
       block: { true: 'w-full', false: '' },

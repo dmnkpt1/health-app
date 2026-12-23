@@ -10,7 +10,6 @@ const PASSWORD = 'мамин-пароль-2026';
 
 test.use({ viewport: VIEWPORT, showIntro: true, standalone: true });
 
-const SOFT = !!process.env.MOM_FLOW_SOFT;
 let shot = 0;
 
 /** Що на екрані обрізано, виходить за край або замале для пальця. */
@@ -72,21 +71,26 @@ async function layoutProblems(page: Page): Promise<string[]> {
   });
 }
 
+/** Проблеми всіх екранів: тест проходить шлях до кінця і падає один раз з повним переліком. */
+const found: string[] = [];
+
 async function check(page: Page, info: TestInfo, screen: string) {
   // дочекатися шрифтів і анімацій
   await page.waitForTimeout(150);
-  await page.screenshot({ path: info.outputPath(`${String(++shot).padStart(2, '0')}-${screen}.png`), fullPage: true });
+  const path = info.outputPath(`${String(++shot).padStart(2, '0')}-${screen}.png`);
+  await page.screenshot({ path, fullPage: true });
   const problems = await layoutProblems(page);
-  if (SOFT) {
-    if (problems.length) console.log(`\n[${info.project.name}] ${screen}:\n  - ${problems.join('\n  - ')}`);
-    return;
+  if (problems.length) {
+    found.push(`«${screen}»:\n  - ${problems.join('\n  - ')}`);
+    // скриншот екрана з проблемою — у звіт Playwright (у CI він вивантажується як артефакт)
+    await info.attach(`${screen}.png`, { path, contentType: 'image/png' });
   }
-  expect(problems, `«${screen}»: обрізане, за краєм або замала ціль`).toEqual([]);
 }
 
 test('мама: перший запуск → фото → пошук → феритин → «Показати лікарю» → копія → відновлення (360×780, 130 %)', async ({ page, browser }, info) => {
   test.setTimeout(180_000);
   shot = 0;
+  found.length = 0;
 
   // 1. Перший запуск: вступ → профіль.
   await page.goto('./');
@@ -202,4 +206,6 @@ test('мама: перший запуск → фото → пошук → фер
   await expect(p2.getByText('Феритин').first()).toBeVisible();
   await check(p2, info, 'відновлено-показники');
   await ctx.close();
+
+  expect(found, 'обрізане, за краєм екрана або ціль < 48 px').toEqual([]);
 });

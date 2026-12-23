@@ -251,7 +251,8 @@ export default function AddDocument() {
             </p>
           )}
           {pages.length > 0 && (
-            <ol className="grid grid-cols-2 gap-3" data-testid="page-list">
+            // Дві колонки, якщо кнопки «Прибрати» тощо вміщаються (7,5rem росте разом з текстом); інакше одна.
+            <ol className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-3" data-testid="page-list">
               {pages.map((p, i) => (
                 <PagePreview
                   key={p.key}
@@ -339,7 +340,7 @@ export default function AddDocument() {
           {(p) => <Input {...p} type="date" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />}
         </Field>
 
-        <Field label={uk.add.institution} optional>
+        <Field label={uk.add.institution} hint={uk.add.institutionHint} optional>
           {(p) => (
             <>
               <Input
@@ -347,7 +348,6 @@ export default function AddDocument() {
                 list="institutions"
                 value={institution}
                 autoComplete="off"
-                placeholder={uk.add.institutionPlaceholder}
                 onChange={(e) => setInstitution(e.target.value)}
               />
               <datalist id="institutions">
@@ -489,8 +489,9 @@ function TagsField({ kind, title, tags, onChange, custom, onCustom }: TagsFieldP
           </Chip>
         ))}
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Input
+          className="min-w-[10rem] flex-1"
           aria-label={uk.add.tagCustom}
           placeholder={uk.add.tagCustom}
           value={custom}

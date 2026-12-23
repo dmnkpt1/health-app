@@ -21,15 +21,17 @@ export function BottomNav() {
               end={end}
               className={({ isActive }) =>
                 cn(
-                  // Підписи меню — фіксовані 16px: при 18px+ і масштабі 130% чотири слова не вміщуються в 390px.
-                  'flex min-h-[4rem] flex-col items-center justify-center gap-0.5 px-0.5 text-[16px] font-semibold leading-tight tracking-tight',
+                  // Підписи меню — не більше 16px (при 18px+ і масштабі 130% чотири слова не вміщуються
+                  // в 390px), а на вужчих екранах — 4,2vw: на 360px «Документи» інакше ширші за колонку.
+                  'flex min-h-[4rem] flex-col items-center justify-center gap-0.5 px-0.5 text-[min(16px,4.2vw)] font-semibold leading-tight tracking-tight',
                   isActive ? 'text-brand' : 'text-ink-muted',
                 )
               }
             >
               {({ isActive }) => (
                 <>
-                  <span className={cn('rounded-full px-4 py-0.5', isActive && 'bg-brand-light')}>
+                  {/* Відступи «пігулки» ростуть з текстом: 1rem при 130 % робив іконку ширшою за колонку 90px. */}
+                  <span className={cn('rounded-full px-[0.6rem] py-0.5', isActive && 'bg-brand-light')}>
                     <Icon aria-hidden="true" className="h-7 w-7" />
                   </span>
                   {label}

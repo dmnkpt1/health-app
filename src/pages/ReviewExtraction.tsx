@@ -56,6 +56,8 @@ export default function ReviewExtraction() {
   const [rows, setRows] = useState<Row[]>([]);
   const [errors, setErrors] = useState<Record<string, { name?: string; value?: string }>>({});
   const [saving, setSaving] = useState(false);
+  // Дата дослідження з бланка, якщо вона відрізняється від введеної (часто вводять дату друку).
+  const [takeBlankDate, setTakeBlankDate] = useState(false);
   const controller = useRef<AbortController>();
   // Що підібрав matching.ts — щоб зберегти в aliasOverrides лише ручні зіставлення.
   const matched = useRef(new Map<string, string | undefined>());
@@ -150,12 +152,14 @@ export default function ReviewExtraction() {
       for (const r of filled) {
         if (r.code && r.origName && r.code !== matched.current.get(r.key)) overrides[overrideKey(r.origName)] = r.code;
       }
+      const target = takeBlankDate && result.date ? { ...doc, date: result.date } : doc;
       await db.transaction('rw', db.documents, db.measurements, async () => {
         // Показники, внесені раніше вручну, не зникають — розпізнані додаються до них.
         const existing = await db.measurements.where('documentId').equals(doc.id).toArray();
         const keep: MeasurementDraft[] = existing.map((m) => ({ ...m }));
-        await replaceDocumentMeasurements(doc, [...keep, ...drafts]);
+        await replaceDocumentMeasurements(target, [...keep, ...drafts]);
         await db.documents.update(doc.id, {
+          date: target.date,
           extraction: { by: 'claude', at: new Date().toISOString(), model: extractorModel.current },
           // Порожні поля доповнюємо з бланка; введене користувачем не перезаписуємо.
           summary: doc.summary || result.summary,
@@ -181,6 +185,19 @@ export default function ReviewExtraction() {
         </p>
       </div>
       <p>{uk.recognize.reviewHint}</p>
+
+      {result.date && result.date !== doc.date && (
+        <div className="space-y-3 rounded-xl border-2 border-warn-border bg-warn-bg p-3" data-testid="blank-date">
+          <p className="font-semibold">{uk.recognize.blankDate(formatDate(result.date))}</p>
+          {takeBlankDate ? (
+            <p role="status">{uk.recognize.blankDateChosen(formatDate(result.date))}</p>
+          ) : (
+            <Button type="button" variant="secondary" onClick={() => setTakeBlankDate(true)}>
+              {uk.recognize.useBlankDate}
+            </Button>
+          )}
+        </div>
+      )}
 
       <div className="space-y-5 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
         <section aria-labelledby="orig" className="space-y-2">

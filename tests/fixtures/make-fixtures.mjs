@@ -5,6 +5,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const OUT = 'tests/fixtures/files';
 mkdirSync(OUT, { recursive: true });
+// `npm run fixtures -- dila` — лише бланк у стилі Діли, решта файлів не перезаписується.
+const ONLY = process.argv[2];
 
 function labHtml({ title, lab, rows, page, width, height, color }) {
   const tr = rows.map(([n, v, u, r]) => `<tr><td>${n}</td><td><b>${v}</b></td><td>${u}</td><td>${r}</td></tr>`).join('');
@@ -32,6 +34,11 @@ const pages = [
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
+if (ONLY === 'dila') {
+  await makeDilaStyle(page);
+  await browser.close();
+  process.exit(0);
+}
 for (const p of pages) {
   await page.setViewportSize({ width: p.width, height: p.height });
   await page.setContent(labHtml({ ...p, lab: LAB, page: p.file }));
@@ -47,6 +54,7 @@ await page.setContent(
 );
 await page.pdf({ path: `${OUT}/thyroid.pdf`, format: 'A4' });
 console.log('✓ thyroid.pdf');
+await makeDilaStyle(page);
 await browser.close();
 
 // JPEG з EXIF: Orientation = 6 (повернути на 90°) і GPS-тегом — перевіряємо,
@@ -73,4 +81,63 @@ function withExif(jpeg) {
   app1.writeUInt16BE(0xffe1, 0);
   app1.writeUInt16BE(payload.length + 2, 2);
   return Buffer.concat([jpeg.subarray(0, 2), app1, payload, jpeg.subarray(2)]);
+}
+
+/**
+ * ВИГАДАНИЙ бланк, що повторює структуру звіту великої мережевої лабораторії
+ * (docs/research/lab-formats.md, «Діла — докладно»): шапка на кожній сторінці, дата друку
+ * окремо від дати дослідження, зірочка * без напрямку, крапка й кома в числах,
+ * блок «Інтерпретація результатів». Назва лабораторії, пацієнт і всі значення вигадані.
+ */
+async function makeDilaStyle(page) {
+  const header = (n) => `
+    <div style="border-bottom:2px solid #333;padding-bottom:8px;font-size:13px">
+      <div style="font-size:20px;font-weight:bold">Лабораторія «Тест-Діагностика» (вигадана)</div>
+      <div style="color:#b00">ВИГАДАНИЙ БЛАНК ДЛЯ ТЕСТІВ — НЕ РЕАЛЬНІ ДАНІ</div>
+      <table style="width:100%;font-size:13px"><tr>
+        <td>Пацієнт: Тестова Пацієнтка<br>Дата народж.: 01.01.1970 · Стать: Ж</td>
+        <td>Дата дослідження: 02.02.2026 10:30<br>Лаб. № замовлення: 000000 · Код замовлення: TEST-0001</td>
+        <td>Дата замовлення: 02.02.2026<br>Коментарі: —</td>
+      </tr></table>
+      <div style="text-align:right">Дата друку: 05.02.2026 09:18 · c.${n} з 2</div>
+    </div>`;
+  const table = (section, sample, rows) => `
+    <h2 style="font-size:16px;margin:14px 0 2px">${section}</h2>
+    <div style="font-size:12px;margin-bottom:6px">Первинна проба: ${sample}</div>
+    <table style="font-size:13px;border-collapse:collapse;width:100%" border="1" cellpadding="4">
+      <tr><th>Назва дослідження</th><th>Результат</th><th>Одиниці вимірювання</th><th>Референтні значення</th><th>Коментарi</th></tr>
+      ${rows.map(([n, v, u, r]) => `<tr><td>${n}</td><td>${v}</td><td>${u}</td><td>${r}</td><td></td></tr>`).join('')}
+    </table>`;
+  const footer = `<p style="font-size:11px">символом * позначаються результати, що виходять за межі референтних значень</p>
+    <p style="font-size:12px">Відповідальна особа: завідувач лабораторії (вигадано)</p>`;
+  const html = `<html><body style="font-family:Arial;margin:24px">
+    ${header(1)}
+    ${table('Загальний розгорнутий аналіз крові', 'венозна кров', [
+      ['Гемоглобін', '118*', 'г/л', '120 - 140'],
+      ['Еритроцити', '4.5*', '10^12/л', '3.8 - 5.1'],
+      ['Лейкоцити', '10.5*', '10^9/л', '4.0 - 9.0'],
+      ['Нейтрофіли', '71.06*', '%', '40 - 70'],
+      ['Нейтрофіли, абс.', '7,46*', '10^9/л', '1.8 - 6.4'],
+      ['Лімфоцити', '20.1', '%', '19 - 37'],
+      ['Тромбоцити', '245', '10^9/л', '150 - 400'],
+      ['ШОЕ', '8', 'мм/год', '2 - 20'],
+    ])}
+    ${footer}
+    <div style="page-break-before:always"></div>
+    ${header(2)}
+    ${table('Загальний аналіз сечі', 'сеча', [
+      ['Білок', '+*', '', 'негативно'],
+      ['Глюкоза', 'негативно', '', 'негативно'],
+      ['pH', '6.0', '', '5.0 - 7.0'],
+    ])}
+    ${table('Біохімія', 'венозна кров', [
+      ['Феритин', '12,4*', 'нг/мл', '13 - 150'],
+      ['Антитіла IgG до вірусу краснухи (індекс)', '0.4', '', ''],
+    ])}
+    <p style="font-size:12px"><b>Інтерпретація результатів:</b> індекс &lt; 0.9 — негативний; 0.9–1.1 — сумнівний; &gt; 1.1 — позитивний.</p>
+    ${footer}
+  </body></html>`;
+  await page.setContent(html);
+  await page.pdf({ path: `${OUT}/lab-dila-style.pdf`, format: 'A4' });
+  console.log('✓ lab-dila-style.pdf');
 }

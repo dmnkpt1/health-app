@@ -2,13 +2,12 @@
 // Запит іде лише після явної згоди користувача і лише за наявності ключа API.
 // Застосунок — статичний PWA без бекенду, тому браузер звертається до API напряму
 // (заголовок anthropic-dangerous-direct-browser-access): ключ зберігається тільки на пристрої.
-import { DOCUMENT_KINDS } from '@/data/documentKinds';
-import type { DocumentKind } from '@/db/types';
-import { isIsoDate } from '@/domain/dates';
-import { parseNumber } from '@/domain/numbers';
 import { ExtractError } from './errors';
+import { sanitizeResult } from './sanitize';
 import { RECORD_TOOL, SYSTEM_PROMPT, TOOL_NAME, USER_PROMPT } from './schema';
-import type { Confidence, ExtractedMeasurement, ExtractionResult, Extractor } from './types';
+import type { ExtractionResult, Extractor } from './types';
+
+export { sanitizeResult };
 
 export const API_URL = 'https://api.anthropic.com/v1/messages';
 export const API_VERSION = '2023-06-01';
@@ -127,47 +126,6 @@ export class ClaudeExtractor implements Extractor {
 interface ApiResponse {
   stop_reason?: string;
   content?: { type: string; name?: string; input?: unknown }[];
-}
-
-const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
-const num = (v: unknown) => (typeof v === 'number' ? (Number.isFinite(v) ? v : undefined) : typeof v === 'string' ? parseNumber(v) : undefined);
-const CONF: Confidence[] = ['high', 'medium', 'low'];
-
-/** Перевіряємо вихід моделі самі: усе підозріле відкидаємо або позначаємо низькою впевненістю. */
-export function sanitizeResult(input: unknown): ExtractionResult {
-  const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
-  const warnings = Array.isArray(o.warnings) ? o.warnings.filter((w): w is string => typeof w === 'string' && !!w.trim()) : [];
-  const date = str(o.date);
-  if (date && !isIsoDate(date)) warnings.push(`Дату «${date}» не вдалося розпізнати.`);
-  const measurements: ExtractedMeasurement[] = [];
-  for (const raw of Array.isArray(o.measurements) ? o.measurements : []) {
-    if (!raw || typeof raw !== 'object') continue;
-    const m = raw as Record<string, unknown>;
-    const rawName = str(m.rawName);
-    const value = typeof m.value === 'number' && Number.isFinite(m.value) ? m.value : str(m.value);
-    if (!rawName || value === undefined) continue;
-    const flag = m.flag === 'L' || m.flag === 'N' || m.flag === 'H' ? m.flag : undefined;
-    measurements.push({
-      rawName,
-      value: typeof value === 'string' ? (parseNumber(value) ?? value) : value,
-      unit: str(m.unit),
-      refLow: num(m.refLow),
-      refHigh: num(m.refHigh),
-      refText: str(m.refText),
-      flag,
-      confidence: CONF.includes(m.confidence as Confidence) ? (m.confidence as Confidence) : 'low',
-    });
-  }
-  const kind = str(o.documentKind);
-  return {
-    documentKind: kind && (DOCUMENT_KINDS as string[]).includes(kind) ? (kind as DocumentKind) : undefined,
-    title: str(o.title),
-    date: date && isIsoDate(date) ? date : undefined,
-    institution: str(o.institution),
-    summary: str(o.summary),
-    measurements,
-    warnings,
-  };
 }
 
 /** Кодування сторінки в браузері: фото зменшуємо до 1568 px, PDF надсилаємо як є. */

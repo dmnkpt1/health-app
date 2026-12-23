@@ -123,11 +123,12 @@ describe('ClaudeExtractor — запит (SPEC §7)', () => {
 
 describe('sanitizeResult', () => {
   it('drops unknown kinds and bad dates with a warning', () => {
-    const r = sanitizeResult({ documentKind: 'xray', date: '03.05.2026', measurements: 'nope' });
+    const r = sanitizeResult({ documentKind: 'xray', date: '31.02.2026', measurements: 'nope' });
     expect(r.documentKind).toBeUndefined();
     expect(r.date).toBeUndefined();
     expect(r.measurements).toEqual([]);
-    expect(r.warnings[0]).toContain('03.05.2026');
+    expect(r.warnings[0]).toContain('31.02.2026');
+    expect(sanitizeResult({ date: 'вчора' }).warnings[0]).toContain('вчора');
     expect(sanitizeResult(null)).toEqual({ measurements: [], warnings: [] });
   });
 });

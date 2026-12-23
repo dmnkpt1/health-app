@@ -1,6 +1,8 @@
 import { db } from '@/db/schema';
+import { requestPersistence } from '@/pwa/persist';
 import type { StoredFileRecord } from '@/db/types';
 import { parseArchive, type ArchiveContents } from './archive';
+import { DEVICE_SETTINGS } from './backup';
 import { base64ToBytes } from './base64';
 import { decrypt, deriveKey } from './crypto';
 import { BackupError } from './errors';
@@ -35,7 +37,9 @@ export async function openBackup(bytes: Uint8Array, password: string): Promise<O
 /**
  * Замінює всі дані вмістом копії в одній транзакції Dexie: якщо щось піде не так,
  * транзакція відкотиться, і поточні дані лишаться без змін.
- * Локальний apiKey (його немає в копії) зберігається.
+ * Налаштування пристрою (DEVICE_SETTINGS: apiKey, стан сховища) лишаються локальні: з копії вони
+ * не беруться, навіть якщо їх туди записала старіша версія застосунку.
+ * Після відновлення просимо браузер захистити дані — на новому телефоні це перший запис у БД.
  */
 export async function applyRestore(b: OpenedBackup): Promise<void> {
   // Байти з архіву пишемо як ArrayBuffer (Safari не зберігає Blob в IndexedDB у приватному режимі).
@@ -47,7 +51,7 @@ export async function applyRestore(b: OpenedBackup): Promise<void> {
   });
 
   await db.transaction('rw', db.allTables, async () => {
-    const apiKey = await db.settings.get('apiKey');
+    const device = (await db.settings.bulkGet([...DEVICE_SETTINGS])).filter((s) => s !== undefined);
     await Promise.all(db.allTables.map((t) => t.clear()));
     await db.profiles.bulkAdd(b.data.profiles);
     await db.documents.bulkAdd(b.data.documents);
@@ -55,11 +59,12 @@ export async function applyRestore(b: OpenedBackup): Promise<void> {
     await db.measurements.bulkAdd(b.data.measurements ?? []);
     await db.events.bulkAdd(b.data.events ?? []);
     await db.reminders.bulkAdd(b.data.reminders ?? []);
-    await db.settings.bulkAdd((b.data.settings ?? []).filter((s) => s.key !== 'apiKey'));
-    if (apiKey) await db.settings.put(apiKey);
+    await db.settings.bulkAdd((b.data.settings ?? []).filter((s) => !DEVICE_SETTINGS.has(s.key)));
+    await db.settings.bulkPut(device);
     const active = await db.settings.get('activeProfileId');
     if (!active || !b.data.profiles.some((p) => p.id === active.value)) {
       if (b.data.profiles[0]) await db.settings.put({ key: 'activeProfileId', value: b.data.profiles[0].id });
     }
   });
+  await requestPersistence();
 }

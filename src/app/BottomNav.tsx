@@ -50,14 +50,15 @@ export function BottomNav() {
               className={({ isActive }) =>
                 cn(
                   // Підписи масштабуються разом з текстом (0.8rem = 16px × масштаб, app-review №9);
-                  // на вузькому екрані їх підганяє useFitLabels.
-                  'nav-label flex min-h-[4rem] flex-col items-center justify-center gap-0.5 font-semibold leading-tight tracking-tight',
+                  // на вузькому екрані (360 px, 130 %) їх підганяє useFitLabels.
+                  'nav-label flex min-h-[4rem] flex-col items-center justify-center gap-0.5 px-0.5 font-semibold leading-tight tracking-tight',
                   isActive ? 'text-brand' : 'text-ink-muted',
                 )
               }
             >
               {({ isActive }) => (
                 <>
+                  {/* Відступи «пігулки» ростуть з текстом: 1rem при 130 % робив іконку ширшою за колонку 90px. */}
                   <span className={cn('rounded-full px-[0.6rem] py-0.5', isActive && 'bg-brand-light')}>
                     <Icon aria-hidden="true" className="h-7 w-7" />
                   </span>

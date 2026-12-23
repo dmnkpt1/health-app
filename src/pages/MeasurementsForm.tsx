@@ -248,13 +248,16 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         <label htmlFor={`${uid}-name`} className="block font-semibold">
           {uk.measurements.biomarker}
         </label>
+        {/* Підказка — над полем, а не в placeholder: той обрізався при великому шрифті й зникав при введенні. */}
+        <p id={`${uid}-name-hint`} className="text-ink-muted">
+          {uk.measurements.biomarkerHint}
+        </p>
         <Input
           id={`${uid}-name`}
           value={row.name}
           autoComplete="off"
-          placeholder={uk.measurements.biomarkerPlaceholder}
           aria-invalid={errors?.name ? true : undefined}
-          aria-describedby={`${uid}-status`}
+          aria-describedby={`${uid}-name-hint ${uid}-status`}
           onFocus={() => setFocused(true)}
           onBlur={() => setTimeout(() => setFocused(false), 200)}
           onChange={(e) => onChange({ name: e.target.value, code: undefined })}
@@ -290,7 +293,8 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      {/* Дві колонки, якщо «нг/мл» і «Норма від» вміщаються (мін. 7,5rem росте з текстом); інакше одна. */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-3">
         <div className="space-y-1">
           <label htmlFor={`${uid}-value`} className="block font-semibold">
             {uk.measurements.value}
@@ -323,7 +327,8 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3">
+      {/* Дві колонки, якщо «нг/мл» і «Норма від» вміщаються (мін. 7,5rem росте з текстом); інакше одна. */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-3">
         <div className="space-y-1">
           <label htmlFor={`${uid}-lo`} className="block font-semibold">
             {uk.measurements.refLow}
@@ -341,10 +346,13 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
         <label htmlFor={`${uid}-rt`} className="block font-semibold">
           {uk.measurements.refText}
         </label>
+        <p id={`${uid}-rt-hint`} className="text-ink-muted">
+          {uk.measurements.refTextHint}
+        </p>
         <Input
           id={`${uid}-rt`}
           value={row.refText}
-          placeholder={uk.measurements.refTextPlaceholder}
+          aria-describedby={`${uid}-rt-hint`}
           onChange={(e) => onChange({ refText: e.target.value })}
         />
       </div>

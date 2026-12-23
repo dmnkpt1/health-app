@@ -16,6 +16,8 @@ interface Props {
   single?: boolean;
   label: string;
   hint?: string;
+  /** Підпис під вибраними чипами (напр. «Зазвичай контролюють — уточніть у лікаря»). */
+  note?: string;
   error?: string;
 }
 
@@ -23,7 +25,7 @@ interface Props {
  * Вибір показників зі словника. Без пошуку пропонує ті, що вже є в цьому профілі, —
  * так мамі не треба нічого набирати для типових випадків.
  */
-export function BiomarkerPicker({ profileId, selected, onChange, single, label, hint, error }: Props) {
+export function BiomarkerPicker({ profileId, selected, onChange, single, label, hint, note, error }: Props) {
   const [query, setQuery] = useState('');
   const measured = useLiveQuery(async () => {
     const codes = new Set((await listMeasurements(profileId)).map((m) => m.biomarkerCode).filter((c): c is string => !!c));
@@ -55,6 +57,11 @@ export function BiomarkerPicker({ profileId, selected, onChange, single, label, 
             </li>
           ))}
         </ul>
+      )}
+      {note && selected.length > 0 && (
+        <p className="font-semibold text-warn" data-testid="related-note">
+          {note}
+        </p>
       )}
       <Input
         aria-label={uk.events.relatedSearch}

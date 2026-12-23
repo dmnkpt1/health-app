@@ -5,6 +5,7 @@ import { test, expect, onboard, file } from './fixtures';
 
 const API = 'https://api.anthropic.com/**';
 const success = readFileSync(path.resolve('tests/fixtures/claude/success.json'), 'utf8');
+const dila = readFileSync(path.resolve('tests/fixtures/claude/dila.json'), 'utf8');
 const FAKE_KEY = 'sk-ant-test-0000000000000000';
 
 /** Перехоплює всі запити до Claude API; без перехоплення тест упав би на перевірці зовнішніх запитів. */
@@ -61,7 +62,11 @@ test.describe('з ключем API', () => {
 
     // Діалог згоди — до нього жодного запиту.
     const dialog = page.getByRole('dialog');
-    await expect(dialog.getByText('Документ буде надіслано в Claude API для розпізнавання. Продовжити?')).toBeVisible();
+    await expect(
+      dialog.getByText(
+        'Документ буде надіслано в Claude API (Anthropic) для розпізнавання. Anthropic не використовує ці дані для навчання і за замовчуванням не зберігає їх після відповіді. Продовжити?',
+      ),
+    ).toBeVisible();
     expect(calls).toHaveLength(0);
     await dialog.getByRole('button', { name: 'Так, розпізнати' }).click();
 
@@ -71,10 +76,12 @@ test.describe('з ключем API', () => {
     const req = calls[0]!;
     expect(req.method()).toBe('POST');
     expect(req.headers()['x-api-key']).toBe(FAKE_KEY);
-    expect(req.headers()['anthropic-version']).toBe('2023-06-01');
+    expect(req.headers()['anthropic-version']).toBe('2026-10-21');
     expect(req.headers()['anthropic-dangerous-direct-browser-access']).toBe('true');
     const body = req.postDataJSON();
     expect(body.messages[0].content.some((b: { type: string }) => b.type === 'image')).toBe(true);
+    expect(body.output_config.format.type).toBe('json_schema');
+    expect(body.tools).toBeUndefined();
 
     // Оригінал зверху, попередження з бланка видно.
     await expect(page.getByRole('heading', { name: 'Оригінал' })).toBeVisible();
@@ -106,6 +113,55 @@ test.describe('з ключем API', () => {
     expect(saved.measurements.find((m) => m.biomarkerCode === 'ANTI_TPO')?.rawName).toBe('Антитіла до чогось');
     expect(saved.overrides).toEqual({ 'антитіла до чогось': 'ANTI_TPO' });
     expect(saved.extraction).toMatchObject({ by: 'claude', model: 'claude-haiku-5-5' });
+  });
+
+  test('бланк у стилі Діли: зірочка, дата друку ≠ дата дослідження, без повторів', async ({ page }) => {
+    await mockApi(page, { status: 200, body: dila });
+    await onboard(page);
+    await saveKey(page);
+    await page.goto('./#/add');
+    await page.getByTestId('file-input').setInputFiles([file('lab-dila-style.pdf')]);
+    await expect(page.getByTestId('page-preview')).toHaveCount(1, { timeout: 20_000 });
+    await page.getByRole('button', { name: 'Аналіз', exact: true }).click();
+    await page.getByLabel('Назва').fill('Аналізи (вигаданий бланк)');
+    // Користувачка ввела дату друку з бланка — застосунок підкаже дату дослідження.
+    await page.getByLabel('Дата дослідження').fill('2026-02-05');
+    await page.getByText('Розпізнати показники').click();
+    await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Так, розпізнати' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Перевірте показники' })).toBeVisible();
+    // 16 рядків від моделі − 2 поля шапки − 1 повтор.
+    await expect(page.getByTestId('measurement-row')).toHaveCount(13);
+    const warnings = page.getByTestId('extract-warnings');
+    await expect(warnings).toContainText('«Білок»: на бланку позначено як поза нормою (*)');
+    await expect(warnings).toContainText('«Еритроцити»: на бланку позначено відхилення (*), але значення в межах норми');
+
+    const blankDate = page.getByTestId('blank-date');
+    await expect(blankDate).toContainText('На бланку дата дослідження: 02.02.2026.');
+    await blankDate.getByRole('button', { name: 'Взяти дату з бланка' }).click();
+    await expect(blankDate.getByRole('status')).toHaveText('Дату документа буде змінено на 02.02.2026.');
+
+    await page.getByRole('button', { name: 'Підтвердити' }).click();
+    await expect(page.getByText('Показники збережено')).toBeVisible();
+    const saved = await page.evaluate(
+      () =>
+        new Promise<{ docDate: string; ms: { rawName: string; date: string; flag?: string; value: unknown }[] }>((resolve) => {
+          const open = indexedDB.open('medkartka');
+          open.onsuccess = () => {
+            const tx = open.result.transaction(['documents', 'measurements'], 'readonly');
+            const d = tx.objectStore('documents').getAll();
+            const m = tx.objectStore('measurements').getAll();
+            tx.oncomplete = () => resolve({ docDate: d.result[0].date, ms: m.result });
+          };
+        }),
+    );
+    expect(saved.docDate).toBe('2026-02-02');
+    expect(saved.ms).toHaveLength(13);
+    expect(saved.ms.every((m) => m.date === '2026-02-02')).toBe(true);
+    const flag = (n: string) => saved.ms.find((m) => m.rawName === n)?.flag;
+    expect([flag('Гемоглобін'), flag('Лейкоцити'), flag('Феритин'), flag('Лімфоцити')]).toEqual(['L', 'H', 'L', 'N']);
+    expect(saved.ms.find((m) => m.rawName === 'Білок')?.value).toBe('+');
   });
 
   test('помилка 401 → зрозуміле повідомлення, документ збережено без показників', async ({ page }) => {

@@ -17,6 +17,16 @@ test('S2 — пошук «щит» знаходить «УЗД щитовидн�
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('УЗД щитовидної залози');
 
+  // Відмінки й інший корінь (app-review №2) і синоніми назв (lab-name-variants.md).
+  for (const q of ['щитовидка', 'щитоподібна']) {
+    await page.getByRole('searchbox', { name: 'Пошук' }).fill(q);
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toContainText('УЗД щитовидної залози');
+  }
+  await page.getByRole('searchbox', { name: 'Пошук' }).fill('ЗАК');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('Загальний аналіз крові');
+
   await page.getByRole('searchbox', { name: 'Пошук' }).fill('тест-лаб');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('Загальний аналіз крові');

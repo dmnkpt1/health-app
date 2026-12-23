@@ -73,7 +73,8 @@ npm install
 npm run dev        # local development
 npm run build      # production build into dist/
 npm run test       # unit tests (Vitest)
-npm run test:e2e   # e2e (Playwright, 390×844 phone), includes the axe accessibility audit
+npm run test:e2e   # e2e: Chromium 390×844 (Android) and WebKit 393×852 (iPhone), incl. axe audit
+npx playwright test --project=mobile-webkit   # Safari/WebKit only
 npm run lint       # ESLint + tsc
 npm run size       # JS size (gzip) < 400 KB
 SCREENSHOTS=1 npx playwright test screenshots   # refresh docs/screenshots

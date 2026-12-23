@@ -8,8 +8,8 @@ import { addDoc, resetDb } from './helpers';
 beforeEach(resetDb);
 
 describe('schema', () => {
-  it('has version 1 with all seven tables', () => {
-    expect(db.verno).toBe(1);
+  it('has version 3 with all seven tables', () => {
+    expect(db.verno).toBe(3);
     expect(db.tables.map((t) => t.name).sort()).toEqual(
       ['documents', 'events', 'files', 'measurements', 'profiles', 'reminders', 'settings'],
     );

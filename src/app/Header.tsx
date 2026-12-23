@@ -40,6 +40,8 @@ export function Header() {
   const { pathname } = useLocation();
   // На вкладених екранах поруч стоїть «‹ Назад»: на вузькому телефоні з великим текстом імʼя
   // не вміщається, тож показуємо лише аватар (імʼя лишається в назві кнопки для читачів екрана).
+  // Без стрілки ⌄: зі шрифтом ширшим за SF/Roboto (Ubuntu у CI) «Назад» + аватар + ⌄ + шестерня
+  // на 360 px / 130 % вилазили за край на кілька пікселів.
   const nested = !TOP_LEVEL.has(pathname);
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -58,7 +60,7 @@ export function Header() {
           {/* Назва кнопки містить видимий текст (WCAG 2.5.3): «Чия картка: Мама». */}
           <span className="sr-only">{uk.profile.switcherLabel}: </span>
           <span className={nested ? 'sr-only' : 'truncate text-lg font-bold'}>{active.name}</span>
-          <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0" />
+          {!nested && <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0" />}
         </button>
         <Link to="/settings" className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'shrink-0' })} aria-label={uk.nav.settings}>
           <Settings aria-hidden="true" className="h-7 w-7" />

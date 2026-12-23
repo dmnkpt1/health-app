@@ -21,6 +21,12 @@ body {
   outline-offset: 2px;
 }
 
+/* <fieldset> за замовчуванням не стискається вужче за свій вміст (min-inline-size: min-content):
+   на 360 px з великим шрифтом довгі підписи виштовхували його за край екрана. */
+fieldset {
+  min-inline-size: 0;
+}
+
 dialog::backdrop {
   background: rgb(0 0 0 / 0.5);
 }

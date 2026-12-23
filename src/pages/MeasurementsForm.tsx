@@ -13,6 +13,7 @@ import { formatDate } from '@/domain/dates';
 import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
+import { useSuggestionFocus } from '@/lib/useSuggestionFocus';
 import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 
@@ -193,7 +194,9 @@ interface RowProps {
 export function MeasurementRow({ row, index, errors, onChange, onRemove, imagingAreas, highlight, note }: RowProps) {
   const uid = useId();
   const n = index + 1;
-  const [focused, setFocused] = useState(false);
+  // Підказки показників видно, поки фокус у полі назви; ховаються одразу, щойно фокус пішов.
+  const nameList = useSuggestionFocus();
+  const focused = nameList.open;
   const biomarker = getBiomarker(row.code);
   const suggestions = useMemo(
     () => (focused && row.name.trim() && (!biomarker || biomarker.names.uk !== row.name) ? searchBiomarkers(row.name, 6) : []),
@@ -258,17 +261,15 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
           autoComplete="off"
           aria-invalid={errors?.name ? true : undefined}
           aria-describedby={`${uid}-name-hint ${uid}-status`}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setTimeout(() => setFocused(false), 200)}
+          {...nameList.inputProps}
           onChange={(e) => onChange({ name: e.target.value, code: undefined })}
         />
         {suggestions.length > 0 && (
-          <div role="group" aria-label={uk.measurements.suggestions} className="flex flex-wrap gap-2 pt-1">
+          <div {...nameList.listProps} role="group" aria-label={uk.measurements.suggestions} className="flex flex-wrap gap-2 pt-1">
             {suggestions.map((b) => (
               <button
                 key={b.code}
                 type="button"
-                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(b)}
                 className="min-h-touch rounded-xl border-2 border-brand bg-brand-light px-3 py-1 text-left font-semibold"
               >

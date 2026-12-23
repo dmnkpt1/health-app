@@ -10,7 +10,11 @@ import { DOCUMENT_KINDS, SUGGESTION_AREAS, TITLE_SUGGESTIONS } from '@/data/docu
 import { BODY_AREAS } from '@/data/bodyAreas';
 import { isIsoDate, todayIso } from '@/domain/dates';
 import { FileProblem, prepareFile } from '@/files/prepare';
-import { requestPersistOnce } from '@/pwa/persist';
+import { requestPersistence } from '@/pwa/persist';
+import { mustInstallFirst } from '@/pwa/ios';
+import { quotaError } from '@/db/resilience';
+import { formatBytes } from '@/domain/numbers';
+import { InstallFirstWarning } from '@/components/InstallFirstWarning';
 import { takeSharedFiles } from '@/pwa/sharedFiles';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
@@ -56,6 +60,13 @@ export default function AddDocument() {
   const [customTag, setCustomTag] = useState('');
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Errors>({});
+  // Помилка збереження, яку треба бачити довше за toast (немає місця): форма лишається заповненою.
+  const [saveError, setSaveError] = useState<{ title: string; text: string }>();
+  const saveErrorRef = useRef<HTMLDivElement>(null);
+  // Фокус на повідомлення про помилку, щоб його прочитав і читач екрана.
+  useEffect(() => {
+    if (saveError) saveErrorRef.current?.focus();
+  }, [saveError]);
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(!isEdit);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -151,6 +162,7 @@ export default function AddDocument() {
   async function save(withRecognition: boolean) {
     setConsentOpen(false);
     setSaving(true);
+    setSaveError(undefined);
     try {
       const fields = { kind: kind!, title, date, institution, bodyAreas, notes, tags };
       if (isEdit) {
@@ -159,17 +171,34 @@ export default function AddDocument() {
         navigate(`/documents/${editId}`, { replace: true });
       } else {
         const doc = await createDocument({ profileId: profile.id, ...fields }, pages.map((p) => p.prepared));
-        void requestPersistOnce();
+        void requestPersistence();
         toast(uk.add.saved);
         navigate(withRecognition ? `/documents/${doc.id}/review` : `/documents/${doc.id}`, { replace: true });
       }
-    } catch {
-      toast(uk.errors.saveFailed, 'error');
+    } catch (e) {
+      const q = quotaError(e);
+      if (q) {
+        const need = q.requested && q.quota !== undefined ? ' ' + uk.storage.quotaNeed(formatBytes(q.requested)) : '';
+        setSaveError({ title: uk.storage.quotaTitle, text: uk.storage.quota + need });
+      } else toast(uk.errors.saveFailed, 'error');
       setSaving(false);
     }
   }
 
   if (!loaded) return <p>{uk.common.loading}</p>;
+
+  if (!isEdit && mustInstallFirst()) {
+    return (
+      <div className="space-y-5">
+        <h1 className="text-2xl font-bold">{uk.add.title}</h1>
+        <InstallFirstWarning />
+        <p>{uk.installFirst.addDisabled}</p>
+        <Button variant="secondary" block onClick={() => navigate('/')}>
+          {uk.common.back}
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
@@ -376,6 +405,13 @@ export default function AddDocument() {
         onConfirm={() => void save(true)}
         onCancel={() => setConsentOpen(false)}
       />
+
+      {saveError && (
+        <div ref={saveErrorRef} id="save-error" role="alert" tabIndex={-1} data-testid="save-error" className="space-y-1 rounded-xl border-2 border-danger bg-danger-bg p-4 outline-none">
+          <p className="text-lg font-bold text-danger">{saveError.title}</p>
+          <p>{saveError.text}</p>
+        </div>
+      )}
 
       <div className="flex flex-col gap-3">
         <Button type="submit" size="lg" block disabled={saving || processing > 0}>

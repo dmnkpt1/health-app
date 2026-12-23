@@ -5,6 +5,7 @@ import { createBackup, markBackupDone, MIN_PASSWORD_LENGTH, type CreatedBackup }
 import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/field';
+import { StorageInfo } from '@/components/StorageInfo';
 import { shareOrDownload } from '@/lib/share';
 import { uk } from '@/i18n/uk';
 
@@ -67,6 +68,7 @@ export default function Backup() {
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
       <h1 className="text-2xl font-bold">{uk.backup.title}</h1>
+      <StorageInfo />
       <p>{uk.settings.backupText}</p>
       <Field label={uk.backup.password} hint={uk.backup.passwordHint} error={errors.pw}>
         {(p) => <Input {...p} type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />}

@@ -119,6 +119,7 @@ export type SettingKey =
   | 'aliasOverrides'
   | 'iosHintDismissed'
   | 'persistRequested'
+  | 'storagePersisted'
   | 'pinnedBiomarkers'
   | 'claudeModel'
   | 'declinedSuggestions';

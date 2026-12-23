@@ -9,3 +9,12 @@ export function isStandalone(): boolean {
     (navigator as Navigator & { standalone?: boolean }).standalone === true
   );
 }
+
+/**
+ * iPhone/iPad у вкладці браузера: дані звідси не потраплять у застосунок на головному екрані,
+ * тож додавати документи тут не можна (лише переглядати). На Android і комп'ютері сховище
+ * вкладки і встановленого застосунку спільне — там обмеження немає.
+ */
+export function mustInstallFirst(): boolean {
+  return isIos() && !isStandalone();
+}

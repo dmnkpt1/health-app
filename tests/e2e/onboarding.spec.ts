@@ -2,7 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect, onboard } from './fixtures';
 
-test.use({ showIntro: true });
+// Вступ бачать при першому відкритті у вкладці браузера, ще до встановлення: інакше третій екран
+// показує «вже встановлено» замість інструкцій і кнопки «Встановити зараз».
+test.use({ showIntro: true, standalone: false });
 
 const step = (page: Page) => page.getByTestId('intro-step');
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
@@ -58,18 +60,24 @@ test('«Пропустити» на першому екрані веде одр�
   await expect(page.getByTestId('intro')).toHaveCount(0);
 });
 
-test('вступ можна відкрити ще раз з Налаштувань', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Пропустити' }).click();
-  await onboard(page);
-  await page.goto('./#/settings');
-  await page.getByRole('link', { name: 'Як користуватися застосунком' }).click();
-  await expect(step(page)).toHaveText('Крок 1 з 3');
-  await page.getByRole('button', { name: 'Далі' }).click();
-  await page.getByRole('button', { name: 'Далі' }).click();
-  await page.getByRole('button', { name: 'Зрозуміло' }).click();
-  await expect(page).toHaveURL(/#\/settings$/);
-  await expect(page.getByRole('heading', { name: 'Налаштування' })).toBeVisible();
+test.describe('у встановленому застосунку', () => {
+  // З Налаштувань вступ відкривають уже після встановлення; у вкладці Safari на iPhone
+  // додавати документи не можна (ios-storage-safety), і onboard() не знайде «Додати документ».
+  test.use({ standalone: true });
+
+  test('вступ можна відкрити ще раз з Налаштувань', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Пропустити' }).click();
+    await onboard(page);
+    await page.goto('./#/settings');
+    await page.getByRole('link', { name: 'Як користуватися застосунком' }).click();
+    await expect(step(page)).toHaveText('Крок 1 з 3');
+    await page.getByRole('button', { name: 'Далі' }).click();
+    await page.getByRole('button', { name: 'Далі' }).click();
+    await page.getByRole('button', { name: 'Зрозуміло' }).click();
+    await expect(page).toHaveURL(/#\/settings$/);
+    await expect(page.getByRole('heading', { name: 'Налаштування' })).toBeVisible();
+  });
 });
 
 test('Android: якщо браузер пропонує встановлення — кнопка «Встановити зараз»', async ({ page }) => {

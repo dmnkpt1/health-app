@@ -8,7 +8,26 @@ export const file = (name: string) => path.join(FILES, name);
  * Автоматична перевірка в кожному тесті: жодних запитів за межі origin застосунку
  * (CLAUDE.md, правило 1; SPEC §9 — `page.on('request')`).
  */
-export const test = base.extend<{ externalRequests: string[]; allowedHosts: string[]; showIntro: boolean; skipIntro: void }>({
+export const test = base.extend<{
+  externalRequests: string[];
+  allowedHosts: string[];
+  standalone: boolean;
+  standaloneMode: void;
+  showIntro: boolean;
+  skipIntro: void;
+}>({
+  // Чи відкрито застосунок «з головного екрана». На iPhone у вкладці Safari додавати документи
+  // не можна (ios-storage-safety), тож за замовчуванням тести імітують встановлений застосунок.
+  standalone: [true, { option: true }],
+  standaloneMode: [
+    async ({ page, standalone }, provide) => {
+      if (standalone) {
+        await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }));
+      }
+      await provide();
+    },
+    { auto: true },
+  ],
   // Вступ (3 екрани) показується лише в onboarding.spec.ts; решта тестів починає одразу зі створення профілю.
   showIntro: [false, { option: true }],
   skipIntro: [

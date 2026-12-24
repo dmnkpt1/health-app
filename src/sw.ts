@@ -45,7 +45,8 @@ async function handleShare(request: Request): Promise<Response> {
   return Response.redirect(`${scope}#/add?shared=1`, 303);
 }
 
-self.skipWaiting();
+// Без skipWaiting(): нова версія чекає, доки застосунок закриють. Інакше вона одразу стирає файли
+// старої, а відкрита сторінка саме їх і просить, коли людина переходить на ще не відкритий екран.
 clientsClaim();
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);

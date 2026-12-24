@@ -25,7 +25,9 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
         <h1 className="text-2xl font-bold">{uk.errors.pageTitle}</h1>
         <p>{uk.errors.pageText}</p>
         <div className="flex flex-col gap-3">
-          <button type="button" className={buttonVariants({ block: true })} onClick={() => this.setState({ error: null })}>
+          {/* Саме перезавантаження: React.lazy памʼятає невдале завантаження екрана, і повторний показ
+              дав би ту саму помилку. Адреса (#/…) лишається, тож відкриється той самий екран. */}
+          <button type="button" className={buttonVariants({ block: true })} onClick={() => window.location.reload()}>
             {uk.errors.reload}
           </button>
           <a href="#/" className={buttonVariants({ variant: 'secondary', block: true })} onClick={() => this.setState({ error: null })}>

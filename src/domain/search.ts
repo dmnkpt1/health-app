@@ -58,23 +58,43 @@ function tokenMatches(text: string, words: string[], token: string): boolean {
   return root !== undefined && words.some((w) => w.startsWith(root));
 }
 
+// Текст документа для пошуку рахуємо раз: на 300 документах це ~16 мс на кожну натиснуту літеру на
+// компʼютері й утричі-вшестеро більше на телефоні. Після зміни в БД приходять нові обʼєкти документів,
+// тож ключ — сам обʼєкт, і застарілого тексту в кеші не буває.
+const indexCache = new WeakMap<MedDocument, { text: string; words: string[] }>();
+
+function searchIndex(d: MedDocument): { text: string; words: string[] } {
+  let hit = indexCache.get(d);
+  if (!hit) {
+    const text = haystack(d);
+    hit = { text, words: text.split(' ') };
+    indexCache.set(d, hit);
+  }
+  return hit;
+}
+
 /**
  * Кожне слово запиту має знайтись у документі: як підрядок («щит» знаходить «щитовидної»)
  * або за коренем на початку слова («щитовидка» знаходить «щитовидної»).
  */
 export function matchesQuery(d: MedDocument, query: string): boolean {
-  const tokens = normalizeForSearch(query).split(' ').filter(Boolean);
+  return matchesTokens(d, queryTokens(query));
+}
+
+const queryTokens = (query: string) => normalizeForSearch(query).split(' ').filter(Boolean);
+
+function matchesTokens(d: MedDocument, tokens: string[]): boolean {
   if (tokens.length === 0) return true;
-  const text = haystack(d);
-  const words = text.split(' ');
+  const { text, words } = searchIndex(d);
   return tokens.every((t) => tokenMatches(text, words, t));
 }
 
 export function filterDocuments(docs: MedDocument[], f: DocumentFilter): MedDocument[] {
+  const tokens = f.query ? queryTokens(f.query) : [];
   return docs.filter(
     (d) =>
       (!f.kind || d.kind === f.kind) &&
       (!f.bodyArea || documentAreas(d).includes(f.bodyArea)) &&
-      (!f.query || matchesQuery(d, f.query)),
+      matchesTokens(d, tokens),
   );
 }

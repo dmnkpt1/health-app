@@ -10,8 +10,9 @@ test('список із 300 документів віртуалізований'
       r.onerror = () => rej(r.error);
     });
     const profileId: string = await new Promise((res) => {
-      const r = db.transaction('settings').objectStore('settings').get('activeProfileId');
-      r.onsuccess = () => res(r.result.value);
+      // Не settings.activeProfileId: він зʼявляється трохи пізніше за сам профіль, і тест інколи зависав.
+      const r = db.transaction('profiles').objectStore('profiles').getAll();
+      r.onsuccess = () => res(r.result[0].id);
     });
     const tx = db.transaction('documents', 'readwrite');
     const store = tx.objectStore('documents');

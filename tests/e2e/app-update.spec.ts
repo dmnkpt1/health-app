@@ -19,19 +19,22 @@ const MIME: Record<string, string> = {
   '.png': 'image/png',
 };
 
-/** Сервер зі збіркою, на якому можна «випустити» нову версію: екран «Документи» отримує іншу назву файла. */
+/** Сервер зі збіркою, на якому можна «випустити» нову версію: усі js-файли отримують інші назви, старі — 404. */
 async function startServer() {
-  const oldName = (await readdir(path.join(DIST, 'assets'))).find((f) => /^Documents-.*\.js$/.test(f))!;
-  const newName = 'Documents-NEWBUILD.js';
+  const names = (await readdir(path.join(DIST, 'assets'))).filter((f) => f.endsWith('.js'));
+  const renamed = (text: string) => names.reduce((t, n) => t.replaceAll(n, n.replace('.js', '.v2.js')), text);
   let released = false;
   const server: Server = createServer(async (req, res) => {
     let file = decodeURIComponent(new URL(req.url!, 'http://x').pathname).replace('/health-app/', '') || 'index.html';
-    if (released && file.endsWith(oldName)) return void res.writeHead(404).end();
-    if (released && file.endsWith(newName)) file = `assets/${oldName}`;
+    if (released && file.startsWith('assets/') && file.endsWith('.js')) {
+      if (!file.endsWith('.v2.js')) return void res.writeHead(404).end();
+      file = file.replace('.v2.js', '.js');
+    }
     try {
       let body: Buffer | string = await readFile(path.join(DIST, file));
-      // У новій версії всі посилання (sw.js, головний файл) ведуть на нову назву.
-      if (released && /\.(js|html)$/.test(file)) body = body.toString('utf8').replaceAll(oldName, newName);
+      if (released && /\.(js|html)$/.test(file)) body = renamed(body.toString('utf8'));
+      // Файли без хеша в назві (index.html) service worker розрізняє за revision.
+      if (released && file === 'sw.js') body = body.toString().replace(/(revision"?:\s*")/g, '$1v2');
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body);
     } catch {
       res.writeHead(404).end();
@@ -77,7 +80,7 @@ test('оновлення встановилось, поки застосунок
     await next.goto('./#/documents');
     await next.reload();
     const loaded = await next.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name).join(' '));
-    expect(loaded).toContain('Documents-NEWBUILD.js');
+    expect(loaded).toMatch(/index-[^ ]*\.v2\.js/);
   }).toPass({ timeout: 20_000 });
   await expect(next.getByRole('heading', { level: 1 })).toHaveText('Документи');
   await context.close();

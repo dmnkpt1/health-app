@@ -30,7 +30,7 @@ export function Thumbnail({ fileId, className = 'h-20 w-16' }: { fileId?: string
           () => {}, // без мініатюри картка працює: лишається іконка
         );
       },
-      { rootMargin: '400px' },
+      { rootMargin: '600px' },
     );
     observer.observe(el);
     return () => {

@@ -1,5 +1,6 @@
 import { db, SCHEMA_VERSION } from '@/db/schema';
 import { nowIso } from '@/db/ids';
+import { takeSnapshot, type BackupSnapshot } from '@/domain/backupChanges';
 import { APP_VERSION } from '@/app/version';
 import { buildArchive, type BackupData, type FileMeta } from './archive';
 import { bytesToBase64 } from './base64';
@@ -12,8 +13,9 @@ export const MIN_PASSWORD_LENGTH = 8;
  * Налаштування цього пристрою, які не потрапляють у бекап і не переносяться з нього (SPEC §6):
  * ключ API і стан сховища браузера. Дозвіл `persist()` видається конкретному браузеру на
  * конкретному телефоні, тож «захищено» зі старого телефона на новому було б неправдою.
+ * `backupSnapshot` — відбиток останньої копії; після відновлення рахується заново.
  */
-export const DEVICE_SETTINGS: ReadonlySet<string> = new Set(['apiKey', 'persistRequested', 'storagePersisted']);
+export const DEVICE_SETTINGS: ReadonlySet<string> = new Set(['apiKey', 'persistRequested', 'storagePersisted', 'backupSnapshot']);
 
 async function blobBytes(b: Blob): Promise<Uint8Array<ArrayBuffer>> {
   return new Uint8Array(await b.arrayBuffer());
@@ -23,6 +25,8 @@ export interface CreatedBackup {
   bytes: Uint8Array<ArrayBuffer>;
   filename: string;
   header: BackupHeader;
+  /** Відбиток даних, що потрапили в копію: зміни, зроблені поки файл не збережено, лишаться «не в копії». */
+  snapshot: BackupSnapshot;
 }
 
 export function backupFilename(createdAt: string): string {
@@ -83,9 +87,21 @@ export async function createBackup(
   const headerBytes = encodeHeader(header);
   const key = await deriveKey(password, salt, iterations);
   const ciphertext = await encrypt(key, iv, headerBytes, zip);
-  return { bytes: encodeBackupFile(headerBytes, ciphertext), filename: backupFilename(createdAt), header };
+  return {
+    bytes: encodeBackupFile(headerBytes, ciphertext),
+    filename: backupFilename(createdAt),
+    header,
+    snapshot: takeSnapshot({
+      ...snapshot,
+      demoProfileId: snapshot.settings.find((s) => s.key === 'demoProfileId')?.value as string | undefined,
+    }),
+  };
 }
 
-export async function markBackupDone(at = nowIso()): Promise<void> {
-  await db.settings.put({ key: 'lastBackupAt', value: at });
+/** Файл збережено: оновлює дату копії й відбиток, з яким Головна порівнює зміни. */
+export async function markBackupDone(snapshot: BackupSnapshot, at = nowIso()): Promise<void> {
+  await db.settings.bulkPut([
+    { key: 'lastBackupAt', value: at },
+    { key: 'backupSnapshot', value: snapshot },
+  ]);
 }

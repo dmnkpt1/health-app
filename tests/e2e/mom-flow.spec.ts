@@ -175,7 +175,7 @@ test('мама: перший запуск → фото → пошук → фер
   await page.getByLabel('Повторіть пароль').fill(PASSWORD);
   await page.getByLabel(/без нього копію не відновити/i).check();
   await page.getByRole('button', { name: 'Створити копію' }).click();
-  const save = page.getByRole('button', { name: 'Зберегти файл копії' });
+  const save = page.getByRole('button', { name: 'Завантажити файл' });
   await expect(save).toBeVisible({ timeout: 30_000 });
   await check(page, info, 'копія-готова');
   const saved = await saveFile(page, () => save.click());

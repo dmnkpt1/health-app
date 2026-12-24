@@ -1,20 +1,24 @@
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
-import { Download } from 'lucide-react';
+import { Download, Share2, TriangleAlert } from 'lucide-react';
 import { createBackup, markBackupDone, MIN_PASSWORD_LENGTH, type CreatedBackup } from '@/backup/backup';
+import { backupContents } from '@/backup/changes';
 import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { PasswordInput } from '@/components/ui/password';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 import { StorageInfo } from '@/components/StorageInfo';
-import { shareOrDownload } from '@/lib/share';
+import { backupFileForShare, canShareFiles, downloadBlob, shareFiles } from '@/lib/share';
+import { cn } from '@/lib/cn';
+import { deviceKind } from '@/pwa/device';
 import { uk } from '@/i18n/uk';
 
 /**
  * Створення копії у два кроки: спершу шифрування (до хвилини на старому телефоні),
- * потім окреме натискання «Зберегти файл» — Safari дозволяє navigator.share лише
- * одразу після дотику користувача.
+ * потім окреме натискання «Поділитися» чи «Завантажити файл» — Safari дозволяє navigator.share лише
+ * одразу після дотику користувача. На телефоні головна кнопка — «Поділитися», на компʼютері — завантаження.
  */
 export default function Backup() {
   const navigate = useNavigate();
@@ -25,6 +29,9 @@ export default function Backup() {
   const [errors, setErrors] = useState<{ pw?: string; pw2?: string; written?: string }>({});
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState<CreatedBackup>();
+  const [sharing, setSharing] = useState(false);
+  const contents = useLiveQuery(backupContents);
+  const shareFile = useMemo(() => ready && backupFileForShare(ready.bytes, ready.filename), [ready]);
   const [formRef, focusError] = useFocusFirstError();
 
   async function submit(e: FormEvent) {
@@ -48,26 +55,59 @@ export default function Backup() {
     }
   }
 
-  async function save() {
+  async function finish(message: string) {
     if (!ready) return;
-    const file = new File([ready.bytes], ready.filename, { type: 'application/octet-stream' });
-    const ok = await shareOrDownload([file], uk.backup.shareTitle);
-    if (!ok) return;
-    await markBackupDone();
-    toast(uk.backup.done);
+    await markBackupDone(ready.snapshot);
+    toast(message);
     // replace: «Назад» з Налаштувань не має вертати на вже збережену копію.
     navigate('/settings', { replace: true });
   }
 
+  function download() {
+    if (!ready) return;
+    downloadBlob(new Blob([ready.bytes], { type: 'application/octet-stream' }), ready.filename);
+    void finish(uk.backup.done);
+  }
+
+  async function share() {
+    if (!ready || !shareFile || sharing) return;
+    setSharing(true);
+    const result = await shareFiles([shareFile], uk.backup.shareTitle);
+    setSharing(false);
+    if (result === 'shared') await finish(uk.backup.done);
+    if (result === 'unavailable') {
+      downloadBlob(new Blob([ready.bytes], { type: 'application/octet-stream' }), ready.filename);
+      await finish(uk.backup.shareFailed);
+    }
+  }
+
   if (ready) {
+    const canShare = !!shareFile && canShareFiles([shareFile]);
+    const device = deviceKind();
+    const desktop = device === 'desktop';
+    // Без «Поділитися» (Firefox, старі браузери) лишається завантаження, і підказка — про нього.
+    const shareFirst = canShare && !desktop;
+    const downloadButton = (
+      <Button key="download" size="lg" block variant={shareFirst ? 'secondary' : 'primary'} disabled={sharing} onClick={download}>
+        <Download aria-hidden="true" /> {uk.backup.download}
+      </Button>
+    );
+    const shareButton = canShare && (
+      <Button key="share" size="lg" block variant={shareFirst ? 'primary' : 'secondary'} disabled={sharing} onClick={share}>
+        <Share2 aria-hidden="true" /> {uk.backup.share}
+      </Button>
+    );
     return (
       <div className="space-y-5">
         <h1 className="text-2xl font-bold">{uk.backup.title}</h1>
         <p className="text-lg">{uk.backup.readyText}</p>
         <p className="break-all font-semibold">{ready.filename}</p>
-        <Button size="lg" block onClick={save}>
-          <Download aria-hidden="true" /> {uk.backup.saveFile}
-        </Button>
+        <p data-testid="backup-hint" className="rounded-xl bg-brand-light p-3 text-lg">
+          {uk.backup.hint[canShare ? device : 'desktop']}
+        </p>
+        <div data-testid="backup-actions" data-device={device} className={cn('flex flex-col gap-3', desktop && 'sm:flex-row')}>
+          {shareFirst ? [shareButton, downloadButton] : [downloadButton, shareButton]}
+        </div>
       </div>
     );
   }
@@ -75,8 +115,30 @@ export default function Backup() {
   return (
     <form ref={formRef} onSubmit={submit} noValidate className="space-y-5">
       <h1 className="text-2xl font-bold">{uk.backup.title}</h1>
-      <StorageInfo />
-      <p>{uk.settings.backupText}</p>
+      {contents && (
+        <p data-testid="backup-contents" className="text-lg font-semibold">
+          {uk.backup.contents(contents)}
+        </p>
+      )}
+      {contents?.documents === 0 && (
+        <div role="alert" data-testid="backup-empty" className="flex gap-3 rounded-xl border-2 border-warn-border bg-warn-bg p-3 text-warn">
+          <TriangleAlert aria-hidden="true" className="mt-1 h-7 w-7 shrink-0" />
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="text-lg font-bold">{uk.backup.noDocumentsTitle}</p>
+            <p>{uk.backup.noDocuments}</p>
+          </div>
+        </div>
+      )}
+      <section aria-labelledby="backup-about" className="space-y-2">
+        <h2 id="backup-about" className="text-lg font-bold">
+          {uk.backup.aboutTitle}
+        </h2>
+        <ul className="list-disc space-y-1 pl-6">
+          {uk.backup.aboutPoints.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      </section>
       <Field label={uk.backup.password} hint={uk.backup.passwordHint} error={errors.pw}>
         {(p) => <PasswordInput {...p} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />}
       </Field>
@@ -108,6 +170,7 @@ export default function Backup() {
       <Button type="submit" size="lg" block disabled={busy}>
         {uk.backup.create}
       </Button>
+      <StorageInfo />
     </form>
   );
 }

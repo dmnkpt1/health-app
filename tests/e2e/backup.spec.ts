@@ -17,7 +17,7 @@ async function makeBackup(page: Page, outDir: string): Promise<string> {
   await page.getByLabel('Повторіть пароль').fill(PASSWORD);
   await page.getByLabel('Пароль записано; без нього копію не відновити').check();
   await page.getByRole('button', { name: 'Створити копію' }).click();
-  const save = page.getByRole('button', { name: 'Зберегти файл копії' });
+  const save = page.getByRole('button', { name: 'Завантажити файл' });
   await expect(save).toBeVisible({ timeout: 30_000 });
   const file = await saveFile(page, () => save.click());
   expect(file.name).toMatch(/^medkartka-\d{4}-\d{2}-\d{2}\.fhv$/);

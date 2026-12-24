@@ -5,6 +5,7 @@ playwright-report/
 test-results/
 .env*
 *.fhv
+*.fhv.txt
 .DS_Store
 # реальні медичні документи — ніколи не в git
 samples/

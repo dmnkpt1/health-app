@@ -109,7 +109,8 @@ export default function Restore() {
           ref={fileRef}
           data-testid="restore-input"
           type="file"
-          accept=".fhv,application/octet-stream"
+          // .txt — копія, надіслана через «Поділитися» з Chrome (див. backupFileForShare).
+          accept=".fhv,.txt,text/plain,application/octet-stream"
           className="sr-only"
           tabIndex={-1}
           aria-hidden="true"

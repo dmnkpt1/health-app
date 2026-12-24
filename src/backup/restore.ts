@@ -3,6 +3,7 @@ import { requestPersistence } from '@/pwa/persist';
 import type { StoredFileRecord } from '@/db/types';
 import { parseArchive, type ArchiveContents } from './archive';
 import { DEVICE_SETTINGS } from './backup';
+import { markCurrentDataBackedUp } from './changes';
 import { base64ToBytes } from './base64';
 import { decrypt, deriveKey } from './crypto';
 import { BackupError } from './errors';
@@ -39,6 +40,7 @@ export async function openBackup(bytes: Uint8Array, password: string): Promise<O
  * транзакція відкотиться, і поточні дані лишаться без змін.
  * Налаштування пристрою (DEVICE_SETTINGS: apiKey, стан сховища) лишаються локальні: з копії вони
  * не беруться, навіть якщо їх туди записала старіша версія застосунку.
+ * Дані щойно взято з копії, тож датою останньої копії стає дата цього файлу.
  * Після відновлення просимо браузер захистити дані — на новому телефоні це перший запис у БД.
  */
 export async function applyRestore(b: OpenedBackup): Promise<void> {
@@ -61,6 +63,7 @@ export async function applyRestore(b: OpenedBackup): Promise<void> {
     await db.reminders.bulkAdd(b.data.reminders ?? []);
     await db.settings.bulkAdd((b.data.settings ?? []).filter((s) => !DEVICE_SETTINGS.has(s.key)));
     await db.settings.bulkPut(device);
+    await markCurrentDataBackedUp(b.header.createdAt);
     const active = await db.settings.get('activeProfileId');
     if (!active || !b.data.profiles.some((p) => p.id === active.value)) {
       if (b.data.profiles[0]) await db.settings.put({ key: 'activeProfileId', value: b.data.profiles[0].id });

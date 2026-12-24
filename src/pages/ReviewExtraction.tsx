@@ -15,6 +15,7 @@ import type { ExtractedMeasurement, ExtractionResult } from '@/extract/types';
 import { useToast } from '@/app/ToastProvider';
 import { PageViewer } from '@/components/PageViewer';
 import { Button } from '@/components/ui/button';
+import { NotFound } from '@/components/NotFound';
 import { uk } from '@/i18n/uk';
 import { MeasurementRow, emptyRow, rowToDraft, type Row } from './MeasurementsForm';
 import { useFocusFirstError } from '@/lib/focusFirstError';
@@ -100,7 +101,7 @@ export default function ReviewExtraction() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  if (doc === null) return <p role="alert">{uk.errors.notFound}</p>;
+  if (doc === null) return <NotFound text={uk.errors.notFound} to="/documents" label={uk.nav.documents} />;
 
   if (!doc || !result) {
     return (

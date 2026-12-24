@@ -21,6 +21,12 @@ body {
   outline-offset: 2px;
 }
 
+/* Заголовок отримує фокус програмно (pageFocus.ts) і не є елементом керування: рамка тут лише збивала б. */
+h1[tabindex='-1']:focus-visible,
+h2[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 .nav-label {
   font-size: calc(0.8rem * var(--nav-fit, 1));
   white-space: nowrap;

@@ -20,6 +20,7 @@ export const uk = {
     comingSoon: 'Цей розділ зʼявиться в наступній версії.',
     remove: 'прибрати',
     showPassword: 'Показати пароль',
+    showPasswordRepeat: 'Показати пароль (повтор)',
   },
   nav: {
     home: 'Головна',
@@ -489,6 +490,7 @@ export const uk = {
   },
   events: {
     title: 'Ліки та події',
+    notFound: 'Подію не знайдено. Можливо, її видалили.',
     add: 'Додати',
     current: 'Зараз приймаю',
     past: 'Раніше',

@@ -6,6 +6,7 @@ import { ToastProvider } from './ToastProvider';
 import { Layout } from './Layout';
 import { Onboarding } from './Onboarding';
 import { Intro } from './Intro';
+import { PageFocus } from './pageFocus';
 import { markIntroSeen } from './introFlag';
 import { useFontScale } from './useFontScale';
 import { uk } from '@/i18n/uk';
@@ -98,6 +99,7 @@ export function App() {
     <ErrorBoundary>
       <HashRouter>
         <ScrollToTop />
+        <PageFocus />
         <ToastProvider>
           <ProfileProvider>
             <Gate />

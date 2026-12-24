@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { Field, Input, Textarea } from '@/components/ui/field';
+import { NotFound } from '@/components/NotFound';
 import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 import { loadMedications, type Medication } from '@/data/medications';
@@ -42,6 +43,7 @@ export default function EventForm() {
   const [formRef, focusError] = useFocusFirstError();
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(!isEdit);
+  const [missing, setMissing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   // Довідник ліків вантажиться лише для типу «Ліки»; без нього форма працює як раніше.
   const [meds, setMeds] = useState<Medication[]>([]);
@@ -70,7 +72,7 @@ export default function EventForm() {
   useEffect(() => {
     if (!id) return;
     getEvent(id).then((e) => {
-      if (!e) return;
+      if (!e) return setMissing(true);
       setType(e.type);
       setTitle(e.title);
       setStartDate(e.startDate);
@@ -109,6 +111,7 @@ export default function EventForm() {
     }
   }
 
+  if (missing) return <NotFound text={uk.events.notFound} to="/events" label={uk.events.title} />;
   if (!loaded) return <p>{uk.common.loading}</p>;
 
   return (

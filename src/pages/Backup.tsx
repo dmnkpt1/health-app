@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
 import { Download, Share2, TriangleAlert } from 'lucide-react';
@@ -7,6 +7,7 @@ import { backupContents } from '@/backup/changes';
 import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
+import { focusPageHeading } from '@/app/pageFocus';
 import { PasswordInput } from '@/components/ui/password';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 import { StorageInfo } from '@/components/StorageInfo';
@@ -33,6 +34,10 @@ export default function Backup() {
   const contents = useLiveQuery(backupContents);
   const shareFile = useMemo(() => ready && backupFileForShare(ready.bytes, ready.filename), [ready]);
   const [formRef, focusError] = useFocusFirstError();
+  // Форма змінилась на готову копію: натиснутої кнопки вже немає, фокус — на заголовок.
+  useEffect(() => {
+    if (ready) focusPageHeading();
+  }, [ready]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -143,7 +148,7 @@ export default function Backup() {
         {(p) => <PasswordInput {...p} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />}
       </Field>
       <Field label={uk.backup.passwordRepeat} error={errors.pw2}>
-        {(p) => <PasswordInput {...p} autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />}
+        {(p) => <PasswordInput {...p} autoComplete="new-password" toggleLabel={uk.common.showPasswordRepeat} value={pw2} onChange={(e) => setPw2(e.target.value)} />}
       </Field>
       <div className="space-y-1">
         <label className="flex min-h-touch cursor-pointer items-start gap-3">
@@ -153,11 +158,12 @@ export default function Backup() {
             onChange={(e) => setWritten(e.target.checked)}
             className="mt-1 h-7 w-7 shrink-0 accent-brand"
             aria-invalid={errors.written ? true : undefined}
+            aria-describedby={errors.written ? 'backup-written-err' : undefined}
           />
           <span className="text-lg">{uk.backup.confirmWritten}</span>
         </label>
         {errors.written && (
-          <p role="alert" className="font-semibold text-danger">
+          <p id="backup-written-err" role="alert" className="font-semibold text-danger">
             {errors.written}
           </p>
         )}

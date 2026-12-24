@@ -14,6 +14,7 @@ import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
 import { useSuggestionFocus } from '@/lib/useSuggestionFocus';
+import { NotFound } from '@/components/NotFound';
 import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 
@@ -106,7 +107,7 @@ export default function MeasurementsForm() {
   }, [id]);
 
   if (doc === undefined) return <p>{uk.common.loading}</p>;
-  if (doc === null) return <p role="alert">{uk.errors.notFound}</p>;
+  if (doc === null) return <NotFound text={uk.errors.notFound} to="/documents" label={uk.nav.documents} />;
 
   const update = (key: string, patch: Partial<Row>) => {
     setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)));

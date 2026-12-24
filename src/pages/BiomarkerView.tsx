@@ -10,6 +10,7 @@ import { formatDate } from '@/domain/dates';
 import { formatValue } from '@/domain/numbers';
 import { BiomarkerChart, type ChartBand } from '@/components/BiomarkerChart';
 import { FlagBadge } from '@/components/FlagBadge';
+import { NotFound } from '@/components/NotFound';
 import { uk } from '@/i18n/uk';
 import { normText } from '@/domain/normText';
 
@@ -29,7 +30,7 @@ export default function BiomarkerView() {
 
   if (!data) return <p>{uk.common.loading}</p>;
   const s = data.summary;
-  if (!s) return <p role="alert">{uk.biomarkers.notFound}</p>;
+  if (!s) return <NotFound text={uk.biomarkers.notFound} to="/biomarkers" label={uk.nav.biomarkers} />;
   const unit = s.biomarker?.canonicalUnit ?? s.latest.unit ?? '';
   const hidden = s.points.filter((p) => p.y === undefined).length;
   const { baseline, unusual } = checkUnusual(s.points);

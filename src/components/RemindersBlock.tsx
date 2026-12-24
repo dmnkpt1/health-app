@@ -31,7 +31,7 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
 
   return (
     <section aria-labelledby="reminders-home" className="space-y-3 rounded-xl border-2 border-brand bg-brand-light p-4" data-testid="reminders-block">
-      <h2 id="reminders-home" className="flex items-center gap-2 text-xl font-bold">
+      <h2 id="reminders-home" className="flex items-center gap-2 text-[min(1.25rem,8vw)] font-bold">
         <BellRing aria-hidden="true" className="h-6 w-6 text-brand" /> {uk.reminders.homeTitle}
       </h2>
       <ul className="space-y-4">

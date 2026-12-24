@@ -34,7 +34,7 @@ async function seed(page: Page, scale: number) {
             title: 'Дослідження щитовидної залози',
             date,
             institution: INSTITUTION,
-            bodyAreas: ['thyroid'],
+            bodyAreas: ['thyroid', 'urinary'],
             fileIds: [],
             createdAt: at,
             updatedAt: at,
@@ -147,6 +147,11 @@ for (const scale of [1, 1.3]) {
     // Заклад видно повністю, а не «Лабораторія…».
     const cut = await cards.getByText(INSTITUTION).evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
     expect(cut, 'обрізана назва закладу').toBe(0);
+
+    await page.goto('./#/doctor');
+    const topics = page.getByRole('main').getByRole('link');
+    await expect(topics.filter({ hasText: 'Сечовидільна система' })).toBeVisible();
+    expect(await brokenWords(topics)).toEqual([]);
 
     await page.goto('./#/settings');
     await expect(page.getByRole('heading', { level: 1, name: 'Налаштування' })).toBeVisible();

@@ -149,7 +149,11 @@ export async function renderReport(model: ReportModel): Promise<Blob> {
       ctx.fillRect(M, y - 6, W - 2 * M, 40);
       let x = M;
       for (const c of cols) {
-        text(c.title, x + 8, 20, true);
+        // Шрифт системний, тож ширина різна: із широким «10.03.2026» вилазило б за колонку.
+        let size = 20;
+        do ctx.font = `bold ${size}px ${FONT}`;
+        while (ctx.measureText(c.title).width > c.width - 12 && --size > 12);
+        text(c.title, x + 8, size, true);
         x += c.width;
       }
       y += 42;

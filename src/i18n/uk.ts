@@ -343,6 +343,7 @@ export const uk = {
     rowN: (n: number) => `Показник ${n}`,
     nameRequired: 'Вкажіть назву показника',
     valueRequired: 'Вкажіть значення',
+    valueNotNumber: 'Введіть число, наприклад 4,5',
     saved: 'Показники збережено',
     listTitle: 'Показники',
     none: 'Показників ще немає.',

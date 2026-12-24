@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+/** Та сама збірка, але з вигаданим App key Dropbox (tests/e2e/dropbox-config.ts). */
+const DROPBOX_PORT = 4174;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -27,11 +29,19 @@ export default defineConfig({
       use: { ...devices['iPhone 15'], viewport: { width: 393, height: 852 }, locale: 'uk-UA' },
     },
   ],
-  webServer: {
-    // Тестуємо продакшн-збірку: з CSP, service worker і base '/health-app/'.
-    command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}/health-app/`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
+  webServer: [
+    {
+      // Тестуємо продакшн-збірку: з CSP, service worker і base '/health-app/'.
+      command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
+      url: `http://localhost:${PORT}/health-app/`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+    },
+    {
+      command: `npx vite build --mode dropbox-e2e --outDir dist-dropbox && npx vite preview --outDir dist-dropbox --port ${DROPBOX_PORT} --strictPort`,
+      url: `http://localhost:${DROPBOX_PORT}/health-app/`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+    },
+  ],
 });

@@ -124,4 +124,6 @@ export type SettingKey =
   | 'pinnedBiomarkers'
   | 'claudeModel'
   | 'declinedSuggestions'
-  | 'demoProfileId';
+  | 'demoProfileId'
+  | 'dropboxAuth'
+  | 'dropboxPending';

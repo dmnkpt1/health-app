@@ -6,10 +6,13 @@ import { refreshPersistState } from './pwa/persist';
 import { ensureBackupSnapshot } from './backup/changes';
 import { watchDbConnection } from './db/resilience';
 import { initInstallPrompt } from './pwa/install';
+import { captureDropboxReturn } from './dropbox/returnUrl';
 import './index.css';
 
 // Слухаємо beforeinstallprompt з першої секунди: браузер надсилає його один раз.
 initInstallPrompt();
+// До рендеру: код входу Dropbox не має лишатися в адресі, а HashRouter читає адресу під час створення.
+captureDropboxReturn();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

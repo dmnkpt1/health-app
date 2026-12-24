@@ -26,7 +26,7 @@ test('маніфест: назва, іконки 192/512 + maskable, share_targe
 test('CSP із SPEC §8 у production-збірці', async ({ page }) => {
   await page.goto('./');
   const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
-  expect(csp).toBe("default-src 'self'; connect-src 'self' https://api.anthropic.com; img-src 'self' blob: data:");
+  expect(csp).toBe("default-src 'self'; connect-src 'self' https://api.anthropic.com https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self' blob: data:");
 });
 
 test('застосунок відкривається офлайн після першого завантаження', async ({ page, context }) => {

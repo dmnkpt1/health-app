@@ -85,8 +85,9 @@ SCREENSHOTS=1 npx playwright test screenshots   # refresh docs/screenshots
 - All UI strings live in `src/i18n/uk.ts`; code identifiers are in English.
 - Tests use invented data only (`tests/fixtures/`). Real medical documents (`samples/`) are git-ignored.
 - Deploy: GitHub Actions → GitHub Pages on push to `main` (`.github/workflows/deploy.yml`).
-- Production CSP: `default-src 'self'; connect-src 'self' https://api.anthropic.com`. There are no other
-  external requests, and every e2e test checks this.
+- Production CSP: `default-src 'self'; connect-src 'self' https://api.anthropic.com
+  https://api.dropboxapi.com https://content.dropboxapi.com`. There are no other external requests, and every e2e
+  test checks this. Dropbox is a [trial](docs/plans/dropbox.md), off while `DROPBOX_APP_KEY` is empty.
 
 ### Layout
 

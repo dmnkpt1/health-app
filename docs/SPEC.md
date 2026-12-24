@@ -161,7 +161,8 @@ interface Reminder {
 }
 
 interface Setting { key: string; value: unknown }
-// ключі: lastBackupAt, fontScale, activeProfileId, apiKey (фаза 3), aliasOverrides
+// ключі: lastBackupAt, fontScale, activeProfileId, apiKey (фаза 3), aliasOverrides,
+// dropboxAuth, dropboxPending (проба Dropbox, розділ 6.1; лише на пристрої)
 ```
 
 ### Схема Dexie (версії 1–3)
@@ -379,7 +380,7 @@ service worker зберігає отримані файли в тимчасов�
 Шифротекст = AES-GCM-256 від ZIP-архіву (fflate), у якому:
 - `data.json` — `{ schemaVersion, profiles, documents, measurements, events, reminders, settings }`
   (усе, крім `files.blob` і налаштувань пристрою: `apiKey`, `persistRequested`, `storagePersisted`,
-  `backupSnapshot`);
+  `backupSnapshot`, `dropboxAuth`, `dropboxPending`);
 - `files/<fileId>` — бінарні файли; метадані файлів лежать у `data.json`.
 
 Заголовок передається як `additionalData` у AES-GCM, тому підробку заголовка видно.
@@ -405,6 +406,23 @@ service worker зберігає отримані файли в тимчасов�
 (старі копії можуть містити `persistRequested`/`storagePersisted` — вони ігноруються);
 `lastBackupAt` стає датою відновленої копії; після
 відновлення застосунок викликає `navigator.storage.persist()`.
+
+### 6.1. Dropbox (проба)
+
+План перевірки й повної версії — docs/plans/dropbox.md. Проба надсилає **лише вигаданий текст**; автоматичної копії
+ще немає.
+
+- App key — константа `DROPBOX_APP_KEY` у `src/config/dropbox.ts`. Порожня → розділу в Налаштуваннях і маршруту
+  `#/settings/dropbox` немає, запитів до Dropbox немає. App secret не використовується.
+- Вхід: OAuth 2 code flow з PKCE (S256), `token_access_type=offline`, перевірка `state`, дозволи
+  `files.content.write files.content.read`, тип застосунку в App Console — *App folder*. Redirect URI —
+  `https://dmnkpt1.github.io/health-app/`; код із `?code=` прибирається з адреси до першого рендеру.
+- Запасний вхід для іконки на iPhone: без `redirect_uri`; Dropbox показує код, його вставляють у застосунок.
+- Екран: «Підʼєднати Dropbox» → «Надіслати тестовий файл» → «Прочитати назад» → «Відʼєднати»
+  (відкликає доступ у Dropbox і видаляє токени; без мережі токени все одно видаляються).
+- Токени — у `settings` на пристрої, не в копії й не в логах; помилки містять лише код.
+- ✅ Вхід, оновлення токена, відмова, відсутність мережі — `tests/unit/dropbox.test.ts`, `tests/e2e/dropbox.spec.ts`
+  (замокані відповіді). Справжній вхід — вручну, за чеклістом у docs/plans/dropbox.md.
 
 ---
 
@@ -475,7 +493,7 @@ interface Extractor {
 
 | Категорія | Вимога |
 |---|---|
-| Приватність | Жодних запитів у рантаймі, крім розділу 7; шрифти й іконки вбудовані в збірку; CSP `default-src 'self'; connect-src 'self' https://api.anthropic.com; img-src 'self' blob: data:` |
+| Приватність | Жодних запитів у рантаймі, крім розділів 6.1 і 7; шрифти й іконки вбудовані в збірку; CSP `default-src 'self'; connect-src 'self' https://api.anthropic.com https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self' blob: data:` (сторінка входу `www.dropbox.com` відкривається переходом, тож у CSP її немає) |
 | Продуктивність | Перше відкриття < 3 с на 4G; список із 300 документів прокручується плавно (віртуалізація від 100 елементів); розмір JS-бандла (gzip) < 420 КБ без pdf.js worker |
 | Доступність | Шрифт ≥ 20px (дослідження Monash, docs/research/ui-references.md), масштаб шрифту в налаштуваннях (100/115/130%), тач-цілі ≥ 48px, WCAG AA, `aria-label` на іконках-кнопках |
 | Надійність | Записи в БД транзакційні; помилки показуються toast-повідомленням, а не порожнім екраном; error boundary на кожній сторінці |

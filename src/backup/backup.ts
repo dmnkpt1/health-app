@@ -14,8 +14,16 @@ export const MIN_PASSWORD_LENGTH = 8;
  * ключ API і стан сховища браузера. Дозвіл `persist()` видається конкретному браузеру на
  * конкретному телефоні, тож «захищено» зі старого телефона на новому було б неправдою.
  * `backupSnapshot` — відбиток останньої копії; після відновлення рахується заново.
+ * `dropboxAuth`, `dropboxPending` — токени й початий вхід Dropbox: доступ видано цьому пристрою.
  */
-export const DEVICE_SETTINGS: ReadonlySet<string> = new Set(['apiKey', 'persistRequested', 'storagePersisted', 'backupSnapshot']);
+export const DEVICE_SETTINGS: ReadonlySet<string> = new Set([
+  'apiKey',
+  'persistRequested',
+  'storagePersisted',
+  'backupSnapshot',
+  'dropboxAuth',
+  'dropboxPending',
+]);
 
 async function blobBytes(b: Blob): Promise<Uint8Array<ArrayBuffer>> {
   return new Uint8Array(await b.arrayBuffer());

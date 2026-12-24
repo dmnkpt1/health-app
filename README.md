@@ -86,8 +86,9 @@ SCREENSHOTS=1 npx playwright test screenshots   # оновити скриншо�
 - Усі рядки інтерфейсу зібрано в `src/i18n/uk.ts`.
 - У тестах лише вигадані дані (`tests/fixtures/`). Справжні бланки (`samples/`) у git не потрапляють.
 - Деплой: GitHub Actions → GitHub Pages при пуші в `main` (`.github/workflows/deploy.yml`).
-- CSP у продакшні: `default-src 'self'; connect-src 'self' https://api.anthropic.com` — інших зовнішніх
-  запитів немає (це перевіряє кожен e2e-тест).
+- CSP у продакшні: `default-src 'self'; connect-src 'self' https://api.anthropic.com
+  https://api.dropboxapi.com https://content.dropboxapi.com` — інших зовнішніх запитів немає (це перевіряє кожен
+  e2e-тест). Dropbox — [проба](docs/plans/dropbox.md), вимкнена, поки `DROPBOX_APP_KEY` порожній.
 
 ### Структура
 

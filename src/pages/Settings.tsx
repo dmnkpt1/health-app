@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, DatabaseBackup, FlaskConical, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { BookOpen, CloudUpload, DatabaseBackup, FlaskConical, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { DROPBOX_APP_KEY } from '@/config/dropbox';
 import { db } from '@/db/schema';
 import type { Profile } from '@/db/types';
 import { countProfileDocuments, createProfile, deleteProfile, renameProfile } from '@/db/repositories/profiles';
@@ -129,6 +130,18 @@ export default function Settings() {
           <RotateCcw aria-hidden="true" /> {uk.settings.restore}
         </Link>
       </section>
+
+      {DROPBOX_APP_KEY && (
+        <section aria-labelledby="dropbox" className="space-y-3" data-testid="dropbox-section">
+          <h2 id="dropbox" className="text-xl font-bold">
+            {uk.dropbox.title}
+          </h2>
+          <p>{uk.dropbox.settingsText}</p>
+          <Link to="/settings/dropbox" className={buttonVariants({ variant: 'secondary', block: true })}>
+            <CloudUpload aria-hidden="true" /> {uk.dropbox.open}
+          </Link>
+        </section>
+      )}
 
       <ApiSettings />
 

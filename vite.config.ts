@@ -5,8 +5,10 @@ import { fileURLToPath, URL } from 'node:url';
 
 // CSP із SPEC §8. Додаємо лише в production-збірку: dev-сервер Vite використовує
 // інлайн-скрипти для HMR, і жорстка CSP його ламає.
+// Dropbox: api — вхід і токени, content — файли. Сторінка входу www.dropbox.com відкривається переходом,
+// а не запитом, тож у CSP їй не місце.
 export const CSP =
-  "default-src 'self'; connect-src 'self' https://api.anthropic.com; img-src 'self' blob: data:";
+  "default-src 'self'; connect-src 'self' https://api.anthropic.com https://api.dropboxapi.com https://content.dropboxapi.com; img-src 'self' blob: data:";
 
 function cspPlugin(): Plugin {
   return {
@@ -21,9 +23,17 @@ function cspPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
+const local = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+
+export default defineConfig(({ mode }) => ({
   base: '/health-app/',
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  resolve: {
+    alias: {
+      // Лише для e2e: збірка з вигаданим App key, поки в src/config/dropbox.ts він порожній.
+      ...(mode === 'dropbox-e2e' ? { '@/config/dropbox': local('./tests/e2e/dropbox-config.ts') } : {}),
+      '@': local('./src'),
+    },
+  },
   // Цільові браузери зі SPEC §8: iOS Safari 16.4+, Chrome Android 110+.
   build: { target: ['safari16.4', 'chrome110'], chunkSizeWarningLimit: 1500, minify: 'terser', terserOptions: { compress: { passes: 2 } } },
   plugins: [
@@ -71,7 +81,7 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
 
 /**
  * У словнику `units[].source` — посилання на джерела коефіцієнтів для людей, які перевіряють дані.

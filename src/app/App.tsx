@@ -10,6 +10,8 @@ import { markIntroSeen } from './introFlag';
 import { useFontScale } from './useFontScale';
 import { uk } from '@/i18n/uk';
 import Home from '@/pages/Home';
+import { DROPBOX_APP_KEY } from '@/config/dropbox';
+import { arrivedFromDropbox } from '@/dropbox/returnUrl';
 
 const Documents = lazy(() => import('@/pages/Documents'));
 const DocumentView = lazy(() => import('@/pages/DocumentView'));
@@ -17,6 +19,8 @@ const AddDocument = lazy(() => import('@/pages/AddDocument'));
 const Settings = lazy(() => import('@/pages/Settings'));
 const Backup = lazy(() => import('@/pages/Backup'));
 const Restore = lazy(() => import('@/pages/Restore'));
+const Dropbox = lazy(() => import('@/pages/Dropbox'));
+const DropboxElsewhere = lazy(() => import('@/components/DropboxElsewhere').then((m) => ({ default: m.DropboxElsewhere })));
 const MeasurementsForm = lazy(() => import('@/pages/MeasurementsForm'));
 const ReviewExtraction = lazy(() => import('@/pages/ReviewExtraction'));
 const Biomarkers = lazy(() => import('@/pages/Biomarkers'));
@@ -64,7 +68,12 @@ function Gate() {
   const { loading, profiles } = useProfiles();
   useFontScale();
   if (loading) return null;
-  if (profiles.length === 0) return <Onboarding />;
+  if (profiles.length === 0) {
+    // Вхід у Dropbox почали з іконки на iPhone, а повернення відкрилося в Safari з порожнім сховищем.
+    // Екран «Створіть профіль» тут виглядав би так, ніби всі документи зникли.
+    if (arrivedFromDropbox()) return <Page><DropboxElsewhere standalone /></Page>;
+    return <Onboarding />;
+  }
   return (
     <Routes>
       <Route path="intro" element={<Page><IntroAgain /></Page>} />
@@ -87,6 +96,7 @@ function Gate() {
         <Route path="settings" element={<Page><Settings /></Page>} />
         <Route path="settings/backup" element={<Page><Backup /></Page>} />
         <Route path="settings/restore" element={<Page><Restore /></Page>} />
+        {DROPBOX_APP_KEY && <Route path="settings/dropbox" element={<Page><Dropbox /></Page>} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

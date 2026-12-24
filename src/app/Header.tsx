@@ -18,6 +18,12 @@ export function parentPath(pathname: string): string {
   return parts.length > 1 ? '/' + parts.slice(0, -1).join('/') : '/';
 }
 
+/**
+ * Відкритий документ належить попередній людині, тож після перемикання показуємо список нової.
+ * Форми не чіпаємо: у них може бути вже внесене, а зберігають вони запис його власникові.
+ */
+const isOpenDocument = (pathname: string) => /^\/documents\/[^/]+$/.test(pathname);
+
 function BackButton() {
   const { pathname, key } = useLocation();
   const navigate = useNavigate();
@@ -38,6 +44,7 @@ function BackButton() {
 export function Header() {
   const { profiles, active, setActive } = useProfiles();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   // На вкладених екранах поруч стоїть «‹ Назад»: на вузькому телефоні з великим текстом імʼя
   // не вміщається, тож показуємо лише аватар (імʼя лишається в назві кнопки для читачів екрана).
   // Без стрілки ⌄: зі шрифтом ширшим за SF/Roboto (Ubuntu у CI) «Назад» + аватар + ⌄ + шестерня
@@ -81,6 +88,7 @@ export function Header() {
             onCancel={() => setAdding(false)}
             onSubmit={async (name) => {
               const p = await createProfile(name);
+              if (isOpenDocument(pathname)) navigate('/documents', { replace: true });
               await setActive(p.id);
               setAdding(false);
               setOpen(false);
@@ -94,7 +102,10 @@ export function Header() {
                 type="button"
                 aria-current={p.id === active.id ? 'true' : undefined}
                 onClick={async () => {
-                  await setActive(p.id);
+                  if (p.id !== active.id) {
+                    if (isOpenDocument(pathname)) navigate('/documents', { replace: true });
+                    await setActive(p.id);
+                  }
                   setOpen(false);
                 }}
                 className="flex min-h-touch items-center gap-3 rounded-xl border-2 border-gray-300 px-3 py-2 text-left text-lg hover:border-brand aria-[current=true]:border-brand aria-[current=true]:bg-brand-light"

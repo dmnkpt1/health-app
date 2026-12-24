@@ -45,7 +45,8 @@ export default function DocumentView() {
 
   if (!data) return <p>{uk.common.loading}</p>;
   const { doc, files, measurements } = data;
-  const canMeasure = doc?.kind === 'lab' || doc?.kind === 'imaging';
+  // Уже внесені показники показуємо завжди: після зміни типу документа вони не мають зникати з екрана.
+  const canMeasure = doc?.kind === 'lab' || doc?.kind === 'imaging' || measurements.length > 0;
   if (!doc) {
     return (
       <div className="space-y-4">

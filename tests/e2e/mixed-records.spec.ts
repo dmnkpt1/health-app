@@ -77,3 +77,18 @@ test('змінили тип документа: внесені показник�
   await expect(page.getByText('Виписка')).toBeVisible();
   await expect(page.getByTestId('doc-measurement')).toHaveCount(1);
 });
+
+test('виправили норму текстом: позначка рахується за новою нормою, а не за старою', async ({ page }) => {
+  await onboard(page);
+  await addDocument(page, { files: ['page-1.jpg'], title: 'Бланк', areas: ['Кров'] });
+  await addMeasurements(page, [{ name: 'Вигаданий показник', value: '7', text: '< 5,0' }]);
+  const row = page.getByTestId('doc-measurement');
+  await expect(row).toContainText('вище норми');
+
+  // Помилились, переписуючи: на бланку «< 10».
+  await page.getByRole('link', { name: 'Змінити показники' }).click();
+  await page.getByLabel('Або норма текстом').fill('< 10');
+  await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
+  await expect(row).toContainText('< 10');
+  await expect(row).not.toContainText('вище норми');
+});

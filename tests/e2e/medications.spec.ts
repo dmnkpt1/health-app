@@ -52,3 +52,50 @@ test('EV-07 — назва, якої немає в довіднику: збер�
   await page.getByRole('button', { name: 'Зберегти', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Зараз приймаю' })).toContainText('Вигаданий сироп');
 });
+
+// Нестабільний «ліки: … автопропозиція» у WebKit: список підказок ліків ховався через 200 мс після
+// виходу з «Назви», уже коли фокус був в іншому полі, і форма під ним стрибала вгору на ~240 px.
+// Дотик (у тесті — клік по «Феритин»), що припадав на цей момент, влучав у порожнє місце.
+test('підказки ліків зникають одразу, щойно фокус пішов з «Назви»: кнопки нижче не зсуваються', async ({ page }) => {
+  await onboard(page);
+  await page.goto('./#/events/new');
+  await page.getByLabel('Назва').fill('Залізо');
+  const hints = page.getByRole('group', { name: 'З довідника ліків' });
+  await expect(hints).toBeVisible();
+
+  await page.getByLabel('Знайти показник').fill('Феритин');
+  // Без очікування: список має зникнути в тій самій дії, що забрала фокус, а не згодом.
+  expect(await hints.count()).toBe(0);
+
+  const ferritin = page.getByRole('group', { name: 'Варіанти з довідника' }).getByRole('button', { name: 'Феритин', exact: true });
+  const before = await ferritin.boundingBox();
+  await page.waitForTimeout(400); // довше за колишні 200 мс: нічого не має поїхати й пізніше
+  expect(await ferritin.boundingBox()).toEqual(before);
+  await ferritin.click();
+  await expect(page.getByRole('list', { name: 'Повʼязані показники' }).getByRole('button')).toHaveText(['Феритин']);
+});
+
+test('дотик по підказці ліків вибирає її; Tab з «Назви» на підказку список не закриває', async ({ page, browserName }) => {
+  await onboard(page);
+  await page.goto('./#/events/new');
+  const name = page.getByLabel('Назва');
+  const hints = page.getByRole('group', { name: 'З довідника ліків' });
+  const chips = page.getByRole('list', { name: 'Повʼязані показники' }).getByRole('button');
+
+  await name.fill('еутир');
+  await hints.getByRole('button', { name: 'ЕУТИРОКС — левотироксин натрію' }).tap();
+  await expect(name).toHaveValue('ЕУТИРОКС');
+  await expect(hints).toHaveCount(0);
+  await expect(chips).toHaveText(['ТТГ (тиреотропний гормон)', 'Т4 вільний', 'Т3 вільний']);
+
+  // Safari (WebKit) за замовчуванням переводить Tab лише між полями вводу, не на кнопки.
+  if (browserName === 'webkit') return;
+  await name.fill('еутир');
+  await expect(hints).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(hints.getByRole('button').first()).toBeFocused();
+  await expect(hints).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(name).toHaveValue('ЕУТИРОКС');
+  await expect(hints).toHaveCount(0);
+});

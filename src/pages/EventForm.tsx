@@ -14,6 +14,7 @@ import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 import { loadMedications, type Medication } from '@/data/medications';
 import { searchMedications, type MedicationHit } from '@/domain/medicationSearch';
+import { useSuggestionFocus } from '@/lib/useSuggestionFocus';
 
 const TYPES: EventType[] = ['medication', 'diagnosis', 'procedure', 'lifestyle', 'note'];
 
@@ -44,7 +45,8 @@ export default function EventForm() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   // Довідник ліків вантажиться лише для типу «Ліки»; без нього форма працює як раніше.
   const [meds, setMeds] = useState<Medication[]>([]);
-  const [nameFocused, setNameFocused] = useState(false);
+  // Підказки ліків видно, поки фокус у «Назві»; ховаються одразу, щойно фокус пішов (див. хук).
+  const medList = useSuggestionFocus();
   // Показники, підставлені з довідника: під ними підпис «Зазвичай контролюють — уточніть у лікаря».
   const [fromDictionary, setFromDictionary] = useState<string[]>([]);
   useEffect(() => {
@@ -52,14 +54,14 @@ export default function EventForm() {
     loadMedications().then(setMeds, () => {});
   }, [type, meds.length]);
   const medHits = useMemo(
-    () => (type === 'medication' && nameFocused ? searchMedications(meds, title) : []),
-    [type, nameFocused, meds, title],
+    () => (type === 'medication' && medList.open ? searchMedications(meds, title) : []),
+    [type, medList.open, meds, title],
   );
 
   function chooseMedication(h: MedicationHit) {
     setTitle(h.title);
     setErrors((x) => ({ ...x, title: undefined }));
-    setNameFocused(false);
+    medList.close();
     const known = h.med.relatedBiomarkers;
     setRelated((cur) => [...new Set([...cur, ...known])]);
     setFromDictionary(known);
@@ -131,23 +133,21 @@ export default function EventForm() {
             value={title}
             autoComplete="off"
             placeholder={uk.events.namePlaceholder}
-            onFocus={() => setNameFocused(true)}
-            onBlur={() => setTimeout(() => setNameFocused(false), 200)}
+            {...medList.inputProps}
             onChange={(e) => {
               setTitle(e.target.value);
-              setNameFocused(true);
+              medList.reopen();
             }}
           />
         )}
       </Field>
       {medHits.length > 0 && (
-        <div role="group" aria-label={uk.events.medSuggestions} className="-mt-3 flex flex-col gap-2">
+        <div {...medList.listProps} role="group" aria-label={uk.events.medSuggestions} className="-mt-3 flex flex-col gap-2">
           <p className="font-semibold">{uk.events.medSuggestions}</p>
           {medHits.map((h) => (
             <button
               key={h.label}
               type="button"
-              onMouseDown={(e) => e.preventDefault()}
               onClick={() => chooseMedication(h)}
               className="min-h-touch rounded-xl border-2 border-brand bg-brand-light px-3 py-2 text-left font-semibold"
             >

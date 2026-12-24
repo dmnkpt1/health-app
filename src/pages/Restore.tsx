@@ -9,6 +9,7 @@ import { Field } from '@/components/ui/field';
 import { PasswordInput } from '@/components/ui/password';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { formatDate } from '@/domain/dates';
+import { quotaError } from '@/db/resilience';
 import { uk } from '@/i18n/uk';
 
 function errorText(e: unknown): string {
@@ -63,8 +64,9 @@ export default function Restore() {
       await applyRestore(opened);
       toast(uk.restore.done);
       navigate('/', { replace: true });
-    } catch {
-      toast(uk.restore.failed, 'error');
+    } catch (e) {
+      // Поки копія записується, старі файли ще займають місце, тож потрібно більше, ніж важить сама копія.
+      toast(quotaError(e) ? uk.restore.noSpace : uk.restore.failed, 'error');
       setBusy(false);
       setConfirm(false);
     }

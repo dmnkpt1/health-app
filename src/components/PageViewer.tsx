@@ -56,6 +56,15 @@ export function PageViewer({ files }: { files: StoredFile[] }) {
     return () => ro.disconnect();
   }, []);
 
+  // Документ закрили — закриваємо і його PDF (worker і копія файлу в памʼяті).
+  useEffect(() => {
+    const pdfs = files.filter((f) => f.mime === 'application/pdf');
+    if (!pdfs.length) return;
+    return () => {
+      void import('@/pdf/pdfjs').then(({ closePdf }) => pdfs.forEach((f) => closePdf(f.blob)));
+    };
+  }, [files]);
+
   const total = pages.length;
   const page = pages[Math.min(index, total - 1)];
 

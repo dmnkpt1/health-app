@@ -28,19 +28,75 @@ async function seed(page: Page, scale: number) {
         const dates = ['2025-01-10', '2025-07-10', '2026-01-10'];
         dates.forEach((date, i) => {
           put('documents', {
-            id: `d${i}`, profileId, kind: 'imaging', title: 'Дослідження щитовидної залози', date,
-            institution: INSTITUTION, bodyAreas: ['thyroid'], fileIds: [], createdAt: at, updatedAt: at,
+            id: `d${i}`,
+            profileId,
+            kind: 'imaging',
+            title: 'Дослідження щитовидної залози',
+            date,
+            institution: INSTITUTION,
+            bodyAreas: ['thyroid'],
+            fileIds: [],
+            createdAt: at,
+            updatedAt: at,
           });
           const m = (id: string, o: object) =>
-            put('measurements', { id: `${id}${i}`, profileId, documentId: `d${i}`, date, source: 'manual', verified: true, ...o });
-          m('hgb', { biomarkerCode: 'HGB', rawName: 'Гемоглобін', value: 120 + i * 5, unit: 'г/л', canonicalValue: 120 + i * 5, canonicalUnit: 'г/л', refLow: 120, refHigh: 140, flag: 'N' });
-          m('tsh', { biomarkerCode: 'TSH', rawName: 'ТТГ', value: 2 + i, unit: 'мкМО/мл', canonicalValue: 2 + i, canonicalUnit: 'мкМО/мл', refLow: 0.4, refHigh: 4, flag: 'N' });
-          m('raw', { rawName: LONG_RAW, value: 1234567.8 + i, unit: 'мкг/мл/1,73м²', refHigh: 34, flag: 'H' });
+            put('measurements', {
+              id: `${id}${i}`,
+              profileId,
+              documentId: `d${i}`,
+              date,
+              source: 'manual',
+              verified: true,
+              ...o,
+            });
+          m('hgb', {
+            biomarkerCode: 'HGB',
+            rawName: 'Гемоглобін',
+            value: 120 + i * 5,
+            unit: 'г/л',
+            canonicalValue: 120 + i * 5,
+            canonicalUnit: 'г/л',
+            refLow: 120,
+            refHigh: 140,
+            flag: 'N',
+          });
+          m('tsh', {
+            biomarkerCode: 'TSH',
+            rawName: 'ТТГ',
+            value: 2 + i,
+            unit: 'мкМО/мл',
+            canonicalValue: 2 + i,
+            canonicalUnit: 'мкМО/мл',
+            refLow: 0.4,
+            refHigh: 4,
+            flag: 'N',
+          });
+          m('raw', {
+            rawName: LONG_RAW,
+            value: 1234567.8 + i,
+            unit: 'мкг/мл/1,73м²',
+            refHigh: 34,
+            flag: 'H',
+          });
         });
         ['Заліза гідроксид полімальтозний комплекс 100 мг', 'Вигаданий препарат тривалої дії 200 мг'].forEach((title, i) =>
-          put('events', { id: `e${i}`, profileId, type: 'medication', title, startDate: ['2025-08-01', '2025-10-01'][i], relatedBiomarkers: ['HGB'] }),
+          put('events', {
+            id: `e${i}`,
+            profileId,
+            type: 'medication',
+            title,
+            startDate: ['2025-08-01', '2025-10-01'][i],
+            relatedBiomarkers: ['HGB'],
+          }),
         );
-        put('reminders', { id: 'r1', profileId, target: { biomarkerCode: 'TSH' }, intervalMonths: 6, nextDue: '2026-01-11', source: 'manual' });
+        put('reminders', {
+          id: 'r1',
+          profileId,
+          target: { biomarkerCode: 'TSH' },
+          intervalMonths: 6,
+          nextDue: '2026-01-11',
+          source: 'manual',
+        });
       };
       await new Promise((res, rej) => {
         tx.oncomplete = res;
@@ -200,10 +256,20 @@ test('графік: великі числа на осі, назви ліків �
   await page.goto(`./#/biomarkers/${encodeURIComponent(`raw:${LONG_RAW.toLowerCase()}`)}`);
   await expect(chart.getByTestId('chart-dot')).toHaveCount(3);
   expect(await clipped()).toEqual([]);
+  // Однобічна норма («до 34»): смуга лежить у полі графіка, а не нижче осі поверх дат.
+  const band = await chart.evaluate((el) => {
+    const plot = el.querySelector('.recharts-cartesian-grid')!.getBoundingClientRect();
+    const areas = [...el.querySelectorAll('.recharts-reference-area-rect')].map((a) => a.getBoundingClientRect());
+    return { count: areas.length, outside: areas.filter((r) => r.bottom > plot.bottom + 2 || r.top < plot.top - 2).length };
+  });
+  expect(band.count).toBeGreaterThan(0);
+  expect(band.outside, 'смуга норми поза полем графіка').toBe(0);
   // Числа осі не налазять на підпис одиниці.
   const overlap = await chart.evaluate((el) => {
     const unit = [...el.querySelectorAll('text')].find((t) => t.textContent!.startsWith('мкг'))!.getBoundingClientRect();
-    return [...el.querySelectorAll('.recharts-yAxis .recharts-cartesian-axis-tick text')].filter((t) => t.getBoundingClientRect().left < unit.right - 1).length;
+    return [...el.querySelectorAll('.recharts-yAxis .recharts-cartesian-axis-tick text')].filter(
+      (t) => t.getBoundingClientRect().left < unit.right - 1,
+    ).length;
   });
   expect(overlap, 'числа під підписом одиниці').toBe(0);
 

@@ -12,6 +12,9 @@ import { CalendarButton } from './ReminderActions';
 import { reminderTitle } from './reminderText';
 import { uk } from '@/i18n/uk';
 
+/** Дві кнопки поруч, а коли слово вже не вміщається у свою половину (130 %) — одна під одною. */
+const PAIR = 'grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-2';
+
 /** Головна: нагадування, термін яких настав, і автоматичні пропозиції після початку ліків. */
 export function RemindersBlock({ profileId }: { profileId: string }) {
   const toast = useToast();
@@ -36,7 +39,7 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
           <li key={r.id} className="space-y-2" data-testid="due-reminder">
             <p className="text-lg font-semibold">{reminderTitle(r)}</p>
             <p className="text-ink-muted">{uk.reminders.due(formatDate(r.nextDue))}</p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className={PAIR}>
               <Button
                 onClick={async () => {
                   await reminderDone(r.id, today);
@@ -63,7 +66,7 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
             <p className="text-lg">
               {uk.reminders.suggestion(s.eventTitle, getBiomarker(s.biomarkerCode)?.names.uk ?? s.biomarkerCode, formatDate(s.nextDue))}
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className={PAIR}>
               <Button
                 onClick={async () => {
                   await acceptSuggestion(s, profileId);

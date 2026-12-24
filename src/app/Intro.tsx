@@ -110,7 +110,12 @@ export function Intro({ onDone, finishLabel = t.start }: { onDone: () => void; f
         ))}
       </div>
       <span aria-hidden="true">{s.icon}</span>
-      <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold outline-none">
+      <h1
+        ref={heading}
+        tabIndex={-1}
+        // Не більше 10,5vw: «зберігаються» при 130 % на 360 px ширше за екран.
+        className="text-[min(1.875rem,10.5vw)] font-bold leading-tight outline-none"
+      >
         {s.title}
       </h1>
       <div className="space-y-4 text-lg">{s.body}</div>

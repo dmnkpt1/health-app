@@ -13,6 +13,13 @@ body {
   @apply bg-white text-ink antialiased;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.5;
+  /* Запобіжник: слово, довше за рядок, переноситься, а не розширює всю сторінку. */
+  overflow-wrap: break-word;
+}
+
+/* У flex-рядку поруч із довгим текстом іконка стискалась до кількох пікселів. */
+svg.lucide {
+  flex-shrink: 0;
 }
 
 /* Чітко видимий фокус для клавіатури та перемикачів доступності */

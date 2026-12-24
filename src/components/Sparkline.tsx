@@ -3,7 +3,7 @@ import type { Point } from '@/domain/series';
 /** Маленький графік без осей для списків. Значення дублюються текстом поруч, тож aria-hidden. */
 export function Sparkline({ points, width = 96, height = 32 }: { points: Point[]; width?: number; height?: number }) {
   const pts = points.filter((p) => p.y !== undefined);
-  if (pts.length < 2) return <span style={{ width, height }} className="inline-block" aria-hidden="true" />;
+  if (pts.length < 2) return null;
   const ys = pts.map((p) => p.y!);
   const ts = pts.map((p) => p.t);
   const [minY, maxY] = [Math.min(...ys), Math.max(...ys)];

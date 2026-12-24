@@ -52,7 +52,7 @@ export default function DoctorTopic({ extra }: { extra?: (profileId: string) => 
 
   return (
     <article className="space-y-6 text-[1.15rem]">
-      <h1 className="text-3xl font-bold">{title}</h1>
+      <h1 className="text-[min(1.875rem,10.5vw)] font-bold leading-tight">{title}</h1>
       <Button size="lg" block onClick={savePdf} disabled={busy}>
         <FileDown aria-hidden="true" /> {busy ? uk.doctor.makingPdf : uk.doctor.savePdf}
       </Button>
@@ -67,9 +67,9 @@ export default function DoctorTopic({ extra }: { extra?: (profileId: string) => 
             <li key={s.key} className="rounded-xl border-2 border-gray-300 p-3" data-testid="doctor-biomarker">
               <Link to={`/biomarkers/${encodeURIComponent(s.key)}`} className="block">
                 <span className="block text-xl font-bold">{s.name}</span>
-                <span className="flex items-center justify-between gap-2">
-                  <span>
-                    <span className="text-2xl font-bold">
+                <span className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="min-w-0">
+                    <span className="inline-block max-w-full text-2xl font-bold">
                       {formatValue(s.latest.value)}
                       {s.latest.unit ? ` ${s.latest.unit}` : ''}
                     </span>

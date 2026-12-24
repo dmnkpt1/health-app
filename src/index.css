@@ -49,3 +49,8 @@ dialog::backdrop {
 .pt-safe {
   padding-top: env(safe-area-inset-top);
 }
+
+/* «Налаштування» при 130 % на 360 px: із широким системним шрифтом остання літера падала на новий рядок. */
+h1.text-2xl {
+  font-size: min(1.5rem, 10vw);
+}

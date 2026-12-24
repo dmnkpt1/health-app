@@ -98,7 +98,7 @@ export default function Settings() {
         <h2 id="font" className="text-xl font-bold">
           {uk.settings.fontScale}
         </h2>
-        <div role="radiogroup" aria-labelledby="font" className="grid grid-cols-3 gap-2">
+        <div role="radiogroup" aria-labelledby="font" className="flex flex-wrap gap-2">
           {FONT_SCALES.map((s) => {
             const checked = Math.abs((scale ?? 1) - s) < 0.01;
             return (
@@ -109,7 +109,8 @@ export default function Settings() {
                 aria-checked={checked}
                 onClick={() => setSetting('fontScale', s)}
                 className={cn(
-                  'min-h-touch rounded-xl border-2 font-bold',
+                  // Ширина за текстом: «130%» найбільший, і в третину екрана широкий шрифт не вміщався.
+                  'min-h-touch flex-auto rounded-xl border-2 px-1 font-bold',
                   checked ? 'border-brand bg-brand text-white' : 'border-gray-500 bg-white',
                 )}
                 // Кожна кнопка показує свій розмір (20 px × масштаб), а не множить поточний:

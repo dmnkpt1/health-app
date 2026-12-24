@@ -164,6 +164,7 @@ test('130 %: жоден екран не ширший за телефон, іко
   const problems: string[] = [];
   const check = async (name: string) => {
     await page.waitForTimeout(150);
+    problems.push(...(await brokenWords(page.locator('h1'))).map((w) => `${name}: у заголовку розірвано «${w}»`));
     const over = await pageOverflow(page);
     if (over > 0) problems.push(`${name}: сторінка ширша на ${over}px`);
     problems.push(

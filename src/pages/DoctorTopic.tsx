@@ -52,7 +52,7 @@ export default function DoctorTopic({ extra }: { extra?: (profileId: string) => 
 
   return (
     <article className="space-y-6 text-[1.15rem]">
-      <h1 className="text-[min(1.875rem,10.5vw)] font-bold leading-tight">{title}</h1>
+      <h1 className="text-[min(1.875rem,9.5vw)] font-bold leading-tight">{title}</h1>
       <Button size="lg" block onClick={savePdf} disabled={busy}>
         <FileDown aria-hidden="true" /> {busy ? uk.doctor.makingPdf : uk.doctor.savePdf}
       </Button>

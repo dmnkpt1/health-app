@@ -14,6 +14,7 @@ import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
 import { useSuggestionFocus } from '@/lib/useSuggestionFocus';
+import { quotaError } from '@/db/resilience';
 import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 
@@ -134,8 +135,8 @@ export default function MeasurementsForm() {
       await replaceDocumentMeasurements(doc, filled.map(rowToDraft));
       toast(uk.measurements.saved);
       navigate(`/documents/${doc.id}`, { replace: true });
-    } catch {
-      toast(uk.errors.generic, 'error');
+    } catch (e) {
+      toast(quotaError(e) ? uk.errors.noSpace : uk.errors.generic, 'error');
       setSaving(false);
     }
   }
@@ -169,7 +170,7 @@ export default function MeasurementsForm() {
         <Button type="submit" size="lg" block disabled={saving}>
           {saving ? uk.common.saving : uk.common.save}
         </Button>
-        <Button variant="secondary" block onClick={() => navigate(-1)}>
+        <Button variant="secondary" block disabled={saving} onClick={() => navigate(-1)}>
           {uk.common.cancel}
         </Button>
       </div>

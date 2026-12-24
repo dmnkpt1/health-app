@@ -18,7 +18,8 @@ export async function prepareFile(file: File): Promise<PreparedFile> {
     // HEIC (фото iPhone) Safari декодує сам, і далі воно, як і будь-яке фото, перекодовується
     // в JPEG через canvas. Chrome на Android/комп'ютері HEIC не відкриває — пояснюємо, що робити.
     return await prepareImage(file);
-  } catch {
+  } catch (e) {
+    if (e instanceof Error && e.name === 'PasswordException') throw new FileProblem(uk.errors.pdfProtected(file.name));
     throw new FileProblem(isHeic(file) ? uk.errors.heicUnsupported(file.name) : uk.errors.fileReadFailed(file.name));
   }
 }

@@ -51,6 +51,9 @@ export default function AddDocument() {
 
   const [pages, setPages] = useState<PageItem[]>([]);
   const [processing, setProcessing] = useState(0);
+  // Файли, які не вдалося додати. Не toast: він зникає сам і показує лише останню помилку,
+  // тож можна було зберегти документ, не помітивши, що сторінки бракує.
+  const [problems, setProblems] = useState<string[]>([]);
   const [kind, setKind] = useState<DocumentKind>();
   const [title, setTitle] = useState('');
   const [date, setDate] = useState(todayIso());
@@ -110,6 +113,7 @@ export default function AddDocument() {
   async function addFiles(list: File[]) {
     if (!list.length) return;
     setErrors((e) => ({ ...e, files: undefined }));
+    setProblems([]);
     setProcessing((n) => n + list.length);
     // Обробляємо послідовно: порядок сторінок = порядок вибору файлів.
     for (const file of list) {
@@ -117,7 +121,8 @@ export default function AddDocument() {
         const prepared = await prepareFile(file);
         setPages((p) => [...p, { key: crypto.randomUUID(), name: file.name, prepared }]);
       } catch (e) {
-        toast(e instanceof FileProblem ? e.message : uk.errors.fileReadFailed(file.name), 'error');
+        const text = e instanceof FileProblem ? e.message : uk.errors.fileReadFailed(file.name);
+        setProblems((p) => [...p, text]);
       } finally {
         setProcessing((n) => n - 1);
       }
@@ -142,7 +147,9 @@ export default function AddDocument() {
     if (!isEdit && pages.length === 0) e.files = uk.add.filesRequired;
     if (!kind) e.kind = uk.add.kindRequired;
     if (!title.trim()) e.title = uk.add.titleRequired;
+    // `max` у полі дати не заважає ввести рік вручну, а на iPhone його не враховує і сам календар.
     if (!isIsoDate(date)) e.date = uk.add.dateRequired;
+    else if (date > todayIso()) e.date = uk.add.dateFuture;
     return e;
   }
 
@@ -249,6 +256,18 @@ export default function AddDocument() {
             <p role="alert" className="font-semibold text-danger">
               {errors.files}
             </p>
+          )}
+          {problems.length > 0 && (
+            <div role="alert" data-testid="file-problems" className="space-y-1 rounded-xl border-2 border-danger bg-danger-bg p-3">
+              <p className="font-bold text-danger">{uk.add.notAdded}</p>
+              <ul className="list-disc space-y-1 pl-6">
+                {problems.map((t, i) => (
+                  <li key={i} className="break-words">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           {processing > 0 && (
             <p role="status" className="font-semibold">
@@ -414,7 +433,7 @@ export default function AddDocument() {
         <Button type="submit" size="lg" block disabled={saving || processing > 0}>
           {saving ? uk.common.saving : uk.common.save}
         </Button>
-        <Button variant="secondary" block onClick={() => navigate(-1)}>
+        <Button variant="secondary" block disabled={saving} onClick={() => navigate(-1)}>
           {uk.common.cancel}
         </Button>
       </div>
@@ -447,7 +466,7 @@ function PagePreview({ item, index, onRemove, onMoveUp, onMoveDown }: PagePrevie
       </div>
       <p className="font-semibold">
         {uk.add.pageN(n)}
-        {item.prepared.pageCount && item.prepared.pageCount > 1 ? ` (PDF, ${item.prepared.pageCount})` : ''}
+        {item.prepared.pageCount && item.prepared.pageCount > 1 ? ` (PDF, ${uk.documents.pages(item.prepared.pageCount)})` : ''}
       </p>
       <div className="flex flex-col gap-2">
         {onMoveUp && (

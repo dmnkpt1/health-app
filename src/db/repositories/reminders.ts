@@ -34,7 +34,12 @@ export async function getDeclined(): Promise<string[]> {
 }
 
 export async function acceptSuggestion(s: Suggestion, profileId: string): Promise<void> {
-  await db.reminders.add(reminderFromSuggestion(s, profileId, newId()));
+  await db.transaction('rw', db.reminders, async () => {
+    // Подвійне натискання «Так, нагадати»: нагадування про цей показник уже є.
+    const own = await db.reminders.where('profileId').equals(profileId).toArray();
+    if (own.some((r) => 'biomarkerCode' in r.target && r.target.biomarkerCode === s.biomarkerCode)) return;
+    await db.reminders.add(reminderFromSuggestion(s, profileId, newId()));
+  });
 }
 
 /** «Не треба» — запамʼятовуємо, щоб пропозиція не зʼявлялась знову. */

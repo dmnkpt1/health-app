@@ -20,20 +20,47 @@ export function loadPdfJs(): Promise<PdfJs> {
   return pdfjsPromise;
 }
 
-const docCache = new WeakMap<Blob, Promise<PDFDocumentProxy>>();
+// Відкритий PDF тримає окремий worker і копію файлу в памʼяті, доки його не закрити. Тому відкритим
+// лишаємо лише останній: сторінки гортають у межах одного файлу.
+let current: { blob: Blob; pdf: Promise<PDFDocumentProxy> } | undefined;
 
 export function openPdf(blob: Blob): Promise<PDFDocumentProxy> {
-  let p = docCache.get(blob);
-  if (!p) {
-    p = (async () => {
+  if (current?.blob !== blob) {
+    closePdf(current?.blob);
+    const pdf = (async () => {
       const pdfjs = await loadPdfJs();
       const data = new Uint8Array(await blob.arrayBuffer());
       // isEvalSupported: false — сумісність із CSP без 'unsafe-eval'
-      return pdfjs.getDocument({ data, isEvalSupported: false }).promise;
+      const task = pdfjs.getDocument({ data, isEvalSupported: false });
+      try {
+        return await task.promise;
+      } catch (e) {
+        void task.destroy(); // пошкоджений файл теж устиг запустити worker
+        throw e;
+      }
     })();
-    docCache.set(blob, p);
+    current = { blob, pdf };
   }
-  return p;
+  return current!.pdf;
+}
+
+/** Закриває PDF і його worker. Якщо вже відкрито інший файл — нічого не робить. */
+export function closePdf(blob: Blob | undefined): void {
+  if (!blob || current?.blob !== blob) return;
+  const { pdf } = current;
+  current = undefined;
+  pdf.then((d) => d.destroy()).catch(() => {});
+}
+
+/**
+ * Safari на iPhone не малює полотно, більше за 4096 × 4096 px, — сторінка лишається порожня.
+ * A4 при 400 % на екрані з щільністю 3 — це 24 Мп, тож зменшуємо чіткість, а не розмір на екрані.
+ */
+export const MAX_CANVAS_AREA = 4096 * 4096;
+
+/** Масштаб полотна, за якого сторінка w × h лишається в межах MAX_CANVAS_AREA. */
+export function safeScale(w: number, h: number, scale: number): number {
+  return Math.min(scale, Math.sqrt(MAX_CANVAS_AREA / (w * h)));
 }
 
 /** Рендерить сторінку (з 1) у canvas заданої ширини в CSS-пікселях. */
@@ -42,7 +69,7 @@ export async function renderPdfPage(blob: Blob, pageNumber: number, cssWidth: nu
   const page = await pdf.getPage(pageNumber);
   const base = page.getViewport({ scale: 1 });
   const dpr = Math.min(globalThis.devicePixelRatio || 1, 3);
-  const viewport = page.getViewport({ scale: (cssWidth / base.width) * dpr });
+  const viewport = page.getViewport({ scale: safeScale(base.width, base.height, (cssWidth / base.width) * dpr) });
   const canvas = document.createElement('canvas');
   canvas.width = Math.floor(viewport.width);
   canvas.height = Math.floor(viewport.height);
@@ -51,7 +78,16 @@ export async function renderPdfPage(blob: Blob, pageNumber: number, cssWidth: nu
 }
 
 export async function preparePdf(file: Blob): Promise<PreparedFile> {
+  try {
+    return await readPdf(file);
+  } finally {
+    closePdf(file);
+  }
+}
+
+async function readPdf(file: Blob): Promise<PreparedFile> {
   const pdf = await openPdf(file);
+  if (pdf.numPages < 1) throw new Error('PDF has no pages');
   let thumbnail: Blob | undefined;
   try {
     const first = await renderPdfPage(file, 1, THUMB_SIDE);

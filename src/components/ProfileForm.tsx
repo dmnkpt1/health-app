@@ -30,13 +30,12 @@ export function ProfileForm({ initialName = '', submitLabel, onSubmit, onCancel,
   }
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
-      <Field label={uk.profile.nameLabel} error={error}>
+      <Field label={uk.profile.nameLabel} hint={uk.profile.nameHint} error={error}>
         {(p) => (
           <Input
             {...p}
             value={name}
             autoComplete="off"
-            placeholder={uk.profile.namePlaceholder}
             onChange={(e) => {
               setName(e.target.value);
               setError(undefined);

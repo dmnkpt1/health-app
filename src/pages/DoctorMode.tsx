@@ -25,10 +25,10 @@ export default function DoctorMode() {
           <li key={t}>
             <Link
               to={`/doctor/${encodeURIComponent(t)}`}
-              className="flex min-h-[4.5rem] items-center justify-between rounded-xl border-2 border-brand bg-white px-5 text-xl font-bold text-brand hover:bg-brand-light"
+              className="flex min-h-[4.5rem] items-center justify-between gap-2 rounded-xl border-2 border-brand bg-white px-3 text-[min(1.25rem,7vw)] font-bold text-brand hover:bg-brand-light"
             >
-              {topicTitle(t)}
-              <ChevronRight aria-hidden="true" className="h-7 w-7" />
+              <span className="min-w-0 py-2">{topicTitle(t)}</span>
+              <ChevronRight aria-hidden="true" className="h-5 w-5" />
             </Link>
           </li>
         ))}

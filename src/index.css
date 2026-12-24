@@ -13,6 +13,13 @@ body {
   @apply bg-white text-ink antialiased;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.5;
+  /* Запобіжник: слово, довше за рядок, переноситься, а не розширює всю сторінку. */
+  overflow-wrap: break-word;
+}
+
+/* У flex-рядку поруч із довгим текстом іконка стискалась до кількох пікселів. */
+svg.lucide {
+  flex-shrink: 0;
 }
 
 /* Чітко видимий фокус для клавіатури та перемикачів доступності */
@@ -41,4 +48,9 @@ dialog::backdrop {
 }
 .pt-safe {
   padding-top: env(safe-area-inset-top);
+}
+
+/* «Налаштування» при 130 % на 360 px: із широким системним шрифтом остання літера падала на новий рядок. */
+h1.text-2xl {
+  font-size: min(1.5rem, 10vw);
 }

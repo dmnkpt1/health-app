@@ -367,7 +367,6 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
             <Input
               id={`${uid}-lesion`}
               value={row.lesionLabel ?? ''}
-              placeholder={uk.imaging.lesionPlaceholder}
               aria-describedby={`${uid}-lesion-hint`}
               onChange={(e) => onChange({ lesionLabel: e.target.value })}
             />
@@ -382,9 +381,12 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
             <Input
               id={`${uid}-context`}
               value={row.context ?? ''}
-              placeholder={uk.imaging.contextPlaceholder}
+              aria-describedby={`${uid}-context-hint`}
               onChange={(e) => onChange({ context: e.target.value })}
             />
+            <p id={`${uid}-context-hint`} className="text-ink-muted">
+              {uk.imaging.contextHint}
+            </p>
           </div>
         </>
       )}

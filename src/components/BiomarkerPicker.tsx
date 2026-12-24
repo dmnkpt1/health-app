@@ -65,7 +65,7 @@ export function BiomarkerPicker({ profileId, selected, onChange, single, label, 
       )}
       <Input
         aria-label={uk.events.relatedSearch}
-        placeholder={uk.events.relatedSearch}
+        placeholder={uk.documents.searchPlaceholder}
         value={query}
         autoComplete="off"
         onChange={(e) => setQuery(e.target.value)}

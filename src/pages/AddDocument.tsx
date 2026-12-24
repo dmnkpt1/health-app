@@ -479,7 +479,7 @@ function PagePreview({ item, index, onRemove, onMoveUp, onMoveDown }: PagePrevie
             <ArrowDown aria-hidden="true" /> {uk.add.pageDown}
           </Button>
         )}
-        <Button variant="dangerOutline" block className="px-2" onClick={onRemove} aria-label={uk.add.removePage(n)}>
+        <Button variant="dangerOutline" block className="gap-1 px-2" onClick={onRemove} aria-label={uk.add.removePage(n)}>
           <X aria-hidden="true" /> {uk.add.pageRemove}
         </Button>
       </div>

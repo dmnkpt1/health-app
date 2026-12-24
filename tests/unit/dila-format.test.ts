@@ -103,6 +103,15 @@ describe('sanitizeResult — Dila rules', () => {
     });
     expect(s.measurements).toEqual([{ rawName: 'ТТГ', value: 2.1, unit: 'мМО/л', refLow: 0.4, refHigh: 4, refText: undefined, flag: undefined, confidence: 'high' }]);
   });
+  it('«NEUT%» and «NEUT#» with the same value are not merged as page duplicates', () => {
+    const s = sanitizeResult({
+      measurements: [
+        { rawName: 'NEUT%', value: 5, confidence: 'high' },
+        { rawName: 'NEUT#', value: 5, confidence: 'high' },
+      ],
+    });
+    expect(s.measurements.map((m) => m.rawName)).toEqual(['NEUT%', 'NEUT#']);
+  });
   it('a bare «*» value is dropped', () => {
     expect(sanitizeResult({ measurements: [{ rawName: 'X', value: '*', confidence: 'high' }] }).measurements).toEqual([]);
   });

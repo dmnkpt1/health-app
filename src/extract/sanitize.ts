@@ -8,7 +8,7 @@ import { computeFlag, parseRefText } from '@/domain/flags';
 import { normalizeUnit } from '@/domain/units';
 import { parseNumber } from '@/domain/numbers';
 import { uk } from '@/i18n/uk';
-import { normalizeName } from './matching';
+import { overrideKey } from './matching';
 import type { Confidence, ExtractedMeasurement, ExtractionResult } from './types';
 
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
@@ -89,8 +89,12 @@ function sanitizeMeasurement(raw: unknown, warnings: string[]): ExtractedMeasure
   return { rawName, value, unit: str(m.unit), refLow, refHigh, refText, flag, confidence };
 }
 
-/** Однаковий показник з тим самим значенням і одиницею — повтор з іншої сторінки. */
-const dedupeKey = (m: ExtractedMeasurement) => `${normalizeName(m.rawName)}|${String(m.value)}|${m.unit ? normalizeUnit(m.unit) : ''}`;
+/**
+ * Однаковий показник з тим самим значенням і одиницею — повтор з іншої сторінки.
+ * Назва береться з %/# (overrideKey): «NEUT%» і «NEUT#» — різні показники, навіть якщо
+ * значення збіглося, а одиницю модель не переписала.
+ */
+const dedupeKey = (m: ExtractedMeasurement) => `${overrideKey(m.rawName)}|${String(m.value)}|${m.unit ? normalizeUnit(m.unit) : ''}`;
 
 function dedupe(ms: ExtractedMeasurement[]): ExtractedMeasurement[] {
   const byKey = new Map<string, ExtractedMeasurement>();

@@ -12,6 +12,7 @@ export function CalendarButton({ reminder }: { reminder: Reminder }) {
     <Button
       variant="secondary"
       block
+      aria-label={`${uk.reminders.toCalendar}: ${reminderTitle(reminder)}`}
       onClick={() => {
         const ics = toIcs({ uid: reminder.id, date: reminder.nextDue, title: reminderTitle(reminder), description: uk.reminders.every(reminder.intervalMonths) });
         downloadBlob(new Blob([ics], { type: 'text/calendar;charset=utf-8' }), `nagaduvannya-${reminder.nextDue}.ics`);

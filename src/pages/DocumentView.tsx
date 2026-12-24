@@ -16,6 +16,7 @@ import { PageViewer } from '@/components/PageViewer';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { useToast } from '@/app/ToastProvider';
+import { NotFound } from '@/components/NotFound';
 import { uk } from '@/i18n/uk';
 import { shareOrDownload } from '@/lib/share';
 
@@ -48,12 +49,7 @@ export default function DocumentView() {
   const canMeasure = doc?.kind === 'lab' || doc?.kind === 'imaging';
   if (!doc) {
     return (
-      <div className="space-y-4">
-        <p role="alert">{uk.errors.notFound}</p>
-        <Link to="/documents" className={buttonVariants({ variant: 'secondary' })}>
-          {uk.nav.documents}
-        </Link>
-      </div>
+      <NotFound text={uk.errors.notFound} to="/documents" label={uk.nav.documents} />
     );
   }
 

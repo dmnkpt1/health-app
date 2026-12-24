@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FileUp } from 'lucide-react';
 import { applyRestore, openBackup, type OpenedBackup } from '@/backup/restore';
@@ -6,6 +6,7 @@ import { BackupError } from '@/backup/errors';
 import { useToast } from '@/app/ToastProvider';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
+import { focusPageHeading } from '@/app/pageFocus';
 import { PasswordInput } from '@/components/ui/password';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { formatDate } from '@/domain/dates';
@@ -38,6 +39,10 @@ export default function Restore() {
   const [busy, setBusy] = useState(false);
   const [opened, setOpened] = useState<OpenedBackup>();
   const [confirm, setConfirm] = useState(false);
+  // Форма змінилась на перегляд копії: натиснутої кнопки вже немає, фокус — на заголовок.
+  useEffect(() => {
+    if (opened) focusPageHeading();
+  }, [opened]);
 
   async function open(e: FormEvent) {
     e.preventDefault();

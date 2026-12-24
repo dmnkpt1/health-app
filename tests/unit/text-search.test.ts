@@ -49,3 +49,20 @@ describe('search', () => {
     expect(filterDocuments(docs, { query: 'щит', kind: 'lab' })).toEqual([lab]);
   });
 });
+
+describe('пошук у великому архіві', () => {
+  it('не перераховує текст документа на кожну натиснуту літеру', () => {
+    let reads = 0;
+    const doc = { ...base };
+    Object.defineProperty(doc, 'title', { enumerable: true, get: () => (reads++, 'УЗД щитовидної залози') });
+    expect(filterDocuments([doc], { query: 'щ' })).toHaveLength(1);
+    const afterFirst = reads;
+    for (const q of ['щи', 'щит', 'щито', 'щитов']) expect(filterDocuments([doc], { query: q })).toHaveLength(1);
+    expect(reads).toBe(afterFirst);
+  });
+
+  it('змінений документ (новий обʼєкт з БД) шукається за новим текстом', () => {
+    expect(filterDocuments([base], { query: 'мрт' })).toHaveLength(0);
+    expect(filterDocuments([{ ...base, title: 'МРТ коліна' }], { query: 'мрт' })).toHaveLength(1);
+  });
+});

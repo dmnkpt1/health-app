@@ -1,7 +1,7 @@
 // Звіт «Показати лікарю» у PDF: A4, 1–3 сторінки, таблиця показників за датами + список документів.
 // Розкладка (buildReportModel) — чиста функція; малювання — canvas → JPEG → pdfWriter.
 import type { MedDocument } from '@/db/types';
-import type { SeriesSummary } from '@/domain/series';
+import { splitByLesion, type SeriesSummary } from '@/domain/series';
 import { formatDate } from '@/domain/dates';
 import { formatValue } from '@/domain/numbers';
 import { uk } from '@/i18n/uk';
@@ -15,6 +15,8 @@ export interface ReportModel {
   subtitle: string;
   dates: string[];
   rows: { name: string; unit: string; cells: string[] }[];
+  /** Показники без жодного значення в колонках `dates`: останнє значення і його дата. */
+  older: { name: string; unit: string; value: string; date: string }[];
   docs: { date: string; title: string; institution: string }[];
 }
 
@@ -29,23 +31,30 @@ export function buildReportModel(p: {
 }): ReportModel {
   const allDates = [...new Set(p.series.flatMap((s) => s.points.map((pt) => pt.date)))].sort().reverse();
   const dates = allDates.slice(0, MAX_DATE_COLUMNS).reverse();
-  const rows = p.series
-    .filter((s) => s.points.some((pt) => dates.includes(pt.date)))
-    .map((s) => {
-      const unit = s.latest.unit ?? s.biomarker?.canonicalUnit ?? '';
-      const cells = dates.map((d) => {
-        const pts = s.points.filter((pt) => pt.date === d);
-        return pts
+  const rows: ReportModel['rows'] = [];
+  const older: ReportModel['older'] = [];
+  for (const s of p.series) {
+    // Кожне утворення — окремий рядок: «12; 8» в одній клітинці не каже, який вузол який.
+    for (const line of splitByLesion(s.points)) {
+      const last = line.points[line.points.length - 1]!;
+      const name = line.label ? `${s.name} — ${line.label}` : s.name;
+      const unit = last.unit ?? s.biomarker?.canonicalUnit ?? '';
+      const onDate = (d: string) =>
+        line.points
+          .filter((pt) => pt.date === d)
           .map((pt) => `${formatValue(pt.value)}${pt.unit && pt.unit !== unit ? ` ${pt.unit}` : ''}${flagMark(pt.flag)}`)
           .join('; ');
-      });
-      return { name: s.name, unit, cells };
-    });
+      if (line.points.some((pt) => dates.includes(pt.date))) rows.push({ name, unit, cells: dates.map(onDate) });
+      // Здавали давніше за останні дати: раніше такий показник мовчки зникав зі звіту.
+      else older.push({ name, unit, value: onDate(last.date), date: formatDate(last.date) });
+    }
+  }
   return {
     title: `${uk.doctor.reportTitle}: ${p.topicTitle}`,
     subtitle: `${p.profileName} · ${uk.doctor.generated(formatDate(p.generatedAt))}`,
     dates: dates.map(formatDate),
     rows,
+    older,
     docs: p.docs.map((d) => ({ date: formatDate(d.date), title: d.title, institution: d.institution ?? '' })),
   };
 }
@@ -55,29 +64,51 @@ export function buildReportModel(p: {
 const W = 1240; // A4 при 150 dpi
 const H = 1754;
 const M = 80;
+const BOTTOM = H - M - 40; // нижче — позначка «не вмістилося» і номер сторінки
+const LINE = 28;
+const MAX_LINES = 45;
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 
+/** Слово, ширше за колонку, ділимо по літерах: інакше воно лягає на сусідню колонку або за край. */
+function breakWord(ctx: CanvasRenderingContext2D, word: string, width: number): string[] {
+  if (ctx.measureText(word).width <= width) return [word];
+  const parts: string[] = [];
+  let part = '';
+  for (const ch of word) {
+    if (part && ctx.measureText(part + ch).width > width) {
+      parts.push(part);
+      part = '';
+    }
+    part += ch;
+  }
+  return [...parts, part];
+}
+
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): string[] {
-  const words = text.split(/\s+/);
   const lines: string[] = [];
   let line = '';
-  for (const w of words) {
+  for (const w of text.split(/\s+/).flatMap((word) => breakWord(ctx, word, width))) {
     const test = line ? `${line} ${w}` : w;
-    if (ctx.measureText(test).width <= width || !line) line = test;
+    if (!line || ctx.measureText(test).width <= width) line = test;
     else {
       lines.push(line);
       line = w;
     }
   }
   if (line) lines.push(line);
-  return lines;
+  // Рядок таблиці не може бути вищим за аркуш.
+  return lines.length > MAX_LINES ? [...lines.slice(0, MAX_LINES - 1), `${lines[MAX_LINES - 1]}…`] : lines;
+}
+
+interface Column {
+  title: string;
+  width: number;
 }
 
 export async function renderReport(model: ReportModel): Promise<Blob> {
   const pages: HTMLCanvasElement[] = [];
   let ctx!: CanvasRenderingContext2D;
   let y = 0;
-  let truncated = false;
 
   const newPage = () => {
     const c = document.createElement('canvas');
@@ -93,11 +124,8 @@ export async function renderReport(model: ReportModel): Promise<Blob> {
   };
   /** Чи вміщується блок заввишки h; якщо ні — нова сторінка (не більше MAX_PAGES). */
   const ensure = (h: number): boolean => {
-    if (y + h <= H - M - 40) return true;
-    if (pages.length >= MAX_PAGES) {
-      truncated = true;
-      return false;
-    }
+    if (y + h <= BOTTOM) return true;
+    if (pages.length >= MAX_PAGES) return false;
     newPage();
     return true;
   };
@@ -107,56 +135,47 @@ export async function renderReport(model: ReportModel): Promise<Blob> {
     ctx.fillText(s, x, y);
   };
 
-  newPage();
-  ctx.font = `bold 40px ${FONT}`;
-  for (const l of wrap(ctx, model.title, W - 2 * M)) {
-    text(l, M, 40, true);
-    y += 50;
-  }
-  text(model.subtitle, M, 24, false, '#444');
-  y += 36;
-  text(uk.doctor.reportDisclaimer, M, 20, false, '#444');
-  y += 50;
-
-  // Таблиця показників
-  if (model.rows.length) {
-    text(uk.doctor.keyBiomarkers, M, 30, true);
-    y += 46;
-    const nameW = 330;
-    const unitW = 130;
-    const colW = (W - 2 * M - nameW - unitW) / Math.max(1, model.dates.length);
+  const paragraph = (s: string, size: number, bold: boolean, color: string, lineH: number) => {
+    ctx.font = `${bold ? 'bold ' : ''}${size}px ${FONT}`;
+    for (const l of wrap(ctx, s, W - 2 * M)) {
+      text(l, M, size, bold, color);
+      y += lineH;
+    }
+  };
+  /** Таблиця з шапкою на кожній сторінці. Повертає, скільки рядків намальовано (решта не вмістилася). */
+  const table = (title: string, cols: Column[], rows: string[][]): number => {
     const header = () => {
       ctx.fillStyle = '#e8eef3';
       ctx.fillRect(M, y - 6, W - 2 * M, 40);
-      text(uk.doctor.colName, M + 8, 22, true);
-      text(uk.doctor.colUnit, M + nameW + 8, 22, true);
-      model.dates.forEach((d, i) => text(d, M + nameW + unitW + i * colW + 8, 22, true));
+      let x = M;
+      for (const c of cols) {
+        text(c.title, x + 8, 20, true);
+        x += c.width;
+      }
       y += 42;
     };
+    if (!ensure(46 + 42 + LINE + 12)) return 0;
+    text(title, M, 30, true);
+    y += 46;
     header();
-    for (const r of model.rows) {
-      ctx.font = `22px ${FONT}`;
-      const nameLines = wrap(ctx, r.name, nameW - 16);
-      const cellLines = r.cells.map((c) => wrap(ctx, c, colW - 16));
-      const rowH = Math.max(nameLines.length, ...cellLines.map((l) => l.length), 1) * 28 + 12;
-      if (y + rowH > H - M - 40) {
-        if (!ensure(rowH + 60)) break;
+    for (const [index, cells] of rows.entries()) {
+      ctx.font = `bold 22px ${FONT}`; // жирний ширший: рядок із позначкою ↓ ↑ теж вміститься
+      const lines = cells.map((c, i) => wrap(ctx, c, cols[i]!.width - 16));
+      const rowH = Math.max(...lines.map((l) => l.length), 1) * LINE + 12;
+      if (y + rowH > BOTTOM) {
+        if (!ensure(rowH)) return index;
         header();
       }
       const top = y;
-      nameLines.forEach((l, i) => {
-        y = top + i * 28;
-        text(l, M + 8, 22);
+      let x = M;
+      lines.forEach((cell, ci) => {
+        const flagged = ci > 1 && /[↓↑]/.test(cells[ci]!);
+        cell.forEach((l, li) => {
+          y = top + li * LINE;
+          text(l, x + 8, 22, flagged, flagged ? '#a61b1b' : ci === 1 ? '#444' : '#111');
+        });
+        x += cols[ci]!.width;
       });
-      y = top;
-      text(r.unit, M + nameW + 8, 22, false, '#444');
-      cellLines.forEach((lines, ci) =>
-        lines.forEach((l, li) => {
-          y = top + li * 28;
-          const flagged = /[↓↑]$/.test(r.cells[ci] ?? '');
-          text(l, M + nameW + unitW + ci * colW + 8, 22, flagged, flagged ? '#a61b1b' : '#111');
-        }),
-      );
       y = top + rowH;
       ctx.strokeStyle = '#ccc';
       ctx.beginPath();
@@ -164,38 +183,85 @@ export async function renderReport(model: ReportModel): Promise<Blob> {
       ctx.lineTo(W - M, y - 6);
       ctx.stroke();
     }
-    y += 10;
-    text(uk.doctor.flagLegend, M, 20, false, '#444');
-    y += 50;
+    return rows.length;
+  };
+
+  newPage();
+  paragraph(model.title, 40, true, '#111', 50);
+  paragraph(model.subtitle, 24, false, '#444', 32);
+  y += 4;
+  paragraph(uk.doctor.reportDisclaimer, 20, false, '#444', LINE);
+  y += 22;
+
+  // Показники: спершу таблиця за датами, далі — ті, що здавали давніше.
+  let missedRows = 0;
+  if (!model.rows.length && !model.older.length) {
+    paragraph(uk.doctor.keyBiomarkers, 30, true, '#111', 46);
+    paragraph(uk.doctor.noBiomarkers, 22, false, '#111', LINE);
+    y += 22;
+  }
+  if (model.rows.length) {
+    const nameW = 320;
+    const unitW = 125;
+    const colW = (W - 2 * M - nameW - unitW) / model.dates.length;
+    const cols = [
+      { title: uk.doctor.colName, width: nameW },
+      { title: uk.doctor.colUnit, width: unitW },
+      ...model.dates.map((d) => ({ title: d, width: colW })),
+    ];
+    const rows = model.rows.map((r) => [r.name, r.unit, ...r.cells]);
+    missedRows += rows.length - table(uk.doctor.keyBiomarkers, cols, rows);
+    y += 24;
+  }
+  if (model.older.length) {
+    const cols = [
+      { title: uk.doctor.colName, width: 480 },
+      { title: uk.doctor.colUnit, width: 160 },
+      { title: uk.doctor.colLast, width: 270 },
+      { title: uk.doctor.colDate, width: 170 },
+    ];
+    const rows = model.older.map((r) => [r.name, r.unit, r.value, r.date]);
+    // Якщо вже перша таблиця не вмістилася, для другої місця теж немає.
+    missedRows += rows.length - (missedRows ? 0 : table(uk.doctor.olderTitle, cols, rows));
+    y += 24;
   }
 
   // Документи
-  if (!truncated && model.docs.length && ensure(100)) {
+  let shownDocs = 0;
+  if (!missedRows && ensure(46 + LINE + 10)) {
     text(uk.doctor.documents, M, 30, true);
     y += 46;
+    if (!model.docs.length) paragraph(uk.doctor.noDocuments, 22, false, '#111', LINE);
     for (const d of model.docs) {
       ctx.font = `22px ${FONT}`;
       const lines = wrap(ctx, `${d.title}${d.institution ? ` — ${d.institution}` : ''}`, W - 2 * M - 180);
-      const h = lines.length * 28 + 10;
+      const h = lines.length * LINE + 10;
       if (!ensure(h)) break;
       text(d.date, M, 22, true);
       const top = y;
       lines.forEach((l, i) => {
-        y = top + i * 28;
+        y = top + i * LINE;
         text(l, M + 180, 22);
       });
       y = top + h;
+      shownDocs++;
     }
   }
 
-  // Номери сторінок і позначка про обрізання
+  // Звіт — до 3 сторінок (SPEC). Лікар має бачити, що це не всі дані, і скільки саме пропущено.
+  const missedDocs = model.docs.length - shownDocs;
+  if (missedRows || missedDocs) {
+    y = BOTTOM + 14;
+    text(uk.doctor.notFit(missedRows, missedDocs), M, 22, true);
+  }
+
+  // Номери сторінок
   pages.forEach((c, i) => {
     const g = c.getContext('2d')!;
     g.font = `18px ${FONT}`;
     g.fillStyle = '#666';
     g.textBaseline = 'alphabetic';
-    const footer = `${uk.appName} · ${i + 1} / ${pages.length}${truncated && i === pages.length - 1 ? ` · ${uk.doctor.truncated}` : ''}`;
-    g.fillText(footer, M, H - M / 2);
+    g.fillText(`${uk.appName} · ${i + 1} / ${pages.length}`, M, H - M / 2);
   });
 
   const images: PdfImagePage[] = [];

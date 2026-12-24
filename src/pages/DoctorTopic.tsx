@@ -41,8 +41,8 @@ export default function DoctorTopic({ extra }: { extra?: (profileId: string) => 
         buildReportModel({ profileName: profile.name, topicTitle: title, series: data.series, docs: data.docs, generatedAt: todayIso() }),
       );
       const name = `medkartka-${title}-${todayIso()}.pdf`.replace(/\s+/g, '-');
-      await shareOrDownload([new File([blob], name, { type: 'application/pdf' })], title);
-      toast(uk.doctor.pdfDone);
+      const saved = await shareOrDownload([new File([blob], name, { type: 'application/pdf' })], title);
+      if (saved) toast(uk.doctor.pdfDone); // false — людина закрила «Поділитися», файла немає
     } catch {
       toast(uk.doctor.pdfFailed, 'error');
     } finally {

@@ -14,13 +14,13 @@ async function fillNewDocument(page: Page, title: string, files = [file('page-1.
   await page.getByLabel('Назва').fill(title);
 }
 
-async function createBackupFile(page: Page) {
+async function createBackupFile(page: Page, button: 'Завантажити файл' | 'Поділитися') {
   await page.goto('./#/settings/backup');
   await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Повторіть пароль').fill(PASSWORD);
   await page.getByLabel('Пароль записано; без нього копію не відновити').check();
   await page.getByRole('button', { name: 'Створити копію' }).click();
-  const save = page.getByRole('button', { name: 'Зберегти файл копії' });
+  const save = page.getByRole('button', { name: button });
   await expect(save).toBeVisible({ timeout: 30_000 });
   return save;
 }
@@ -155,13 +155,14 @@ test.describe('резервна копія: Web Share або завантаже�
       });
     });
     await onboard(page);
-    const save = await createBackupFile(page);
+    const save = await createBackupFile(page, 'Завантажити файл');
+    await expect(page.getByRole('button', { name: 'Поділитися' })).toHaveCount(0);
     const [download] = await Promise.all([page.waitForEvent('download'), save.click()]);
     expect(download.suggestedFilename()).toMatch(/^medkartka-\d{4}-\d{2}-\d{2}\.fhv$/);
     expect(readFileSync((await download.path())!).subarray(0, 4).toString()).toBe('FHV1');
   });
 
-  test('canShare() → true: share() отримує файл .fhv з типом application/octet-stream', async ({ page }) => {
+  test('canShare() → true: share() отримує файл копії (у Chromium — .fhv.txt)', async ({ page, browserName }) => {
     await page.addInitScript(() => {
       const w = window as unknown as { __share?: { name: string; type: string; checked: boolean } };
       let checked = false;
@@ -180,12 +181,13 @@ test.describe('резервна копія: Web Share або завантаже�
       });
     });
     await onboard(page);
-    const save = await createBackupFile(page);
+    const save = await createBackupFile(page, 'Поділитися');
     await save.click();
     await expect(page.getByText('Резервну копію збережено')).toBeVisible();
     const shared = await page.evaluate(() => (window as unknown as { __share?: { name: string; type: string; checked: boolean } }).__share);
-    expect(shared).toMatchObject({ type: 'application/octet-stream', checked: true });
-    expect(shared!.name).toMatch(/\.fhv$/);
+    const chromium = browserName === 'chromium';
+    expect(shared).toMatchObject({ type: chromium ? 'text/plain' : 'application/octet-stream', checked: true });
+    expect(shared!.name).toMatch(chromium ? /\.fhv\.txt$/ : /\.fhv$/);
   });
 });
 

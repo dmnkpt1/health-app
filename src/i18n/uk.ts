@@ -81,6 +81,18 @@ export const uk = {
     daysAgo: (days: number) =>
       days === 0 ? 'Остання резервна копія: сьогодні' : `Остання резервна копія: ${days} ${plural(days, 'день', 'дні', 'днів')} тому`,
     action: 'Зробити копію',
+    newDocuments: (n: number) => `${n} ${plural(n, 'новий документ', 'нові документи', 'нових документів')} ще не в копії`,
+    changed: 'Є зміни, яких немає в копії',
+    /** Нові, змінені й видалені записи разом. Порожній рядок — інших змін немає. */
+    otherChanges: (c: { newDocuments: number; documents: number; measurements: number; medications: number; events: number }) => {
+      const parts = [
+        c.documents && `${c.documents} ${plural(c.documents, 'документ', 'документи', 'документів')}`,
+        c.measurements && `${c.measurements} ${plural(c.measurements, 'показник', 'показники', 'показників')}`,
+        c.medications && `${c.medications} ${plural(c.medications, 'запис про ліки', 'записи про ліки', 'записів про ліки')}`,
+        c.events && `${c.events} ${plural(c.events, 'подія', 'події', 'подій')}`,
+      ].filter(Boolean);
+      return parts.length ? `${c.newDocuments ? 'Інші зміни' : 'Зміни'}: ${parts.join(', ')}` : '';
+    },
   },
   add: {
     title: 'Новий документ',
@@ -184,8 +196,28 @@ export const uk = {
     done: 'Резервну копію збережено',
     shareTitle: 'Резервна копія Медкартки',
     failed: 'Не вдалося створити копію. Спробуйте ще раз.',
-    readyText: 'Копію зашифровано. Натисніть кнопку нижче й виберіть, куди її зберегти: Файли, iCloud, Google Drive або Telegram.',
-    saveFile: 'Зберегти файл копії',
+    contents: (c: { profiles: number; documents: number; measurements: number }) =>
+      `У копію потрапить: ${c.profiles} ${plural(c.profiles, 'профіль', 'профілі', 'профілів')}, ` +
+      `${c.documents} ${plural(c.documents, 'документ', 'документи', 'документів')}, ` +
+      `${c.measurements} ${plural(c.measurements, 'показник', 'показники', 'показників')}.`,
+    noDocumentsTitle: 'У копії не буде жодного документа',
+    noDocuments:
+      'На цьому пристрої документів немає. Якщо ви додавали їх на іншому телефоні чи компʼютері, зробіть копію там. Продовжити можна й так.',
+    aboutTitle: 'Це копія, а не синхронізація',
+    aboutPoints: [
+      'У файл потрапляє лише те, що є на цьому пристрої зараз. Після нових документів зробіть нову копію.',
+      'На інших пристроях дані самі не зʼявляться і не оновляться.',
+      'Відновлення з копії замінює всі дані на тому пристрої, де ви її відкриєте.',
+    ],
+    readyText: 'Копію зашифровано вашим паролем. Тепер збережіть файл.',
+    download: 'Завантажити файл',
+    share: 'Поділитися',
+    hint: {
+      ios: 'Натисніть «Поділитися», виберіть «Зберегти у Файли», а потім — iCloud Drive.',
+      android: 'Натисніть «Поділитися» й виберіть Google Диск або Telegram.',
+      desktop: 'Файл буде в Завантаженнях.',
+    },
+    shareFailed: 'Поділитися не вдалося, тож файл завантажено. Він у Завантаженнях.',
   },
   restore: {
     title: 'Відновлення з копії',

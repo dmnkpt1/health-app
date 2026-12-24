@@ -113,6 +113,7 @@ export interface Setting {
 
 export type SettingKey =
   | 'lastBackupAt'
+  | 'backupSnapshot'
   | 'fontScale'
   | 'activeProfileId'
   | 'apiKey'

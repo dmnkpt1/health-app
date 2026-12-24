@@ -13,8 +13,9 @@ async function seedArchive(page: Page, count: number) {
       r.onerror = () => rej(r.error);
     });
     const profileId: string = await new Promise((res) => {
-      const r = db.transaction('settings').objectStore('settings').get('activeProfileId');
-      r.onsuccess = () => res(r.result.value);
+      // Не settings.activeProfileId: він зʼявляється трохи пізніше за сам профіль, і тест інколи зависав.
+      const r = db.transaction('profiles').objectStore('profiles').getAll();
+      r.onsuccess = () => res(r.result[0].id);
     });
     const canvas = document.createElement('canvas');
     canvas.width = 60;

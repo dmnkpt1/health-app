@@ -6,11 +6,11 @@ import { deleteEvent, getEvent, saveEvent } from '@/db/repositories/events';
 import type { EventType } from '@/db/types';
 import { isIsoDate, todayIso } from '@/domain/dates';
 import { BiomarkerPicker } from '@/components/BiomarkerPicker';
+import { NotFound } from '@/components/NotFound';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { Field, Input, Textarea } from '@/components/ui/field';
-import { NotFound } from '@/components/NotFound';
 import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 import { loadMedications, type Medication } from '@/data/medications';
@@ -72,7 +72,8 @@ export default function EventForm() {
   useEffect(() => {
     if (!id) return;
     getEvent(id).then((e) => {
-      if (!e) return setMissing(true);
+      setMissing(!e);
+      if (!e) return;
       setType(e.type);
       setTitle(e.title);
       setStartDate(e.startDate);

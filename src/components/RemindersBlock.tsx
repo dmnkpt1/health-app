@@ -12,10 +12,6 @@ import { CalendarButton } from './ReminderActions';
 import { reminderTitle } from './reminderText';
 import { uk } from '@/i18n/uk';
 
-const biomarkerName = (code: string) => getBiomarker(code)?.names.uk ?? code;
-/** Для читача екрана: кілька «Так, нагадати» поспіль без цього не розрізнити. */
-const suggestionName = (s: { eventTitle: string; biomarkerCode: string }) => `${biomarkerName(s.biomarkerCode)}, ${s.eventTitle}`;
-
 /** Головна: нагадування, термін яких настав, і автоматичні пропозиції після початку ліків. */
 export function RemindersBlock({ profileId }: { profileId: string }) {
   const toast = useToast();
@@ -91,4 +87,13 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
       </Link>
     </section>
   );
+}
+
+function biomarkerName(code: string): string {
+  return getBiomarker(code)?.names.uk ?? code;
+}
+
+/** Для читача екрана: кілька «Так, нагадати» поспіль без цього не розрізнити. */
+function suggestionName(s: { eventTitle: string; biomarkerCode: string }): string {
+  return `${biomarkerName(s.biomarkerCode)}, ${s.eventTitle}`;
 }

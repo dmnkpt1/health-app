@@ -11,10 +11,10 @@ import { formatNumber, parseNumber } from '@/domain/numbers';
 import { parseRefText } from '@/domain/flags';
 import { formatDate } from '@/domain/dates';
 import { useToast } from '@/app/ToastProvider';
+import { NotFound } from '@/components/NotFound';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/field';
 import { useSuggestionFocus } from '@/lib/useSuggestionFocus';
-import { NotFound } from '@/components/NotFound';
 import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 

@@ -19,7 +19,8 @@ export default function Events() {
   const today = todayIso();
   const meds = events.filter((e) => e.type === 'medication');
   const current = meds.filter((e) => isCurrentEvent(e, today));
-  const past = meds.filter((e) => !isCurrentEvent(e, today));
+  const planned = meds.filter((e) => e.startDate > today);
+  const past = meds.filter((e) => e.startDate <= today && !isCurrentEvent(e, today));
   const other = events.filter((e) => e.type !== 'medication');
 
   return (
@@ -31,6 +32,7 @@ export default function Events() {
       <RemindersBlock profileId={profile.id} />
       {events.length === 0 && <p className="text-ink-muted">{uk.events.empty}</p>}
       <EventSection id="ev-current" title={uk.events.current} items={current} />
+      <EventSection id="ev-planned" title={uk.events.planned} items={planned} />
       <EventSection id="ev-other" title={uk.events.other} items={other} />
       <EventSection id="ev-past" title={uk.events.past} items={past} />
     </div>

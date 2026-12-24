@@ -43,6 +43,18 @@ export const emptyRow = (): Row => ({ key: crypto.randomUUID(), name: '', value:
 
 const isEmpty = (r: Row) => !r.name.trim() && !r.value.trim();
 
+/**
+ * Після збереження «< 5,0» межа 5 стоїть і в полі «Норма до». Коли текст виправляють, межі, взяті
+ * зі старого тексту, прибираємо: інакше вони переважили б нову норму і позначка була б хибною.
+ * Межі, введені окремо (інші числа), лишаємо.
+ */
+function staleBounds(r: Row): Partial<Row> {
+  const old = parseRefText(r.refText);
+  if (old.refLow === undefined && old.refHigh === undefined) return {};
+  const same = parseNumber(r.refLow) === old.refLow && parseNumber(r.refHigh) === old.refHigh;
+  return same ? { refLow: '', refHigh: '' } : {};
+}
+
 /** Рядок форми → чернетка для БД. Числа з комою чи крапкою, норма текстом розбирається («< 5,0»). */
 export function rowToDraft(r: Row): MeasurementDraft {
   const b = getBiomarker(r.code);
@@ -356,7 +368,7 @@ export function MeasurementRow({ row, index, errors, onChange, onRemove, imaging
           id={`${uid}-rt`}
           value={row.refText}
           aria-describedby={`${uid}-rt-hint`}
-          onChange={(e) => onChange({ refText: e.target.value })}
+          onChange={(e) => onChange({ refText: e.target.value, ...staleBounds(row) })}
         />
       </div>
       {showImagingDetails && (

@@ -20,9 +20,10 @@ async function seed(page: Page, scale: number) {
       });
       const tx = db.transaction(['settings', 'profiles', 'documents', 'measurements', 'events', 'reminders'], 'readwrite');
       const put = (s: string, v: object) => tx.objectStore(s).put(v);
-      const q = tx.objectStore('settings').get('activeProfileId');
+      // Не settings.activeProfileId: він зʼявляється трохи пізніше за сам профіль, і тест інколи зависав.
+      const q = tx.objectStore('profiles').getAll();
       q.onsuccess = () => {
-        const profileId = q.result.value as string;
+        const profileId = q.result[0].id as string;
         const at = '2026-01-10T10:00:00.000Z';
         put('settings', { key: 'fontScale', value: scale });
         const dates = ['2025-01-10', '2025-07-10', '2026-01-10'];

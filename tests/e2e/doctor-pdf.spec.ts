@@ -34,8 +34,9 @@ async function seed(page: Page, ms: SeedMeasurement[], docs: { title: string; in
         r.onerror = () => rej(r.error);
       });
       const profileId: string = await new Promise((res) => {
-        const r = db.transaction('settings').objectStore('settings').get('activeProfileId');
-        r.onsuccess = () => res(r.result.value);
+        // Не settings.activeProfileId: він зʼявляється трохи пізніше за сам профіль, і тест інколи зависав.
+        const r = db.transaction('profiles').objectStore('profiles').getAll();
+        r.onsuccess = () => res(r.result[0].id);
       });
       const tx = db.transaction(['documents', 'measurements'], 'readwrite');
       const at = '2026-03-10T10:00:00.000Z';

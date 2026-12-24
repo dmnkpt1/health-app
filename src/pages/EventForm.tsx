@@ -126,13 +126,12 @@ export default function EventForm() {
         </div>
       </fieldset>
 
-      <Field label={uk.events.name} hint={type === 'medication' ? uk.events.medNameHint : undefined} error={errors.title}>
+      <Field label={uk.events.name} hint={type === 'medication' ? `${uk.events.nameHint}. ${uk.events.medNameHint}` : undefined} error={errors.title}>
         {(p) => (
           <Input
             {...p}
             value={title}
             autoComplete="off"
-            placeholder={uk.events.namePlaceholder}
             {...medList.inputProps}
             onChange={(e) => {
               setTitle(e.target.value);
@@ -165,8 +164,8 @@ export default function EventForm() {
       </Field>
 
       {type === 'medication' && (
-        <Field label={uk.events.dose} optional>
-          {(p) => <Input {...p} value={dose} placeholder={uk.events.dosePlaceholder} onChange={(e) => setDose(e.target.value)} />}
+        <Field label={uk.events.dose} hint={uk.events.doseHint} optional>
+          {(p) => <Input {...p} value={dose} onChange={(e) => setDose(e.target.value)} />}
         </Field>
       )}
 

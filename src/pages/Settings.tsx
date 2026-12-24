@@ -59,27 +59,33 @@ export default function Settings() {
         </h2>
         <ul className="space-y-2">
           {profiles.map((p) => (
-            <li key={p.id} className="flex items-center gap-2 rounded-xl border-2 border-gray-300 p-2">
-              <Avatar profile={p} />
-              <span className="min-w-0 flex-1 break-words text-lg font-semibold">{p.name}</span>
-              <Button variant="ghost" size="icon" aria-label={`${uk.profile.rename}: ${p.name}`} onClick={() => setRenaming(p)}>
-                <Pencil aria-hidden="true" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-danger"
-                aria-label={`${uk.profile.delete}: ${p.name}`}
-                onClick={async () => {
-                  if (profiles.length <= 1) {
-                    toast(uk.profile.cannotDeleteLast, 'info');
-                    return;
-                  }
-                  setDeleting({ profile: p, count: await countProfileDocuments(p.id) });
-                }}
-              >
-                <Trash2 aria-hidden="true" />
-              </Button>
+            <li key={p.id} className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-gray-300 p-2">
+              {/* flex-auto: якщо імʼя не вміщається поруч із кнопками, кнопки переходять на другий рядок
+                  (при 130 % на 360 px «Мама» ставала стовпчиком по одній літері). */}
+              <span className="flex min-w-0 flex-auto items-center gap-2">
+                <Avatar profile={p} />
+                <span className="min-w-0 break-words text-lg font-semibold">{p.name}</span>
+              </span>
+              <span className="ml-auto flex gap-2">
+                <Button variant="ghost" size="icon" aria-label={`${uk.profile.rename}: ${p.name}`} onClick={() => setRenaming(p)}>
+                  <Pencil aria-hidden="true" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-danger"
+                  aria-label={`${uk.profile.delete}: ${p.name}`}
+                  onClick={async () => {
+                    if (profiles.length <= 1) {
+                      toast(uk.profile.cannotDeleteLast, 'info');
+                      return;
+                    }
+                    setDeleting({ profile: p, count: await countProfileDocuments(p.id) });
+                  }}
+                >
+                  <Trash2 aria-hidden="true" />
+                </Button>
+              </span>
             </li>
           ))}
         </ul>
@@ -92,7 +98,7 @@ export default function Settings() {
         <h2 id="font" className="text-xl font-bold">
           {uk.settings.fontScale}
         </h2>
-        <div role="radiogroup" aria-labelledby="font" className="grid grid-cols-3 gap-2">
+        <div role="radiogroup" aria-labelledby="font" className="flex flex-wrap gap-2">
           {FONT_SCALES.map((s) => {
             const checked = Math.abs((scale ?? 1) - s) < 0.01;
             return (
@@ -103,7 +109,8 @@ export default function Settings() {
                 aria-checked={checked}
                 onClick={() => setSetting('fontScale', s)}
                 className={cn(
-                  'min-h-touch rounded-xl border-2 font-bold',
+                  // Ширина за текстом: «130%» найбільший, і в третину екрана широкий шрифт не вміщався.
+                  'min-h-touch flex-auto rounded-xl border-2 px-1 font-bold',
                   checked ? 'border-brand bg-brand text-white' : 'border-gray-500 bg-white',
                 )}
                 // Кожна кнопка показує свій розмір (20 px × масштаб), а не множить поточний:

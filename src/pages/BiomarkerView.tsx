@@ -40,7 +40,7 @@ export default function BiomarkerView() {
       <h1 className="break-words text-2xl font-bold">{s.name}</h1>
       <p className="text-lg">
         {uk.biomarkers.lastValue}:{' '}
-        <strong>
+        <strong className="inline-block max-w-full">
           {formatValue(s.latest.value)}
           {s.latest.unit ? ` ${s.latest.unit}` : ''}
         </strong>{' '}
@@ -80,7 +80,7 @@ export default function BiomarkerView() {
                   </p>
                 )}
                 <p className="text-lg">
-                  <strong>
+                  <strong className="inline-block max-w-full">
                     {formatValue(p.value)}
                     {p.unit ? ` ${p.unit}` : ''}
                   </strong>{' '}

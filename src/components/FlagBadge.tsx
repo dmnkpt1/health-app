@@ -18,7 +18,7 @@ export function FlagBadge({ flag, className }: { flag: Measurement['flag']; clas
       className={cn('inline-flex max-w-full items-center gap-1 rounded-full bg-danger-bg px-2 py-0.5 font-semibold text-danger', className)}
       title={uk.flags[flag]}
     >
-      <span aria-hidden="true" className="inline-block h-3 w-3 rounded-full bg-danger" />
+      <span aria-hidden="true" className="inline-block h-3 w-3 shrink-0 rounded-full bg-danger" />
       {flag === 'L' ? '↓ ' : '↑ '}
       {uk.flags.short[flag]}
     </span>

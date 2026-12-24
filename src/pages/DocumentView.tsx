@@ -123,13 +123,13 @@ export default function DocumentView() {
                       {[m.lesionLabel, m.context].filter(Boolean).join(' · ')}
                     </span>
                   )}
-                  <span className="text-lg font-semibold">
+                  <span className="inline-block max-w-full text-lg font-semibold">
                     {formatValue(m.value)}
                     {m.unit ? ` ${m.unit}` : ''}
                   </span>
                   <span className="text-ink-muted">
                     {' '}
-                    · {uk.measurements.norm}: {normText(m)}
+                    · {uk.measurements.norm}: <span className="inline-block max-w-full">{normText(m)}</span>
                   </span>{' '}
                   <FlagBadge flag={m.flag} />
                 </Link>

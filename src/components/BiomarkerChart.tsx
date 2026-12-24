@@ -1,4 +1,4 @@
-import { CartesianGrid, ComposedChart, Line, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { splitByLesion, type Point, type RefSegment } from '@/domain/series';
 import { uk } from '@/i18n/uk';
 import { formatDate } from '@/domain/dates';
@@ -51,6 +51,24 @@ const fmtShort = (t: number) => {
   return `${p2(d.getUTCDate())}.${p2(d.getUTCMonth() + 1)}.${String(d.getUTCFullYear()).slice(2)}`;
 };
 
+/** Ширина символа підпису 16 px (цифри й кирилиця вужчі; беремо з запасом). */
+const CHAR = 9.5;
+
+/**
+ * Ширина осі Y за найдовшим числом. Сталі 58 px обрізали великі значення ліворуч:
+ * 1234568 на графіку читалося як 34568. Знаки після коми зʼявляються, коли крок осі дробовий.
+ */
+function yAxisWidth(values: number[], hasUnit: boolean): number {
+  const [min, max] = [Math.min(...values), Math.max(...values)];
+  const step = (max - min) / 4;
+  const digits = Math.max(...[min, max + step].map((v) => formatNumber(Math.trunc(v)).length));
+  const decimals = step >= 5 ? 0 : step >= 1 ? 2 : 3; // разом із комою
+  return Math.max(58, Math.ceil((digits + decimals) * CHAR) + 10 + (hasUnit ? 26 : 0));
+}
+
+/** Назва події на графіку: лише те, що вміщається; повна назва — у списку «Ліки та події». */
+const shortLabel = (s: string) => (s.length > 16 ? `${s.slice(0, 15).trimEnd()}…` : s);
+
 /** Графік показника: точки значень, смуга норми бланка між датами, вісь Y у canonicalUnit. */
 export function BiomarkerChart({ points, segments, unit, label, baseline, bands = [], height = 260 }: Props) {
   const data = points.filter((p) => p.y !== undefined);
@@ -68,6 +86,9 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
   const lines = multi
     ? lesions.map((l, i) => ({ key: `s${i}`, name: l.label ?? uk.imaging.unlabeled, style: LINE_STYLES[i % LINE_STYLES.length]! }))
     : [{ key: 'y', name: '', style: LINE_STYLES[0] }];
+  const yValues = [...data.map((p) => p.y!), ...segments.flatMap((s) => [s.y1, s.y2]), ...(baseline ? [baseline.low, baseline.high] : [])].filter(
+    (v): v is number => Number.isFinite(v),
+  );
   return (
     <figure role="img" aria-label={label} className="rounded-xl border-2 border-gray-300 p-2" data-testid="biomarker-chart">
       <ResponsiveContainer width="100%" height={height}>
@@ -86,8 +107,13 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
             domain={['auto', 'auto']}
             tickFormatter={(v: number) => formatNumber(v, 2)}
             tick={{ fontSize: 16, fill: '#3d3d3d' }}
-            width={58}
-            label={unit ? { value: unit, angle: -90, position: 'insideLeft', fontSize: 16, fill: '#3d3d3d' } : undefined}
+            width={yAxisWidth(yValues, !!unit)}
+            // offset — щоб літери не виходили за лівий край; textAnchor — підпис по центру осі.
+            label={
+              unit
+                ? { value: unit, angle: -90, position: 'insideLeft', offset: 12, fontSize: 16, fill: '#3d3d3d', style: { textAnchor: 'middle' } }
+                : undefined
+            }
           />
           {segments.map((s, i) => (
             <ReferenceArea
@@ -102,6 +128,11 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
               ifOverflow="extendDomain"
             />
           ))}
+          {/* Однобічна норма («< 34»): recharts розширює вісь лише для смуги з двома межами, тож смуга
+              опинялась поза полем графіка, поверх дат. Невидима лінія на межі тримає її у видимій частині. */}
+          {segments
+            .flatMap((s) => (s.y1 === undefined ? [s.y2] : s.y2 === undefined ? [s.y1] : []))
+            .map((y, i) => y !== undefined && <ReferenceLine key={`edge${i}`} y={y} stroke="none" ifOverflow="extendDomain" />)}
           {baseline && (
             <ReferenceArea
               x1={domain[0]}
@@ -131,7 +162,9 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
                 stroke="none"
                 // Подія в правій половині — підпис вирівнюємо праворуч, щоб він не виходив за графік.
                 label={{
-                  value: b.label,
+                  value: shortLabel(b.label),
+                  // Сусідні назви — на різних рядках, інакше вони друкувались одна поверх одної.
+                  dy: (i % 3) * 18,
                   position: from > (domain[0] + domain[1]) / 2 ? 'insideTopRight' : 'insideTopLeft',
                   fontSize: 16,
                   fill: '#5c3d00',
@@ -140,6 +173,10 @@ export function BiomarkerChart({ points, segments, unit, label, baseline, bands 
             );
           })}
           <Tooltip
+            // Вузький екран: підказка переносить рядки, а не виходить за край сторінки.
+            wrapperStyle={{ maxWidth: '65%' }}
+            contentStyle={{ whiteSpace: 'normal' }}
+            separator={multi ? ': ' : ''}
             labelFormatter={(t: number) => formatDate(new Date(t).toISOString())}
             formatter={(v: number, name: string) => [`${formatNumber(v, 2)} ${unit}`, multi ? name : '']}
           />

@@ -49,7 +49,7 @@ export const uk = {
     onboardingText:
       'Тут зберігатимуться медичні документи. Усе лишається тільки на цьому телефоні.',
     nameLabel: 'Імʼя або хто це',
-    namePlaceholder: 'Наприклад: Мама',
+    nameHint: 'Наприклад: Мама',
     nameRequired: 'Введіть імʼя',
     create: 'Почати',
     haveBackup: 'У мене є резервна копія',
@@ -137,7 +137,7 @@ export const uk = {
   documents: {
     title: 'Документи',
     searchLabel: 'Пошук',
-    searchPlaceholder: 'Назва, заклад, нотатки…',
+    searchPlaceholder: 'Пошук',
     filterKind: 'Тип',
     filterArea: 'Зона тіла',
     all: 'Усі',
@@ -505,7 +505,7 @@ export const uk = {
       note: 'Нотатка',
     },
     name: 'Назва',
-    namePlaceholder: 'Наприклад: Залізо 100 мг',
+    nameHint: 'Наприклад: Залізо 100 мг',
     nameRequired: 'Введіть назву',
     startDate: 'З якої дати',
     startRequired: 'Вкажіть дату початку',
@@ -513,7 +513,7 @@ export const uk = {
     endHint: 'Залиште порожнім, якщо триває досі',
     endBeforeStart: 'Дата завершення раніша за початок',
     dose: 'Доза і як приймати',
-    dosePlaceholder: 'Наприклад: 1 таблетка зранку',
+    doseHint: 'Наприклад: 1 таблетка зранку',
     related: 'Повʼязані показники',
     relatedHint: 'На графіках цих показників буде видно цю подію.',
     relatedSearch: 'Знайти показник',
@@ -581,10 +581,9 @@ export const uk = {
   imaging: {
     suggestions: 'Параметри для цієї зони',
     lesionLabel: 'Утворення або ділянка',
-    lesionPlaceholder: 'Напр.: Вузол 1, права частка',
-    lesionHint: 'Якщо вузлів кілька, підпишіть кожен однаково в усіх документах — графік покаже окрему лінію для кожного.',
+    lesionHint: 'Наприклад: Вузол 1, права частка. Якщо вузлів кілька, підпишіть кожен однаково в усіх документах — графік покаже окрему лінію для кожного.',
     context: 'Умови виміру',
-    contextPlaceholder: 'Напр.: день циклу 7, після сечовипускання',
+    contextHint: 'Наприклад: день циклу 7, після сечовипускання',
     unlabeled: 'Без мітки',
   },
   kinds: {

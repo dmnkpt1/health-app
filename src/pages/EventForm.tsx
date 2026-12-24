@@ -6,6 +6,7 @@ import { deleteEvent, getEvent, saveEvent } from '@/db/repositories/events';
 import type { EventType } from '@/db/types';
 import { isIsoDate, todayIso } from '@/domain/dates';
 import { BiomarkerPicker } from '@/components/BiomarkerPicker';
+import { NotFound } from '@/components/NotFound';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { ConfirmDialog } from '@/components/ui/dialog';
@@ -45,6 +46,7 @@ export default function EventForm() {
   const [formRef, focusError] = useFocusFirstError();
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(!isEdit);
+  const [missing, setMissing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   // Довідник ліків вантажиться лише для типу «Ліки»; без нього форма працює як раніше.
   const [meds, setMeds] = useState<Medication[]>([]);
@@ -73,6 +75,7 @@ export default function EventForm() {
   useEffect(() => {
     if (!id) return;
     getEvent(id).then((e) => {
+      setMissing(!e);
       if (!e) return;
       setOwnerId(e.profileId);
       setType(e.type);
@@ -113,6 +116,7 @@ export default function EventForm() {
     }
   }
 
+  if (missing) return <NotFound text={uk.events.notFound} to="/events" label={uk.events.title} />;
   if (!loaded) return <p>{uk.common.loading}</p>;
 
   return (

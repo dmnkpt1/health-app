@@ -16,6 +16,7 @@ import { quotaError } from '@/db/resilience';
 import { formatBytes } from '@/domain/numbers';
 import { InstallFirstWarning } from '@/components/InstallFirstWarning';
 import { takeSharedFiles } from '@/pwa/sharedFiles';
+import { NotFound } from '@/components/NotFound';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { Field, Input, Textarea } from '@/components/ui/field';
@@ -74,6 +75,7 @@ export default function AddDocument() {
   const [saving, setSaving] = useState(false);
   const [formRef, focusError] = useFocusFirstError();
   const [loaded, setLoaded] = useState(!isEdit);
+  const [missing, setMissing] = useState(false);
   const cameraRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const institutions = useLiveQuery(listInstitutions, []);
@@ -85,7 +87,7 @@ export default function AddDocument() {
   useEffect(() => {
     if (!editId) return;
     getDocument(editId).then((d) => {
-      if (!d) return;
+      if (!d) return setMissing(true);
       setKind(d.kind);
       setTitle(d.title);
       setDate(d.date);
@@ -195,6 +197,7 @@ export default function AddDocument() {
     }
   }
 
+  if (missing) return <NotFound text={uk.errors.notFound} to="/documents" label={uk.nav.documents} />;
   if (!loaded) return <p>{uk.common.loading}</p>;
 
   if (!isEdit && mustInstallFirst()) {

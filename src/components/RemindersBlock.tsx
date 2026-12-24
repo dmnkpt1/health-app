@@ -41,6 +41,7 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
             <p className="text-ink-muted">{uk.reminders.due(formatDate(r.nextDue))}</p>
             <div className={PAIR}>
               <Button
+                aria-label={`${uk.reminders.done}: ${reminderTitle(r)}`}
                 onClick={async () => {
                   await reminderDone(r.id, today);
                   toast(uk.reminders.doneToast);
@@ -50,6 +51,7 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
               </Button>
               <Button
                 variant="secondary"
+                aria-label={`${uk.reminders.later}: ${reminderTitle(r)}`}
                 onClick={async () => {
                   await reminderLater(r.id, today);
                   toast(uk.reminders.laterToast, 'info');
@@ -64,10 +66,11 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
         {data.suggestions.map((s) => (
           <li key={s.id} className="space-y-2" data-testid="reminder-suggestion">
             <p className="text-lg">
-              {uk.reminders.suggestion(s.eventTitle, getBiomarker(s.biomarkerCode)?.names.uk ?? s.biomarkerCode, formatDate(s.nextDue))}
+              {uk.reminders.suggestion(s.eventTitle, biomarkerName(s.biomarkerCode), formatDate(s.nextDue))}
             </p>
             <div className={PAIR}>
               <Button
+                aria-label={`${uk.reminders.accept}: ${suggestionName(s)}`}
                 onClick={async () => {
                   await acceptSuggestion(s, profileId);
                   toast(uk.reminders.accepted);
@@ -75,7 +78,7 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
               >
                 {uk.reminders.accept}
               </Button>
-              <Button variant="secondary" onClick={() => declineSuggestion(s.id)}>
+              <Button variant="secondary" aria-label={`${uk.reminders.decline}: ${suggestionName(s)}`} onClick={() => declineSuggestion(s.id)}>
                 {uk.reminders.decline}
               </Button>
             </div>
@@ -87,4 +90,13 @@ export function RemindersBlock({ profileId }: { profileId: string }) {
       </Link>
     </section>
   );
+}
+
+function biomarkerName(code: string): string {
+  return getBiomarker(code)?.names.uk ?? code;
+}
+
+/** Для читача екрана: кілька «Так, нагадати» поспіль без цього не розрізнити. */
+function suggestionName(s: { eventTitle: string; biomarkerCode: string }): string {
+  return `${biomarkerName(s.biomarkerCode)}, ${s.eventTitle}`;
 }

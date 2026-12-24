@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useActiveProfile } from '@/app/ProfileProvider';
 import { useToast } from '@/app/ToastProvider';
@@ -25,6 +25,13 @@ export default function Reminders() {
   const toast = useToast();
   const reminders = useLiveQuery(() => listReminders(profile.id), [profile.id]);
   const [adding, setAdding] = useState(false);
+  const addRef = useRef<HTMLButtonElement>(null);
+  const wasAdding = useRef(false);
+  // Після форми фокус вертається на кнопку, що її відкрила.
+  useEffect(() => {
+    if (!adding && wasAdding.current) addRef.current?.focus();
+    wasAdding.current = adding;
+  }, [adding]);
   const [toDelete, setToDelete] = useState<Reminder>();
 
   return (
@@ -34,7 +41,7 @@ export default function Reminders() {
       {adding ? (
         <AddReminder profileId={profile.id} onDone={() => setAdding(false)} />
       ) : (
-        <Button size="lg" block onClick={() => setAdding(true)}>
+        <Button ref={addRef} size="lg" block onClick={() => setAdding(true)}>
           {uk.reminders.add}
         </Button>
       )}
@@ -48,7 +55,7 @@ export default function Reminders() {
               {r.source === 'auto' ? ` · ${uk.reminders.auto}` : ''}
             </p>
             <CalendarButton reminder={r} />
-            <Button variant="dangerOutline" block onClick={() => setToDelete(r)}>
+            <Button variant="dangerOutline" block onClick={() => setToDelete(r)} aria-label={`${uk.reminders.delete}: ${reminderTitle(r)}`}>
               {uk.reminders.delete}
             </Button>
           </li>
@@ -72,6 +79,8 @@ export default function Reminders() {
 }
 
 function AddReminder({ profileId, onDone }: { profileId: string; onDone: () => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
   const toast = useToast();
   const [what, setWhat] = useState<'biomarker' | 'document'>('biomarker');
   const [codes, setCodes] = useState<string[]>([]);
@@ -99,7 +108,7 @@ function AddReminder({ profileId, onDone }: { profileId: string; onDone: () => v
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4 rounded-xl border-2 border-brand p-3" aria-labelledby="add-reminder">
-      <h2 id="add-reminder" className="text-xl font-bold">
+      <h2 ref={heading} tabIndex={-1} id="add-reminder" className="text-xl font-bold">
         {uk.reminders.addTitle}
       </h2>
       <fieldset className="space-y-2">

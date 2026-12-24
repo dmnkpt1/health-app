@@ -7,8 +7,8 @@ import { uk } from '@/i18n/uk';
  * Поле пароля з кнопкою «Показати пароль» (app-review №6): двічі набрати 8+ символів
  * наосліп на телефоні важко. Кнопка — окрема тач-ціль 48px праворуч у полі.
  */
-export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>>(
-  ({ className, ...p }, ref) => {
+export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { toggleLabel?: string }>(
+  ({ className, toggleLabel = uk.common.showPassword, ...p }, ref) => {
     const [shown, setShown] = useState(false);
     return (
       <div className="relative">
@@ -17,7 +17,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttribut
           type="button"
           onClick={() => setShown((s) => !s)}
           aria-pressed={shown}
-          aria-label={uk.common.showPassword}
+          aria-label={toggleLabel}
           className="absolute inset-y-0 right-0 flex min-h-touch min-w-touch items-center justify-center rounded-r-xl text-brand hover:bg-brand-light"
         >
           {shown ? <EyeOff aria-hidden="true" className="h-7 w-7" /> : <Eye aria-hidden="true" className="h-7 w-7" />}

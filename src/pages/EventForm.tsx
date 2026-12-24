@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { Field, Input, Textarea } from '@/components/ui/field';
+import { quotaError } from '@/db/resilience';
 import { uk } from '@/i18n/uk';
 import { useFocusFirstError } from '@/lib/focusFirstError';
 import { loadMedications, type Medication } from '@/data/medications';
@@ -30,6 +31,8 @@ export default function EventForm() {
   const profile = useActiveProfile();
   const navigate = useNavigate();
   const toast = useToast();
+  // Чий це запис. Профіль у шапці можна змінити й під час редагування, але запис лишається своєї людини.
+  const [ownerId, setOwnerId] = useState<string>();
   const [type, setType] = useState<EventType>('medication');
   const [title, setTitle] = useState('');
   const [startDate, setStartDate] = useState(todayIso());
@@ -71,6 +74,7 @@ export default function EventForm() {
     if (!id) return;
     getEvent(id).then((e) => {
       if (!e) return;
+      setOwnerId(e.profileId);
       setType(e.type);
       setTitle(e.title);
       setStartDate(e.startDate);
@@ -97,14 +101,14 @@ export default function EventForm() {
     setSaving(true);
     try {
       await saveEvent(
-        { profileId: profile.id, type, title, startDate, endDate, dose, relatedBiomarkers: related, confirmedByDoctor: confirmed, notes },
+        { profileId: ownerId ?? profile.id, type, title, startDate, endDate, dose, relatedBiomarkers: related, confirmedByDoctor: confirmed, notes },
         id,
       );
       toast(uk.events.saved);
       // Після нових ліків з показником на «Ліки та події» і Головній зʼявиться пропозиція нагадування.
       navigate('/events', { replace: true });
-    } catch {
-      toast(uk.errors.generic, 'error');
+    } catch (e) {
+      toast(quotaError(e) ? uk.errors.noSpace : uk.errors.generic, 'error');
       setSaving(false);
     }
   }
@@ -194,7 +198,7 @@ export default function EventForm() {
         <Button type="submit" size="lg" block disabled={saving}>
           {saving ? uk.common.saving : uk.common.save}
         </Button>
-        <Button variant="secondary" block onClick={() => navigate(-1)}>
+        <Button variant="secondary" block disabled={saving} onClick={() => navigate(-1)}>
           {uk.common.cancel}
         </Button>
         {isEdit && (

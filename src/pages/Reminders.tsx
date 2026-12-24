@@ -14,6 +14,7 @@ import { reminderTitle } from '@/components/reminderText';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { ConfirmDialog } from '@/components/ui/dialog';
+import { quotaError } from '@/db/resilience';
 import { uk } from '@/i18n/uk';
 
 const MONTHS = [1, 3, 6, 12];
@@ -78,15 +79,22 @@ function AddReminder({ profileId, onDone }: { profileId: string; onDone: () => v
   const [area, setArea] = useState<string>();
   const [months, setMonths] = useState(3);
   const [error, setError] = useState<string>();
+  const [saving, setSaving] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (what === 'biomarker' && !codes[0]) return setError(uk.reminders.biomarkerRequired);
     if (what === 'document' && !kind) return setError(uk.reminders.kindRequired);
     const target: Reminder['target'] = what === 'biomarker' ? { biomarkerCode: codes[0]! } : { documentKind: kind!, bodyArea: area };
-    await addReminder({ profileId, target, intervalMonths: months, nextDue: addMonths(todayIso(), months), source: 'manual' });
-    toast(uk.reminders.saved);
-    onDone();
+    setSaving(true); // друге натискання, поки перше записується, створювало дублікат
+    try {
+      await addReminder({ profileId, target, intervalMonths: months, nextDue: addMonths(todayIso(), months), source: 'manual' });
+      toast(uk.reminders.saved);
+      onDone();
+    } catch (err) {
+      toast(quotaError(err) ? uk.errors.noSpace : uk.errors.generic, 'error');
+      setSaving(false);
+    }
   }
 
   return (
@@ -152,7 +160,7 @@ function AddReminder({ profileId, onDone }: { profileId: string; onDone: () => v
         </p>
       )}
       <div className="flex flex-col gap-2">
-        <Button type="submit" block>
+        <Button type="submit" block disabled={saving}>
           {uk.common.save}
         </Button>
         <Button variant="secondary" block onClick={onDone}>

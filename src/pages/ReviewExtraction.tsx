@@ -15,6 +15,7 @@ import type { ExtractedMeasurement, ExtractionResult } from '@/extract/types';
 import { useToast } from '@/app/ToastProvider';
 import { PageViewer } from '@/components/PageViewer';
 import { Button } from '@/components/ui/button';
+import { quotaError } from '@/db/resilience';
 import { uk } from '@/i18n/uk';
 import { MeasurementRow, emptyRow, rowToDraft, type Row } from './MeasurementsForm';
 import { useFocusFirstError } from '@/lib/focusFirstError';
@@ -172,8 +173,8 @@ export default function ReviewExtraction() {
       await addAliasOverrides(overrides);
       toast(uk.recognize.saved);
       navigate(`/documents/${doc.id}`, { replace: true });
-    } catch {
-      toast(uk.errors.generic, 'error');
+    } catch (e) {
+      toast(quotaError(e) ? uk.errors.noSpace : uk.errors.generic, 'error');
       setSaving(false);
     }
   }
